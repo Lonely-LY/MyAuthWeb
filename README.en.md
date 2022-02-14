@@ -4,19 +4,20 @@
 My框架系列的auth管理前端部分
 
 #### Software Architecture
-Software architecture description
+VUE 3 + Antd vue
 
 #### Installation
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+1.  配置好VUE基础环境（包括脚手架与node.js）
+2.  安装yarn
 
 #### Instructions
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+1.  运行 yarn 命令还原包
+2.  运行 yarn run serve 启动项目  
+3.  运行 yarn build 发行项目
+4.  主页配置、启动端口、后端请求url（包括测试环境与生产环境）等均可在根目录下.env文件中配置
+5.  路由在src\utils\routerUtil.js中配置
 
 #### Contribution
 
@@ -28,9 +29,4 @@ Software architecture description
 
 #### Gitee Feature
 
-1.  You can use Readme\_XXX.md to support different languages, such as Readme\_en.md, Readme\_zh.md
-2.  Gitee blog [blog.gitee.com](https://blog.gitee.com)
-3.  Explore open source project [https://gitee.com/explore](https://gitee.com/explore)
-4.  The most valuable open source project [GVP](https://gitee.com/gvp)
-5.  The manual of Gitee [https://gitee.com/help](https://gitee.com/help)
-6.  The most popular members  [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+联系邮箱：soloshine.cfh@foxmail.com
