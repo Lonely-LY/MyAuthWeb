@@ -10,10 +10,10 @@
     <a-spin :spinning="confirmLoading">
       <a-form :form="form">
         <a-form-item label="原密码" :labelCol="labelCol" :wrapperCol="wrapperCol">
-          <a-input type="password" v-decorator="['oldPwd', { rules: [{ required: true, message: '必填' }] }]" />
+          <a-input type="password" v-decorator="['nowPass', { rules: [{ required: true, message: '必填' }] }]" />
         </a-form-item>
         <a-form-item label="新密码" :labelCol="labelCol" :wrapperCol="wrapperCol">
-          <a-input type="password" v-decorator="['newPwd', { rules: [{ required: true, message: '必填' }] }]" />
+          <a-input type="password" v-decorator="['newPass', { rules: [{ required: true, message: '必填' }] }]" />
         </a-form-item>
       </a-form>
     </a-spin>
@@ -21,6 +21,9 @@
 </template>
 
 <script>
+import OperatorCache from '@/utils/cache/OperatorCache'
+import TokenCache from '@/utils/cache/TokenCache'
+
 export default {
   data() {
     return {
@@ -49,14 +52,20 @@ export default {
           this.entity = Object.assign(this.entity, this.form.getFieldsValue())
 
           this.confirmLoading = true
-          this.$http.post('/Base_Manage/Home/ChangePwd', this.entity).then(resJson => {
+          this.$http.post('/myauth/web/editPass', this.entity).then(resJson => {
             this.confirmLoading = false
 
-            if (resJson.Success) {
-              this.$message.success('操作成功!')
-              this.visible = false
+            if (resJson.success) {
+              this.$message.success('操作成功，请重新登陆!')
+              setTimeout(()=>{
+                TokenCache.deleteToken()
+                OperatorCache.clear()
+                location.reload()
+                this.visible = false
+              },1000)
+              
             } else {
-              this.$message.error(resJson.Msg)
+              this.$message.error(resJson.msg)
             }
           })
         }

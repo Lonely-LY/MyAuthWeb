@@ -21,10 +21,10 @@
             :md="3"
             :sm="24"
           >
-            <a-form-item label="软件skey">
+            <a-form-item label="条件查询">
               <a-input
                 v-model="queryParam.skey"
-                placeholder=""
+                placeholder="软件skey"
               />
             </a-form-item>
           </a-col>
@@ -32,10 +32,10 @@
             :md="3"
             :sm="24"
           >
-            <a-form-item label="软件名称">
+            <a-form-item>
               <a-input
                 v-model="queryParam.name"
-                placeholder=""
+                placeholder="软件名称"
               />
             </a-form-item>
           </a-col>
@@ -44,10 +44,9 @@
             :sm="24"
           >
             <a-form-model-item
-              label="状态"
               prop="status"
             >
-              <a-select v-model="queryParam.status">
+              <a-select v-model="queryParam.status" allowClear placeholder="状态">
                 <a-select-option :key="1">正常</a-select-option>
                 <a-select-option :key="2">维护</a-select-option>
                 <a-select-option :key="0">停用</a-select-option>
@@ -59,10 +58,9 @@
             :sm="24"
           >
             <a-form-model-item
-              label="类型"
               prop="type"
             >
-              <a-select v-model="queryParam.type">
+              <a-select v-model="queryParam.type" allowClear placeholder="类型">
                 <a-select-option :key="1">免费</a-select-option>
                 <a-select-option :key="0">收费</a-select-option>
               </a-select>
@@ -73,10 +71,9 @@
             :sm="24"
           >
             <a-form-model-item
-              label="数据是否加密"
               prop="genStatus"
             >
-              <a-select v-model="queryParam.genStatus">
+              <a-select v-model="queryParam.genStatus" allowClear placeholder="数据是否加密">
                 <a-select-option :key="1">加密</a-select-option>
                 <a-select-option :key="0">不加密</a-select-option>
               </a-select>
@@ -87,10 +84,9 @@
             :sm="24"
           >
             <a-form-model-item
-              label="是否绑定机器码"
               prop="bindDeviceCode"
             >
-              <a-select v-model="queryParam.bindDeviceCode">
+              <a-select v-model="queryParam.bindDeviceCode" allowClear placeholder="是否绑定机器码">
                 <a-select-option :key="1">绑定</a-select-option>
                 <a-select-option :key="0">不绑定</a-select-option>
               </a-select>
@@ -101,17 +97,16 @@
             :sm="24"
           >
             <a-form-model-item
-              label="是否开启注册"
               prop="register"
             >
-              <a-select v-model="queryParam.register">
+              <a-select v-model="queryParam.register" allowClear placeholder="是否开启注册">
                 <a-select-option :key="1">开启</a-select-option>
                 <a-select-option :key="0">关闭</a-select-option>
               </a-select>
             </a-form-model-item>
           </a-col>
           <a-col
-            :md="6"
+            :md="4"
             :sm="24"
           >
             <a-button
@@ -120,7 +115,7 @@
             >查询</a-button>
             <a-button
               style="margin-left: 8px"
-              @click="() => (queryParam = queryParamX)"
+              @click="() => (queryParam = {})"
             >重置</a-button>
           </a-col>
         </a-row>
@@ -267,16 +262,7 @@ export default {
       sorter: { field: 'Id', order: 'asc' },
       loading: false,
       columns,
-      queryParamX:{
-        status:1,
-        bindDeviceCode:0,
-        register:1
-      },
-      queryParam: {
-        status:1,
-        bindDeviceCode:0,
-        register:1
-      },
+      queryParam: {},
       visible: false,
     }
   },
@@ -349,12 +335,12 @@ export default {
       this.$http.post('/myauth/web/delSoft', {id:id}).then(resJson => {
         resolve()
 
-        if (resJson.Success) {
+        if (resJson.success) {
           this.$message.success('操作成功!')
 
           this.getDataList()
         } else {
-          this.$message.error(resJson.Msg)
+          this.$message.error(resJson.msg)
         }
       })
     }
