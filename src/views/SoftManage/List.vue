@@ -1,0 +1,363 @@
+<template>
+  <a-card :bordered="false">
+    <div class="table-operator">
+      <a-button
+        type="primary"
+        icon="plus"
+        @click="hanldleAdd()"
+      >新建</a-button>
+
+      <a-button
+        type="primary"
+        icon="redo"
+        @click="getDataList()"
+      >刷新</a-button>
+    </div>
+
+    <div class="table-page-search-wrapper">
+      <a-form layout="inline">
+        <a-row :gutter="10">
+          <a-col
+            :md="3"
+            :sm="24"
+          >
+            <a-form-item label="软件skey">
+              <a-input
+                v-model="queryParam.skey"
+                placeholder=""
+              />
+            </a-form-item>
+          </a-col>
+          <a-col
+            :md="3"
+            :sm="24"
+          >
+            <a-form-item label="软件名称">
+              <a-input
+                v-model="queryParam.name"
+                placeholder=""
+              />
+            </a-form-item>
+          </a-col>
+          <a-col
+            :md="2"
+            :sm="24"
+          >
+            <a-form-model-item
+              label="状态"
+              prop="status"
+            >
+              <a-select v-model="queryParam.status">
+                <a-select-option :key="1">正常</a-select-option>
+                <a-select-option :key="2">维护</a-select-option>
+                <a-select-option :key="0">停用</a-select-option>
+              </a-select>
+            </a-form-model-item>
+          </a-col>
+          <a-col
+            :md="2"
+            :sm="24"
+          >
+            <a-form-model-item
+              label="类型"
+              prop="type"
+            >
+              <a-select v-model="queryParam.type">
+                <a-select-option :key="1">免费</a-select-option>
+                <a-select-option :key="0">收费</a-select-option>
+              </a-select>
+            </a-form-model-item>
+          </a-col>
+          <a-col
+            :md="3"
+            :sm="24"
+          >
+            <a-form-model-item
+              label="数据是否加密"
+              prop="genStatus"
+            >
+              <a-select v-model="queryParam.genStatus">
+                <a-select-option :key="1">加密</a-select-option>
+                <a-select-option :key="0">不加密</a-select-option>
+              </a-select>
+            </a-form-model-item>
+          </a-col>
+          <a-col
+            :md="3"
+            :sm="24"
+          >
+            <a-form-model-item
+              label="是否绑定机器码"
+              prop="bindDeviceCode"
+            >
+              <a-select v-model="queryParam.bindDeviceCode">
+                <a-select-option :key="1">绑定</a-select-option>
+                <a-select-option :key="0">不绑定</a-select-option>
+              </a-select>
+            </a-form-model-item>
+          </a-col>
+          <a-col
+            :md="3"
+            :sm="24"
+          >
+            <a-form-model-item
+              label="是否开启注册"
+              prop="register"
+            >
+              <a-select v-model="queryParam.register">
+                <a-select-option :key="1">开启</a-select-option>
+                <a-select-option :key="0">关闭</a-select-option>
+              </a-select>
+            </a-form-model-item>
+          </a-col>
+          <a-col
+            :md="6"
+            :sm="24"
+          >
+            <a-button
+              type="primary"
+              @click="getDataList"
+            >查询</a-button>
+            <a-button
+              style="margin-left: 8px"
+              @click="() => (queryParam = queryParamX)"
+            >重置</a-button>
+          </a-col>
+        </a-row>
+      </a-form>
+    </div>
+
+    <a-table
+      ref="table"
+      :columns="columns"
+      :rowKey="row => row.id"
+      :dataSource="data"
+      :pagination="pagination"
+      :loading="loading"
+      @change="handleTableChange"
+      :bordered="true"
+      size="small"
+    >
+      <span
+        slot="status"
+        slot-scope="text"
+      >
+        <a-tag
+          color="#f50"
+          v-if="text==0"
+        >停用</a-tag>
+        <a-tag
+          color="#108ee9"
+          v-else-if="text==1"
+        >正常</a-tag>
+        <a-tag
+          color="#87d068"
+          v-else-if="text==2"
+        >维护</a-tag>
+        <a-tag
+          color="#2db7f5"
+          v-else
+        >未知</a-tag>
+      </span>
+
+      <span
+        slot="type"
+        slot-scope="text"
+      >
+        <a-tag
+          color="#108ee9"
+          v-if="text==0"
+        >收费</a-tag>
+        <a-tag
+          color="#2db7f5"
+          v-else-if="text==1"
+        >免费</a-tag>
+        <a-tag v-else>未知</a-tag>
+      </span>
+
+      <span
+        slot="addTime"
+        slot-scope="text"
+      >
+        {{getFormatDate(text)}}
+      </span>
+
+      <span
+        slot="yesNo"
+        slot-scope="text"
+      >
+        <a-tag
+          color="#f50"
+          v-if="text==0"
+        >否</a-tag>
+        <a-tag
+          color="#108ee9"
+          v-else-if="text==1"
+        >是</a-tag>
+        <a-tag v-else>未知</a-tag>
+      </span>
+
+      <span
+        slot="register"
+        slot-scope="text"
+      >
+        <a-tag
+          color="#f50"
+          v-if="text==0"
+        >关闭注册</a-tag>
+        <a-tag
+          color="#108ee9"
+          v-else-if="text==1"
+        >开启注册</a-tag>
+        <a-tag v-else>未知</a-tag>
+      </span>
+
+      <span
+        slot="action"
+        slot-scope="text, record"
+      >
+        <template>
+          <a @click="handleEdit(record.id)">编辑</a>
+          <a-divider type="vertical" />
+          <a @click="handleDelete(record.id)">删除</a>
+        </template>
+      </span>
+    </a-table>
+
+    <edit-form
+      ref="editForm"
+      :afterSubmit="getDataList"
+    ></edit-form>
+  </a-card>
+</template>
+
+<script>
+import EditForm from './EditForm'
+
+const columns = [
+  { title: '软件名称', align:'center', dataIndex: 'name', width: '8%' },
+  { title: '软件skey', align:'center', dataIndex: 'skey', width: '8%' },
+  { title: '状态', align:'center', dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
+  { title: '类型', align:'center', dataIndex: 'type', width: '8%', scopedSlots: { customRender: 'type' } },
+  { title: '添加时间', align:'center', sorter: (a, b) => a.addTime - b.addTime, dataIndex: 'addTime', width: '8%', scopedSlots: { customRender: 'addTime' } },
+  { title: '数据加密秘钥', align:'center', dataIndex: 'genKey', width: '8%' },
+  { title: '数据加密与否', align:'center', dataIndex: 'genStatus', width: '8%', scopedSlots: { customRender: 'yesNo' } },
+  { title: '是否绑定机器码', align:'center', dataIndex: 'bindDeviceCode', width: '8%', scopedSlots: { customRender: 'yesNo' } },
+  { title: '注册情况', align:'center', dataIndex: 'register', width: '8%', scopedSlots: { customRender: 'register' } },
+  { title: '心跳有效时间(ms)', align:'center', dataIndex: 'heartTime', width: '8%' },
+  { title: '操作', dataIndex: 'action', align:'center', scopedSlots: { customRender: 'action' } }
+]
+
+export default {
+  components: {
+    EditForm
+  },
+  mounted() {
+    this.getDataList()
+  },
+  data() {
+    return {
+      data: [],
+      pagination: {
+        current: 1,
+        pageSize: 10,
+        showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
+      },
+      filters: {},
+      sorter: { field: 'Id', order: 'asc' },
+      loading: false,
+      columns,
+      queryParamX:{
+        status:1,
+        bindDeviceCode:0,
+        register:1
+      },
+      queryParam: {
+        status:1,
+        bindDeviceCode:0,
+        register:1
+      },
+      visible: false,
+    }
+  },
+  methods: {
+    getFormatDate(nS) {    
+      let date = new Date(parseInt(nS) * 1000);
+      let formatDate = (now) => {
+        var year = now.getFullYear();
+        var month = now.getMonth() + 1;
+        var date = now.getDate();
+        var hour = now.getHours();
+        var minute = now.getMinutes();
+        var second = now.getSeconds();
+        return year + "-" + month + "-" + date + " " + hour + ":" + minute + ":" + second;
+      }
+      return formatDate(date)
+    },
+    handleTableChange(pagination, filters, sorter) {
+      this.pagination = { ...pagination }
+      this.filters = { ...filters }
+      this.sorter = { ...sorter }
+      this.getDataList()
+    },
+    getDataList() {
+      this.selectedRowKeys = []
+      this.loading = true
+      this.$http
+        .post('/myauth/web/getSoftList', {
+          pageIndex: this.pagination.current,
+          pageSize: this.pagination.pageSize,
+          // SortField: this.sorter.field || 'Id',
+          // SortType: this.sorter.order,
+          // ...this.filters
+          ...this.queryParam
+        })
+        .then(resJson => {
+          this.loading = false
+          if(resJson.success){
+            let result = resJson.result
+            if(result.records){
+              this.data = result.records
+            }
+            const pagination = { ...this.pagination }
+            pagination.total = result.total
+            this.pagination = pagination
+          }
+          else{
+            this.$message.error(resJson.msg)
+          }
+        })
+    },
+    hanldleAdd() {
+      this.$refs.editForm.openForm()
+    },
+    handleEdit(id) {
+      this.$refs.editForm.openForm(id)
+    },
+    handleDelete(id) {
+      var thisObj = this
+      this.$confirm({
+        title: '确认删除吗?',
+        onOk() {
+          return new Promise((resolve, reject) => {
+            thisObj.submitDelete(id, resolve, reject)
+          }).catch(() => console.log('Oops errors!'))
+        }
+      })
+    },
+    submitDelete(id, resolve, reject) {
+      this.$http.post('/myauth/web/delSoft', {id:id}).then(resJson => {
+        resolve()
+
+        if (resJson.Success) {
+          this.$message.success('操作成功!')
+
+          this.getDataList()
+        } else {
+          this.$message.error(resJson.Msg)
+        }
+      })
+    }
+  }
+}
+</script>

@@ -1,21 +1,34 @@
 <template>
   <div class="main">
     <a-spin :spinning="loading">
-      <a-form id="formLogin" class="user-layout-login" ref="formLogin" :form="form" @submit="handleSubmit">
+      <a-form
+        id="formLogin"
+        class="user-layout-login"
+        ref="formLogin"
+        :form="form"
+        @submit="handleSubmit"
+      >
         <a-tabs
           :activeKey="customActiveKey"
           :tabBarStyle="{ textAlign: 'center', borderBottom: 'unset' }"
           @change="handleTabClick"
         >
-          <a-tab-pane key="tab1" tab="账号密码登录">
+          <a-tab-pane
+            key="tab1"
+            tab="账号密码登录"
+          >
             <a-form-item>
               <a-input
                 size="large"
                 type="text"
                 placeholder="请输入用户名"
-                v-decorator="['userName', { rules: [{ required: true, message: '请输入用户名' }] }]"
+                v-decorator="['user', { rules: [{ required: true, message: '请输入用户名' }] }]"
               >
-                <a-icon slot="prefix" type="user" :style="{ color: 'rgba(0,0,0,.25)' }" />
+                <a-icon
+                  slot="prefix"
+                  type="user"
+                  :style="{ color: 'rgba(0,0,0,.25)' }"
+                />
               </a-input>
             </a-form-item>
 
@@ -25,9 +38,13 @@
                 type="password"
                 autocomplete="false"
                 placeholder="请输入密码"
-                v-decorator="['password', { rules: [{ required: true, message: '请输入密码' }] }]"
+                v-decorator="['pass', { rules: [{ required: true, message: '请输入密码' }] }]"
               >
-                <a-icon slot="prefix" type="lock" :style="{ color: 'rgba(0,0,0,.25)' }" />
+                <a-icon
+                  slot="prefix"
+                  type="lock"
+                  :style="{ color: 'rgba(0,0,0,.25)' }"
+                />
               </a-input>
             </a-form-item>
             <a-form-item>
@@ -82,7 +99,12 @@
         </a-tabs>
 
         <a-form-item style="margin-top:24px">
-          <a-button size="large" type="primary" htmlType="submit" class="login-button">确定</a-button>
+          <a-button
+            size="large"
+            type="primary"
+            htmlType="submit"
+            class="login-button"
+          >确定</a-button>
         </a-form-item>
       </a-form>
     </a-spin>
@@ -101,8 +123,8 @@ export default {
     }
   },
   mounted() {
-    var userName = localStorage.getItem('userName')
-    var password = localStorage.getItem('password')
+    var userName = localStorage.getItem('user')
+    var password = localStorage.getItem('pass')
     if (userName && password) {
       this.form.setFieldsValue({ userName, password, savePwd: true })
     }
@@ -119,23 +141,26 @@ export default {
         //校验成功
         if (!errors) {
           var values = this.form.getFieldsValue()
+          console.info("values:",values)
           this.loading = true
-          this.$http.post('/Base_Manage/Home/SubmitLogin', values).then(resJson => {
+          this.$http.post('/myauth/web/login', values).then(resJson => {
             this.loading = false
 
-            if (resJson.Success) {
-              TokenCache.setToken(resJson.Data)
+            if (resJson.success) {
+              console.info("请求成功",resJson)
+              TokenCache.setToken(resJson.result.token)
               //保存密码
               if (values['savePwd']) {
-                localStorage.setItem('userName', values['userName'])
-                localStorage.setItem('password', values['password'])
+                localStorage.setItem('user', values['user'])
+                localStorage.setItem('pass', values['pass'])
               } else {
-                localStorage.removeItem('userName')
-                localStorage.removeItem('password')
+                localStorage.removeItem('user')
+                localStorage.removeItem('pass')
               }
               this.$router.push({ path: '/' })
             } else {
-              this.$message.error(resJson.Msg)
+              this.$message.error(resJson.msg)
+              console.info("请求失败",resJson)
             }
           })
         }

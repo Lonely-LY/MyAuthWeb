@@ -17,43 +17,69 @@ const notFoundRouter = {
   path: '*', redirect: '/404', hidden: true
 }
 
-// 开发模式额外路由
+// 开发模式额外路由，需要对应后端逻辑匹配
 const devRouter = [
   {
     title: '开发',
     icon: 'code',
     children: [
-      {
-        path: '/Base_Manage/Base_DbLink/List',
-        title: '数据库连接'
-      },
-      {
-        path: '/Base_Manage/BuildCode/List',
-        title: '代码生成'
-      },
+      // {
+      //   path: '/Base_Manage/Base_DbLink/List',
+      //   title: '数据库连接'
+      // },
+      // {
+      //   path: '/Base_Manage/BuildCode/List',
+      //   title: '代码生成'
+      // },
       {
         path: '/Develop/IconSelectorView',
         title: '图标选择'
       },
-      {
-        path: '/Develop/UploadImg',
-        title: '图片上传Demo'
-      },
-      {
-        path: '/Develop/UploadFile',
-        title: '文件上传Demo'
-      },
-      {
-        path: '/Develop/Editor',
-        title: '富文本Demo'
-      },
-      {
-        path: '/Develop/SelectSearch',
-        title: '下拉搜索Demo'
-      }
+      // {
+      //   path: '/Develop/UploadImg',
+      //   title: '图片上传Demo'
+      // },
+      // {
+      //   path: '/Develop/UploadFile',
+      //   title: '文件上传Demo'
+      // },
+      // {
+      //   path: '/Develop/Editor',
+      //   title: '富文本Demo'
+      // },
+      // {
+      //   path: '/Develop/SelectSearch',
+      //   title: '下拉搜索Demo'
+      // }
     ]
   }
 ]
+
+//固定模式下的路由
+const fixationRouter = [
+  {
+    title: '首页',
+    icon: 'home',
+    children: [
+      {
+        path: '/Home/Introduce',
+        title: '主页'
+      },
+    ]
+  },
+  {
+    title: '软件管理',
+    icon: 'gold',
+    children: [
+      {
+        path: '/SoftManage/List',
+        title: '软件'
+      },
+    ]
+  }
+]
+
+
 export const initRouter = (to, from, next) => {
   return new Promise((res, rej) => {
     if (inited) {
@@ -80,51 +106,55 @@ export const initRouter = (to, from, next) => {
 const generatorDynamicRouter = () => {
   return new Promise((resolve, reject) => {
     // ajax
-    getRouterByUser().then(res => {
-      // console.log('菜单:', res)
-      let allRouters = []
+    // getRouterByUser().then(res => {
+    // console.log('菜单:', res)
+    let res = []
+    let allRouters = []
 
-      //首页根路由
-      let rootRouter = {
-        // 路由地址 动态拼接生成如 /dashboard/workplace
-        path: '/',
-        redirect: defaultSettings.desktopPath,
-        // 路由名称，建议唯一
-        name: uuid.v4(),
-        // 该路由对应页面的 组件
-        component: BasicLayout,
-        // meta: 页面标题, 菜单图标, 页面权限(供指令权限用，可去掉)
-        meta: { title: '首页' },
-        children: []
-      }
-      allRouters.push(rootRouter)
+    //首页根路由
+    let rootRouter = {
+      // 路由地址 动态拼接生成如 /dashboard/workplace
+      path: '/',
+      redirect: defaultSettings.desktopPath,
+      // 路由名称，建议唯一
+      name: uuid.v4(),
+      // 该路由对应页面的 组件
+      component: BasicLayout,
+      // meta: 页面标题, 菜单图标, 页面权限(供指令权限用，可去掉)
+      meta: { title: '首页' },
+      children: []
+    }
+    res.push(...fixationRouter)
 
-      if (!ProcessHelper.isProduction()) {
-        res.push(...devRouter)
-      }
+    if (!ProcessHelper.isProduction()) {
+      res.push(...devRouter)
+    }
 
-      rootRouter.children = generator(res)
-      allRouters.push(notFoundRouter)
+    rootRouter.children = generator(res)
+    allRouters.push(rootRouter)
 
-      resolve(allRouters)
-    }).catch(err => {
-      reject(err)
-    })
+    allRouters.push(notFoundRouter)
+
+    resolve(allRouters)
+    // }).catch(err => {
+    //   reject(err)
+    // })
   })
 }
 
 /**
- * 获取后端路由信息的 axios API
+ * 获取后端路由信息的 axios API，若需使用此方法需要后端建立专门的业务处理逻辑
  * @returns {Promise}
  */
 const getRouterByUser = () => {
   // return Axios.post('/Base_Manage/Base_Action/GetMenuTreeList')
   return new Promise((resolve, reject) => {
-    Axios.post('/Base_Manage/Home/GetOperatorMenuList', {}).then(resJson => {
-      if (resJson.Success) {
-        resolve(resJson.Data)
-      }
-    })
+    // Axios.post('/Base_Manage/Home/GetOperatorMenuList', {}).then(resJson => {
+    //   if (resJson.Success) {
+    //     resolve(resJson.Data)
+    //   }
+    // })
+    resolve([])
   })
 }
 

@@ -1,16 +1,23 @@
 <template>
-  <div id="userLayout" :class="['user-layout-wrapper', device]">
+  <div
+    id="userLayout"
+    :class="['user-layout-wrapper', device]"
+  >
     <div class="container">
       <div class="top">
         <div class="header">
           <a href="/">
-            <img src="@/assets/logo.svg" class="logo" alt="logo" />
+            <img
+              src="@/assets/logo.svg"
+              class="logo"
+              alt="logo"
+            />
             <span class="title">{{ getTitle() }}</span>
           </a>
         </div>
         <div class="desc">
-          致力于提高开发效率
-          <br />解放生产力
+          My团队出品的权限管理工具
+          <br />要永远相信
         </div>
       </div>
 
