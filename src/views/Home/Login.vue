@@ -141,13 +141,11 @@ export default {
         //校验成功
         if (!errors) {
           var values = this.form.getFieldsValue()
-          console.info("values:",values)
           this.loading = true
           this.$http.post('/myauth/web/login', values).then(resJson => {
             this.loading = false
 
             if (resJson.success) {
-              console.info("请求成功",resJson)
               TokenCache.setToken(resJson.result.token)
               //保存密码
               if (values['savePwd']) {

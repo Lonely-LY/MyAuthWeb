@@ -43,10 +43,12 @@
             :md="2"
             :sm="24"
           >
-            <a-form-model-item
-              prop="status"
-            >
-              <a-select v-model="queryParam.status" allowClear placeholder="状态">
+            <a-form-model-item prop="status">
+              <a-select
+                v-model="queryParam.status"
+                allowClear
+                placeholder="状态"
+              >
                 <a-select-option :key="1">正常</a-select-option>
                 <a-select-option :key="2">维护</a-select-option>
                 <a-select-option :key="0">停用</a-select-option>
@@ -57,10 +59,12 @@
             :md="2"
             :sm="24"
           >
-            <a-form-model-item
-              prop="type"
-            >
-              <a-select v-model="queryParam.type" allowClear placeholder="类型">
+            <a-form-model-item prop="type">
+              <a-select
+                v-model="queryParam.type"
+                allowClear
+                placeholder="类型"
+              >
                 <a-select-option :key="1">免费</a-select-option>
                 <a-select-option :key="0">收费</a-select-option>
               </a-select>
@@ -70,10 +74,12 @@
             :md="3"
             :sm="24"
           >
-            <a-form-model-item
-              prop="genStatus"
-            >
-              <a-select v-model="queryParam.genStatus" allowClear placeholder="数据是否加密">
+            <a-form-model-item prop="genStatus">
+              <a-select
+                v-model="queryParam.genStatus"
+                allowClear
+                placeholder="数据是否加密"
+              >
                 <a-select-option :key="1">加密</a-select-option>
                 <a-select-option :key="0">不加密</a-select-option>
               </a-select>
@@ -83,10 +89,12 @@
             :md="3"
             :sm="24"
           >
-            <a-form-model-item
-              prop="bindDeviceCode"
-            >
-              <a-select v-model="queryParam.bindDeviceCode" allowClear placeholder="是否绑定机器码">
+            <a-form-model-item prop="bindDeviceCode">
+              <a-select
+                v-model="queryParam.bindDeviceCode"
+                allowClear
+                placeholder="是否绑定机器码"
+              >
                 <a-select-option :key="1">绑定</a-select-option>
                 <a-select-option :key="0">不绑定</a-select-option>
               </a-select>
@@ -96,10 +104,12 @@
             :md="3"
             :sm="24"
           >
-            <a-form-model-item
-              prop="register"
-            >
-              <a-select v-model="queryParam.register" allowClear placeholder="是否开启注册">
+            <a-form-model-item prop="register">
+              <a-select
+                v-model="queryParam.register"
+                allowClear
+                placeholder="是否开启注册"
+              >
                 <a-select-option :key="1">开启</a-select-option>
                 <a-select-option :key="0">关闭</a-select-option>
               </a-select>
@@ -212,6 +222,12 @@
         slot-scope="text, record"
       >
         <template>
+          <a @click="hanldleVersion(record.id, record.name)">版本管理</a>
+          <a-divider type="vertical" />
+          <a @click="hanldleMsg(record.id, record.name)">回复管理</a>
+          <a-divider type="vertical" />
+          <a>卡密管理</a>
+          <a-divider type="vertical" />
           <a @click="handleEdit(record.id)">编辑</a>
           <a-divider type="vertical" />
           <a @click="handleDelete(record.id)">删除</a>
@@ -222,12 +238,17 @@
     <edit-form
       ref="editForm"
       :afterSubmit="getDataList"
+      :behaviorType="behaviorType"
     ></edit-form>
+    <VersionsManage ref="versionsManage"></VersionsManage>
+    <MsgManage ref="msgManage"></MsgManage>
   </a-card>
 </template>
 
 <script>
 import EditForm from './EditForm'
+import VersionsManage from './VersionsManage/List'
+import MsgManage from './MsgManage/List'
 
 const columns = [
   { title: '软件名称', align:'center', dataIndex: 'name', width: '8%' },
@@ -245,7 +266,9 @@ const columns = [
 
 export default {
   components: {
-    EditForm
+    EditForm,
+    VersionsManage,
+    MsgManage
   },
   mounted() {
     this.getDataList()
@@ -264,6 +287,7 @@ export default {
       columns,
       queryParam: {},
       visible: false,
+      behaviorType:1
     }
   },
   methods: {
@@ -287,6 +311,7 @@ export default {
       this.getDataList()
     },
     getDataList() {
+      console.info("token",localStorage.getItem('jwtToken'))
       this.selectedRowKeys = []
       this.loading = true
       this.$http
@@ -315,9 +340,17 @@ export default {
         })
     },
     hanldleAdd() {
+      this.behaviorType = 1
       this.$refs.editForm.openForm()
     },
+    hanldleVersion(softId, name){
+      this.$refs.versionsManage.openForm(softId,"版本管理-"+name)
+    },
+    hanldleMsg(softId, name){
+      this.$refs.msgManage.openForm(softId,"回复管理-"+name)
+    },
     handleEdit(id) {
+      this.behaviorType = 2
       this.$refs.editForm.openForm(id)
     },
     handleDelete(id) {

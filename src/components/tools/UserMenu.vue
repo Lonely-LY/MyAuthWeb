@@ -9,20 +9,39 @@
       <!-- <notice-icon class="action" /> -->
       <a-dropdown>
         <span class="action ant-dropdown-link user-dropdown-menu">
-          <a-avatar size="small" icon="user" />
+          <a-avatar
+            size="small"
+            icon="user"
+          />
           <span>{{ op().UserName }}</span>
         </span>
-        <a-menu slot="overlay" class="user-dropdown-menu-wrapper">
+        <a-menu
+          slot="overlay"
+          class="user-dropdown-menu-wrapper"
+        >
           <a-menu-item key="1">
-            <a href="javascript:;" @click="handleChangePwd()">
+            <a
+              href="javascript:;"
+              @click="handleChangePwd()"
+            >
               <a-icon type="lock" />
               <span>修改密码</span>
             </a>
             <change-pwd-form ref="changePwd"></change-pwd-form>
           </a-menu-item>
           <a-menu-divider />
+          <a-menu-item key="2">
+            <a @click="checkToken">
+              <a-icon type="check-circle" />
+              <span>检查token</span>
+            </a>
+          </a-menu-item>
+          <a-menu-divider />
           <a-menu-item key="3">
-            <a href="javascript:;" @click="handleLogout()">
+            <a
+              href="javascript:;"
+              @click="handleLogout()"
+            >
               <a-icon type="logout" />
               <span>退出登录</span>
             </a>
@@ -68,6 +87,16 @@ export default {
     },
     handleChangePwd() {
       this.$refs.changePwd.open()
+    },
+    checkToken(){
+      this.$http.post('/myauth/web/checkLogin').then(resJson => {
+        if(resJson.success){
+          this.$message.info("成功,"+resJson.msg)
+        }
+        else{
+          this.$message.error("失败,"+resJson.msg)
+        }
+      })
     }
   }
 }

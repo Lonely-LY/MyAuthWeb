@@ -109,6 +109,11 @@ export default {
     afterSubmit: {
       type: Function,
       default: null
+    },
+    /**行为，1新增，2更新 */
+    behaviorType:{
+      type:Number,
+      default: 1
     }
   },
   data() {
@@ -149,7 +154,6 @@ export default {
         this.$http.post('/myauth/web/getSoft', { id: id }).then(resJson => {
           if(resJson.success){
             this.entity = resJson.result
-            console.info("获取到数据",resJson.result)
           }
           else{
             this.$message.error(resJson.msg)
@@ -162,18 +166,22 @@ export default {
         if (!valid) {
           return
         }
+        let url = this.behaviorType==1 ? "/myauth/web/addSoft" : this.behaviorType==2 ? "/myauth/web/updSoft" : "";
         this.confirmLoading = true
-        this.$http.post('/myauth/web/addSoft', this.entity).then(resJson => {
-          this.confirmLoading = false
+        if(url){
+          this.$http.post(url, this.entity).then(resJson => {
+            this.confirmLoading = false
 
-          if (resJson.success) {
-            this.$message.success('操作成功!')
-            this.afterSubmit()
-            this.visible = false
-          } else {
-            this.$message.error(resJson.msg)
-          }
-        })
+            if (resJson.success) {
+              this.$message.success('操作成功!')
+              this.afterSubmit()
+              this.visible = false
+            } else {
+              this.$message.error(resJson.msg)
+            }
+          })
+        }
+        
       })
     }
   }

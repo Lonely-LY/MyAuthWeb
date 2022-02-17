@@ -3,7 +3,7 @@
     客户端信息（
     <label>IP：<a>{{ip}}</a>&emsp;</label>
     <label>UA：<a>{{ua}}</a>）</label>
-    
+
   </div>
 </template>
 
@@ -18,14 +18,14 @@ export default {
   mounted(){
     this.checkConnect()
     //在mounted 声明周期中创建定时器
-    const timer = setInterval(()=>{
-      this.checkConnect()
-    }, 10000) // 每10秒执行1次
-    // 通过$once来监听定时器，在beforeDestroy钩子可以被清除
-    this.$once('hook:beforeDestroy',()=>{
-      // 在页面销毁时，销毁定时器
-      clearInterval(timer)
-    })
+    // const timer = setInterval(()=>{
+    //   this.checkConnect()
+    // }, 600000) // 初始化后，每10分钟秒执行1次
+    // // 通过$once来监听定时器，在beforeDestroy钩子可以被清除
+    // this.$once('hook:beforeDestroy',()=>{
+    //   // 在页面销毁时，销毁定时器
+    //   clearInterval(timer)
+    // })
   },
   methods:{
     checkConnect(){

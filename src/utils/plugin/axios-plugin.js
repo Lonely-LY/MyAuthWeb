@@ -38,9 +38,11 @@ Axios.interceptors.request.use(config => {
 
 //返回状态判断(添加响应拦截器)
 Axios.interceptors.response.use(res => {
+    // console.info("返回正常:", res)
     return res.data
 }, error => {
     if (error && error.response) {
+        // console.info("返回错误",error)
         switch (error.response.status) {
             case 400:
                 error.message = '请求错误'

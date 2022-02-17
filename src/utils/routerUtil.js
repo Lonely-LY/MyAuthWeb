@@ -73,7 +73,7 @@ const fixationRouter = [
     children: [
       {
         path: '/SoftManage/List',
-        title: '软件'
+        title: '软件管理'
       },
     ]
   }
