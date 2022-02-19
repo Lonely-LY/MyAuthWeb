@@ -36,7 +36,7 @@
               <a-form-item label="条件查询">
                 <a-input
                   v-model="queryParam.ver"
-                  placeholder="版本号"
+                  placeholder="版本号（精准）"
                 />
               </a-form-item>
             </a-col>
@@ -47,7 +47,7 @@
               <a-form-item>
                 <a-input
                   v-model="queryParam.vkey"
-                  placeholder="版本key"
+                  placeholder="版本key（精准）"
                 />
               </a-form-item>
             </a-col>
@@ -92,7 +92,7 @@
               >查询</a-button>
               <a-button
                 style="margin-left: 8px"
-                @click="() => (queryParam = {})"
+                @click="() => (queryParam = {fromSoftId:softId})"
               >重置</a-button>
             </a-col>
           </a-row>
@@ -187,12 +187,12 @@
 import EditForm from './EditForm'
 
 const columns = [
-  { title: '版本号', align:'center', dataIndex: 'ver', width: '8%' },
+  { title: '所属软件', align:'center', dataIndex: 'fromSoftName', width: '8%' },
+  { title: '版本号', align:'center', sorter: true, dataIndex: 'ver', width: '8%' },
   { title: '版本key', align:'center', dataIndex: 'vkey', width: '15%' },
-  { title: '所属软件id', align:'center', dataIndex: 'fromSoftId', width: '8%' },
-  { title: '更新时间', align:'center', sorter: (a, b) => a.updTime - b.updTime, dataIndex: 'updTime', width: '10%', scopedSlots: { customRender: 'updTime' } },
-  { title: '更新模式', align:'center', dataIndex: 'updType', width: '8%', scopedSlots: { customRender: 'updType' } },
-  { title: '状态', align:'center', dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
+  { title: '更新时间', align:'center', sorter: true, dataIndex: 'updTime', width: '10%', scopedSlots: { customRender: 'updTime' } },
+  { title: '更新模式', align:'center', sorter: true, dataIndex: 'updType', width: '8%', scopedSlots: { customRender: 'updType' } },
+  { title: '状态', align:'center', sorter: true, dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
   { title: '更新日志', align:'center', dataIndex: 'updLog', width: '20%', scopedSlots: { customRender: 'longText' } },
   { title: '操作', dataIndex: 'action', align:'center', scopedSlots: { customRender: 'action' } }
 ]
@@ -269,8 +269,10 @@ export default {
         .post('/myauth/web/getVersionList', {
           pageIndex: this.pagination.current,
           pageSize: this.pagination.pageSize,
-          // SortField: this.sorter.field || 'Id',
-          // SortType: this.sorter.order,
+          orders:{
+            column: this.sorter.order ? this.sorter.field || 'id' : null,
+            asc: this.sorter.order == "ascend" ? true : this.sorter.order=="descend" ? false : null
+          },
           // ...this.filters
           ...this.queryParam
         })

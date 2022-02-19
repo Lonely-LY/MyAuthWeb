@@ -45,7 +45,10 @@
           label="所属版本"
           prop="fromVerId"
         >
-          <a-select v-model="entity.fromVerId">
+          <a-select
+            v-model="entity.fromVerId"
+            allowClear
+          >
             <a-select-option
               v-for="item in verList"
               :key="item.id"

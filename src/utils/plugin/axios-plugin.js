@@ -42,7 +42,7 @@ Axios.interceptors.response.use(res => {
     return res.data
 }, error => {
     if (error && error.response) {
-        // console.info("返回错误",error)
+        // console.info("返回错误", error)
         switch (error.response.status) {
             case 400:
                 error.message = '请求错误'

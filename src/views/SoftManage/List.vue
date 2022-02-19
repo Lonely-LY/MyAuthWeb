@@ -18,13 +18,13 @@
       <a-form layout="inline">
         <a-row :gutter="10">
           <a-col
-            :md="3"
+            :md="4"
             :sm="24"
           >
             <a-form-item label="条件查询">
               <a-input
                 v-model="queryParam.skey"
-                placeholder="软件skey"
+                placeholder="软件skey（精准）"
               />
             </a-form-item>
           </a-col>
@@ -226,7 +226,7 @@
           <a-divider type="vertical" />
           <a @click="hanldleMsg(record.id, record.name)">回复管理</a>
           <a-divider type="vertical" />
-          <a>卡密管理</a>
+          <a @click="hanldleCardPass(record.id, record.name)">卡密管理</a>
           <a-divider type="vertical" />
           <a @click="handleEdit(record.id)">编辑</a>
           <a-divider type="vertical" />
@@ -242,6 +242,7 @@
     ></edit-form>
     <VersionsManage ref="versionsManage"></VersionsManage>
     <MsgManage ref="msgManage"></MsgManage>
+    <CardPassManage ref="cardPassManage"></CardPassManage>
   </a-card>
 </template>
 
@@ -249,18 +250,19 @@
 import EditForm from './EditForm'
 import VersionsManage from './VersionsManage/List'
 import MsgManage from './MsgManage/List'
+import CardPassManage from './CardPassManage/List'
 
 const columns = [
   { title: '软件名称', align:'center', dataIndex: 'name', width: '8%' },
   { title: '软件skey', align:'center', dataIndex: 'skey', width: '8%' },
-  { title: '状态', align:'center', dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
-  { title: '类型', align:'center', dataIndex: 'type', width: '8%', scopedSlots: { customRender: 'type' } },
-  { title: '添加时间', align:'center', sorter: (a, b) => a.addTime - b.addTime, dataIndex: 'addTime', width: '8%', scopedSlots: { customRender: 'addTime' } },
+  { title: '状态', align:'center', sorter: true, dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
+  { title: '类型', align:'center', sorter: true, dataIndex: 'type', width: '8%', scopedSlots: { customRender: 'type' } },
+  { title: '添加时间', align:'center', sorter: true, dataIndex: 'addTime', width: '8%', scopedSlots: { customRender: 'addTime' } },
   { title: '数据加密秘钥', align:'center', dataIndex: 'genKey', width: '8%' },
-  { title: '数据加密与否', align:'center', dataIndex: 'genStatus', width: '8%', scopedSlots: { customRender: 'yesNo' } },
-  { title: '是否绑定机器码', align:'center', dataIndex: 'bindDeviceCode', width: '8%', scopedSlots: { customRender: 'yesNo' } },
-  { title: '注册情况', align:'center', dataIndex: 'register', width: '8%', scopedSlots: { customRender: 'register' } },
-  { title: '心跳有效时间(ms)', align:'center', dataIndex: 'heartTime', width: '8%' },
+  { title: '数据加密与否', align:'center', sorter: true, dataIndex: 'genStatus', width: '8%', scopedSlots: { customRender: 'yesNo' } },
+  { title: '是否绑定机器码', align:'center', sorter: true, dataIndex: 'bindDeviceCode', width: '8%', scopedSlots: { customRender: 'yesNo' } },
+  { title: '注册情况', align:'center', sorter: true, dataIndex: 'register', width: '8%', scopedSlots: { customRender: 'register' } },
+  { title: '心跳有效时间(ms)', align:'center', sorter: true, dataIndex: 'heartTime', width: '8%' },
   { title: '操作', dataIndex: 'action', align:'center', scopedSlots: { customRender: 'action' } }
 ]
 
@@ -268,7 +270,8 @@ export default {
   components: {
     EditForm,
     VersionsManage,
-    MsgManage
+    MsgManage,
+    CardPassManage
   },
   mounted() {
     this.getDataList()
@@ -311,15 +314,16 @@ export default {
       this.getDataList()
     },
     getDataList() {
-      console.info("token",localStorage.getItem('jwtToken'))
       this.selectedRowKeys = []
       this.loading = true
       this.$http
         .post('/myauth/web/getSoftList', {
           pageIndex: this.pagination.current,
           pageSize: this.pagination.pageSize,
-          // SortField: this.sorter.field || 'Id',
-          // SortType: this.sorter.order,
+          orders:{
+            column: this.sorter.order ? this.sorter.field || 'id' : null,
+            asc: this.sorter.order == "ascend" ? true : this.sorter.order=="descend" ? false : null
+          },
           // ...this.filters
           ...this.queryParam
         })
@@ -348,6 +352,9 @@ export default {
     },
     hanldleMsg(softId, name){
       this.$refs.msgManage.openForm(softId,"回复管理-"+name)
+    },
+    hanldleCardPass(softId, name){
+      this.$refs.cardPassManage.openForm(softId,"卡密管理-"+name)
     },
     handleEdit(id) {
       this.behaviorType = 2

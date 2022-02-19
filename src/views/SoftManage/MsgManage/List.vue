@@ -66,7 +66,7 @@
               >查询</a-button>
               <a-button
                 style="margin-left: 8px"
-                @click="() => (queryParam = {})"
+                @click="() => (queryParam = {fromSoftId:softId})"
               >重置</a-button>
             </a-col>
           </a-row>
@@ -100,6 +100,14 @@
             color="#2db7f5"
             v-else
           >未知</a-tag>
+        </span>
+
+        <span
+          slot="fromVer"
+          slot-scope="text"
+        >
+          <span v-if="text">{{text}}</span>
+          <span v-else>All</span>
         </span>
 
         <a-tooltip
@@ -136,11 +144,11 @@
 import EditForm from './EditForm'
 
 const columns = [
+  { title: '所属软件', align:'center', dataIndex: 'fromSoftName', width: '8%' },
   { title: '关键词', align:'center', dataIndex: 'keyword', width: '8%' },
   { title: '回复内容', align:'center', dataIndex: 'msg', width: '15%', scopedSlots: { customRender: 'longText' } },
-  { title: '状态', align:'center', dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
-  { title: '所属软件id', align:'center', dataIndex: 'fromSoftId', width: '8%' },
-  { title: '所属版本id', align:'center', dataIndex: 'fromVerId', width: '8%' },
+  { title: '状态', align:'center', sorter: true, dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
+  { title: '所属版本', align:'center', dataIndex: 'fromVer', width: '8%', scopedSlots: { customRender: 'fromVer' } },
   { title: '操作', dataIndex: 'action', align:'center', scopedSlots: { customRender: 'action' } }
 ]
 
@@ -216,8 +224,10 @@ export default {
         .post('/myauth/web/getMsgList', {
           pageIndex: this.pagination.current,
           pageSize: this.pagination.pageSize,
-          // SortField: this.sorter.field || 'Id',
-          // SortType: this.sorter.order,
+          orders:{
+            column: this.sorter.order ? this.sorter.field || 'id' : null,
+            asc: this.sorter.order == "ascend" ? true : this.sorter.order=="descend" ? false : null
+          },
           // ...this.filters
           ...this.queryParam
         })
