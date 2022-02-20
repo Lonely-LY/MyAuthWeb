@@ -7,99 +7,112 @@ var uuid = require('node-uuid')
 var md5 = require("md5")
 
 const rootUrl = () => {
-    if (ProcessHelper.isProduction() || ProcessHelper.isPreview()) {
-        return defaultSettings.publishRootUrl
-    } else {
-        return defaultSettings.localRootUrl
-    }
+  if (ProcessHelper.isProduction() || ProcessHelper.isPreview()) {
+    return defaultSettings.publishRootUrl
+  } else {
+    return defaultSettings.localRootUrl
+  }
 }
 
 export const Axios = axios.create({
-    baseURL: rootUrl(),
-    timeout: defaultSettings.apiTimeout
+  baseURL: rootUrl(),
+  timeout: defaultSettings.apiTimeout
 })
 
 // 在发送请求之前做某件事
 Axios.interceptors.request.use(config => {
-    // 设置以 form 表单的形式提交参数，如果以 JSON 的形式提交表单，可忽略
-    // if (config.method === 'post') {
-    //     // JSON 转换为 FormData
-    //     const formData = new FormData()
-    //     Object.keys(config.data).forEach(key => formData.append(key, config.data[key]))
-    //     config.data = formData
-    // }
-    if (TokenCache.getToken()) {
-        config.headers.token = TokenCache.getToken()
-    }
-    return config
+  // 设置以 form 表单的形式提交参数，如果以 JSON 的形式提交表单，可忽略
+  // if (config.method === 'post') {
+  //     // JSON 转换为 FormData
+  //     const formData = new FormData()
+  //     Object.keys(config.data).forEach(key => formData.append(key, config.data[key]))
+  //     config.data = formData
+  // }
+  if (TokenCache.getToken()) {
+    config.headers.token = TokenCache.getToken()
+  }
+  return config
 }, erroror => {
-    return Promise.reject(erroror)
+  return Promise.reject(erroror)
 })
 
 //返回状态判断(添加响应拦截器)
 Axios.interceptors.response.use(res => {
-    // console.info("返回正常:", res)
-    return res.data
-}, error => {
-    if (error && error.response) {
-        // console.info("返回错误", error)
-        switch (error.response.status) {
-            case 400:
-                error.message = '请求错误'
-                break
-
-            case 401:
-                error.message = '未授权，请登录'
-                TokenCache.deleteToken()
-                location.href = '/'
-                break
-
-            case 403:
-                error.message = '拒绝访问'
-                break
-
-            case 404:
-                error.message = `请求地址出错: ${error.response.config.url}`
-                break
-
-            case 408:
-                error.message = '请求超时'
-                break
-
-            case 500:
-                error.message = '服务器内部错误'
-                break
-
-            case 501:
-                error.message = '服务未实现'
-                break
-
-            case 502:
-                error.message = '网关错误'
-                break
-
-            case 503:
-                error.message = '服务不可用'
-                break
-
-            case 504:
-                error.message = '网关超时'
-                break
-
-            case 505:
-                error.message = 'HTTP版本不受支持'
-                break
-
-            default:
-        }
+  // console.info("返回正常:", res)
+  if (res.data) {
+    //自定义错误处理
+    if (res.data.code == 401 || res.data.code == 402 || res.data.code == 403 || res.data.code == 405) {
+      //401未传递token参数
+      //402账号异地登录
+      //403token超过有效期
+      //405账号被禁用
+      // this.$message.error(res.data.msg)
+      TokenCache.deleteToken()
+      location.href = '/'
+      return Promise.resolve({ Success: false, Msg: res.data.msg })
     }
+  }
+  return res.data
+}, error => {
+  if (error && error.response) {
+    console.info("请求返回错误", error)
+    switch (error.response.status) {
+      case 400:
+        error.message = '请求错误'
+        break
 
-    return Promise.resolve({ Success: false, Msg: error.message })
+      case 401:
+        error.message = '未授权，请登录'
+        TokenCache.deleteToken()
+        location.href = '/'
+        break
+
+      case 403:
+        error.message = '拒绝访问'
+        break
+
+      case 404:
+        error.message = `请求地址出错: ${error.response.config.url}`
+        break
+
+      case 408:
+        error.message = '请求超时'
+        break
+
+      case 500:
+        error.message = '服务器内部错误'
+        break
+
+      case 501:
+        error.message = '服务未实现'
+        break
+
+      case 502:
+        error.message = '网关错误'
+        break
+
+      case 503:
+        error.message = '服务不可用'
+        break
+
+      case 504:
+        error.message = '网关超时'
+        break
+
+      case 505:
+        error.message = 'HTTP版本不受支持'
+        break
+
+      default:
+    }
+  }
+
+  return Promise.resolve({ Success: false, Msg: error.message })
 })
 
 export default {
-    install(Vue) {
-        Object.defineProperty(Vue.prototype, '$http', { value: Axios })
-        Object.defineProperty(Vue.prototype, '$rootUrl', { value: rootUrl() })
-    }
+  install(Vue) {
+    Object.defineProperty(Vue.prototype, '$http', { value: Axios })
+    Object.defineProperty(Vue.prototype, '$rootUrl', { value: rootUrl() })
+  }
 }

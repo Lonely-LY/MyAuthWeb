@@ -1,9 +1,8 @@
 <template>
-  <div style="display:inline-block;">
+  <div style="display:inline; text-overflow:hidden;">
     客户端信息（
-    <label>IP：<a>{{ip}}</a>&emsp;</label>
-    <label>UA：<a>{{ua}}</a>）</label>
-
+    IP：<a>{{ip}}</a>&emsp;
+    UA：<a>{{ua}}</a>）
   </div>
 </template>
 

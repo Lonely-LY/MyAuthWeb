@@ -43,9 +43,7 @@
       />
 
       <!-- layout content -->
-      <a-layout-content
-        :style="{ height: '100%', margin: '24px 24px 0', paddingTop: fixedHeader ? '64px' : '0' }"
-      >
+      <a-layout-content :style="{ height: '100%', margin: '24px 24px 0', paddingTop: fixedHeader ? '64px' : '0' }">
         <multi-tab v-if="multiTab"></multi-tab>
         <transition name="page-transition">
           <!-- <route-view /> -->
@@ -56,7 +54,10 @@
                 <keep-alive v-if="multiTab">
                   <router-view ref="content" />
                 </keep-alive>
-                <router-view v-else ref="content" />
+                <router-view
+                  v-else
+                  ref="content"
+                />
               </slot>
             </div>
           </div>
@@ -64,9 +65,9 @@
       </a-layout-content>
 
       <!-- layout footer -->
-      <!-- <a-layout-footer>
+      <a-layout-footer>
         <global-footer />
-      </a-layout-footer>-->
+      </a-layout-footer>
 
       <!-- Setting Drawer (show in development mode) -->
       <!-- <setting-drawer v-if="!production"></setting-drawer> -->

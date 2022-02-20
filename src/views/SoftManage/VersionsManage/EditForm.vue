@@ -15,6 +15,23 @@
         v-bind="layout"
       >
         <a-form-model-item
+          label="所属软件"
+          prop="fromSoftId"
+        >
+          <a-select
+            v-model="entity.fromSoftId"
+            allowClear
+            show-search
+            :filterOption="filterOption"
+            placeholder="所属软件"
+          >
+            <a-select-option
+              v-for="item in softListEx"
+              :key="item.id"
+            >{{item.name}}</a-select-option>
+          </a-select>
+        </a-form-model-item>
+        <a-form-model-item
           label="版本号"
           prop="ver"
         >
@@ -27,7 +44,8 @@
           label="更新日志"
           prop="updLog"
         >
-          <a-input
+          <a-textarea
+            :rows="4"
             v-model="entity.updLog"
             autocomplete="off"
           />
@@ -115,12 +133,14 @@ export default {
       confirmLoading: false,
       entity: {},
       rules: {
+        fromSoftId: [{ required: true, message: '必填' }],
         ver: [{ required: true, message: '必填' }],
         status: [{ required: true, message: '必填' }],
         updLog: [{ required: true, message: '必填' }],
         updType: [{ required: true, message: '必填' }],
       },
       fromSoftId:0,
+      softListEx:[],
       vkey:"",
       title:"编辑版本",
       
@@ -134,18 +154,21 @@ export default {
       this.$nextTick(() => {
         this.$refs['form'].clearValidate()
       })
+      this.getSoftListEx()
     },
     openForm(softId, vkey, title) {
       this.init()
       if(softId){
         this.fromSoftId = softId
-        this.entity.fromSoftId = softId
         //修改
         if (vkey) {
           this.vkey = vkey
           this.$http.post('/myauth/web/getVersion', { vkey:vkey }).then(resJson => {
             if(resJson.success){
               this.entity = resJson.result
+              this.$nextTick(()=>{
+                this.entity.fromSoftId = softId
+              })
             }
             else{
               this.$message.error(resJson.msg)
@@ -180,6 +203,22 @@ export default {
           })
         }
       })
+    },
+    getSoftListEx(name=""){
+      this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
+        if(resJson.success){
+          this.softListEx = resJson.result
+        }
+        else{
+          this.$message.error(resJson.msg)
+          console.error(resJson)
+        }
+      })
+    },
+    filterOption(input, option) {
+      return (
+        option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
+      );
     }
   }
 }

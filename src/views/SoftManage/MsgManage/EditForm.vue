@@ -15,6 +15,17 @@
         v-bind="layout"
       >
         <a-form-model-item
+          label="所属软件"
+          prop="fromSoftId"
+        >
+          <a-select v-model="entity.fromSoftId">
+            <a-select-option
+              v-for="item in softListEx"
+              :key="item.id"
+            >{{item.name}}</a-select-option>
+          </a-select>
+        </a-form-model-item>
+        <a-form-model-item
           label="关键词"
           prop="keyword"
         >
@@ -83,10 +94,12 @@ export default {
       confirmLoading: false,
       entity: {},
       rules: {
+        fromSoftId: [{ required: true, message: '必填' }],
         keyword: [{ required: true, message: '必填' }],
         msg: [{ required: true, message: '必填' }],
         status: [{ required: true, message: '必填' }]
       },
+      softListEx:[],
       title:"编辑回复",
       verList:[],
       softId:null
@@ -101,18 +114,21 @@ export default {
       this.$nextTick(() => {
         this.$refs['form'].clearValidate()
       })
+      this.getSoftListEx()
     },
     openForm(id, softId, title) {
       this.init()
       if(softId){
         this.softId = softId
-        this.entity.fromSoftId = softId
         this.getVerList()
         //修改
         if (id) {
           this.$http.post('/myauth/web/getMsg', { id:id }).then(resJson => {
             if(resJson.success){
               this.entity = resJson.result
+              this.$nextTick(()=>{
+                this.entity.fromSoftId = softId
+              })
             }
             else{
               this.$message.error(resJson.msg)
@@ -156,6 +172,22 @@ export default {
           this.$message.error(resJson.msg)
         }
       })
+    },
+    getSoftListEx(name=""){
+      this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
+        if(resJson.success){
+          this.softListEx = resJson.result
+        }
+        else{
+          this.$message.error(resJson.msg)
+          console.error(resJson)
+        }
+      })
+    },
+    filterOption(input, option) {
+      return (
+        option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
+      );
     }
   }
 }

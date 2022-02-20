@@ -21,23 +21,23 @@
             :md="4"
             :sm="24"
           >
-            <a-form-item label="条件查询">
+            <a-form-model-item label="条件查询">
               <a-input
                 v-model="queryParam.skey"
                 placeholder="软件skey（精准）"
               />
-            </a-form-item>
+            </a-form-model-item>
           </a-col>
           <a-col
             :md="3"
             :sm="24"
           >
-            <a-form-item>
+            <a-form-model-item>
               <a-input
                 v-model="queryParam.name"
                 placeholder="软件名称"
               />
-            </a-form-item>
+            </a-form-model-item>
           </a-col>
           <a-col
             :md="2"
@@ -222,12 +222,30 @@
         slot-scope="text, record"
       >
         <template>
-          <a @click="hanldleVersion(record.id, record.name)">版本管理</a>
-          <a-divider type="vertical" />
-          <a @click="hanldleMsg(record.id, record.name)">回复管理</a>
-          <a-divider type="vertical" />
-          <a @click="hanldleCardPass(record.id, record.name)">卡密管理</a>
-          <a-divider type="vertical" />
+          <a
+            v-if="!isMobile()"
+            @click="hanldleVersion(record.id, record.name)"
+          >版本管理</a>
+          <a-divider
+            v-if="!isMobile()"
+            type="vertical"
+          />
+          <a
+            v-if="!isMobile()"
+            @click="hanldleMsg(record.id, record.name)"
+          >回复管理</a>
+          <a-divider
+            v-if="!isMobile()"
+            type="vertical"
+          />
+          <a
+            v-if="!isMobile()"
+            @click="hanldleCardPass(record.id, record.name)"
+          >卡密管理</a>
+          <a-divider
+            v-if="!isMobile()"
+            type="vertical"
+          />
           <a @click="handleEdit(record.id)">编辑</a>
           <a-divider type="vertical" />
           <a @click="handleDelete(record.id)">删除</a>
@@ -240,9 +258,36 @@
       :afterSubmit="getDataList"
       :behaviorType="behaviorType"
     ></edit-form>
-    <VersionsManage ref="versionsManage"></VersionsManage>
-    <MsgManage ref="msgManage"></MsgManage>
-    <CardPassManage ref="cardPassManage"></CardPassManage>
+    <div v-if="!isMobile()">
+      <a-modal
+        title="版本管理"
+        width="80%"
+        :visible="verVisible"
+        @ok="()=>{this.verVisible=false}"
+        @cancel="()=>{this.verVisible=false}"
+      >
+        <VersionsManage ref="versionsManage"></VersionsManage>
+      </a-modal>
+      <a-modal
+        title="回复管理"
+        width="80%"
+        :visible="msgVisible"
+        @ok="()=>{this.msgVisible=false}"
+        @cancel="()=>{this.msgVisible=false}"
+      >
+        <MsgManage ref="msgManage"></MsgManage>
+      </a-modal>
+
+      <a-modal
+        title="卡密管理"
+        width="80%"
+        :visible="passCardVisible"
+        @ok="()=>{this.passCardVisible=false}"
+        @cancel="()=>{this.passCardVisible=false}"
+      >
+        <CardPassManage ref="cardPassManage"></CardPassManage>
+      </a-modal>
+    </div>
   </a-card>
 </template>
 
@@ -251,6 +296,7 @@ import EditForm from './EditForm'
 import VersionsManage from './VersionsManage/List'
 import MsgManage from './MsgManage/List'
 import CardPassManage from './CardPassManage/List'
+import { mixin, mixinDevice } from '@/utils/mixin'
 
 const columns = [
   { title: '软件名称', align:'center', dataIndex: 'name', width: '8%' },
@@ -267,6 +313,7 @@ const columns = [
 ]
 
 export default {
+  mixins: [mixin, mixinDevice],
   components: {
     EditForm,
     VersionsManage,
@@ -289,7 +336,9 @@ export default {
       loading: false,
       columns,
       queryParam: {},
-      visible: false,
+      verVisible: false,
+      msgVisible: false,
+      passCardVisible: false,
       behaviorType:1
     }
   },
@@ -348,13 +397,22 @@ export default {
       this.$refs.editForm.openForm()
     },
     hanldleVersion(softId, name){
-      this.$refs.versionsManage.openForm(softId,"版本管理-"+name)
+      this.verVisible = true
+      setTimeout(() => {
+        this.$refs.versionsManage.openForm(softId,"版本管理-"+name)
+      }, 200);
     },
     hanldleMsg(softId, name){
-      this.$refs.msgManage.openForm(softId,"回复管理-"+name)
+      this.msgVisible = true
+      setTimeout(() => {
+        this.$refs.msgManage.openForm(softId,"回复管理-"+name)
+      }, 200);
     },
     hanldleCardPass(softId, name){
-      this.$refs.cardPassManage.openForm(softId,"卡密管理-"+name)
+      this.passCardVisible = true
+      setTimeout(() => {
+        this.$refs.cardPassManage.openForm(softId,"卡密管理-"+name)
+      }, 200);
     },
     handleEdit(id) {
       this.behaviorType = 2

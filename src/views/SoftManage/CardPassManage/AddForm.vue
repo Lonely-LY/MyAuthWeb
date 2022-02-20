@@ -15,6 +15,22 @@
         v-bind="layout"
       >
         <a-form-model-item
+          label="所属软件"
+          prop="fromSoftId"
+        >
+          <a-select
+            v-model="entity.fromSoftId"
+            allowClear
+            showSearch
+            :filterOption="filterOption"
+          >
+            <a-select-option
+              v-for="item in softListEx"
+              :key="item.id"
+            >{{item.name}}</a-select-option>
+          </a-select>
+        </a-form-model-item>
+        <a-form-model-item
           label="秒数"
           prop="seconds"
         >
@@ -75,9 +91,11 @@ export default {
       confirmLoading: false,
       entity: {},
       rules: {
+        fromSoftId: [{ required: true, message: '必填' }],
         count: [{ required: true, message: '必填' }],
-        point: [{ required: true, message: '必填' }]
+        // point: [{ required: true, message: '必填' }]
       },
+      softListEx:[],
       title:"编辑卡密",
       softId:null
     }
@@ -91,17 +109,20 @@ export default {
       this.$nextTick(() => {
         this.$refs['form'].clearValidate()
       })
+      this.getSoftListEx()
     },
     openForm(id, softId, title) {
       this.init()
       if(softId){
         this.softId = softId
-        this.entity.fromSoftId = softId
         //修改
         if (id) {
           this.$http.post('/myauth/web/getCard', { id:id }).then(resJson => {
             if(resJson.success){
               this.entity = resJson.result
+              this.$nextTick(()=>{
+                this.entity.fromSoftId = softId
+              })
             }
             else{
               this.$message.error(resJson.msg)
@@ -116,6 +137,10 @@ export default {
     handleSubmit() {
       this.$refs['form'].validate(valid => {
         if (!valid) {
+          return
+        }
+        if(!this.entity.point && !this.entity.seconds){
+          this.$message.error("点数和秒数不可同时为空")
           return
         }
         let url = this.behaviorType==1 ? "/myauth/web/addCard" : this.behaviorType==2 ? "/myauth/web/updCard" : "";
@@ -134,6 +159,25 @@ export default {
           })
         }
       })
+    },
+    getSoftListEx(name=""){
+      this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
+        if(resJson.success){
+          this.softListEx = resJson.result
+          if(resJson.result.length>0){
+            this.softId = resJson.result[0].id
+          }
+        }
+        else{
+          this.$message.error(resJson.msg)
+          console.error(resJson)
+        }
+      })
+    },
+    filterOption(input, option) {
+      return (
+        option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
+      );
     }
   }
 }

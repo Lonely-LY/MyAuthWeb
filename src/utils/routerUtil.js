@@ -75,6 +75,18 @@ const fixationRouter = [
         path: '/SoftManage/List',
         title: '软件管理'
       },
+      {
+        path: '/SoftManage/VersionsManage/List',
+        title: '版本管理'
+      },
+      {
+        path: '/SoftManage/MsgManage/List',
+        title: '回复管理'
+      },
+      {
+        path: '/SoftManage/CardPassManage/List',
+        title: '卡密管理'
+      },
     ]
   }
 ]

@@ -79,12 +79,14 @@ export default {
       this.init()
       if(softId){
         this.softId = softId
-        this.entity.fromSoftId = softId
         //修改
         if (id) {
           this.$http.post('/myauth/web/getCard', { id:id }).then(resJson => {
             if(resJson.success){
               this.entity = resJson.result
+              this.$nextTick(()=>{
+                this.entity.fromSoftId = softId
+              })
             }
             else{
               this.$message.error(resJson.msg)
@@ -99,6 +101,10 @@ export default {
     handleSubmit() {
       this.$refs['form'].validate(valid => {
         if (!valid) {
+          return
+        }
+        if(!this.entity.point && !this.entity.seconds){
+          this.$message.error("点数和秒数不可同时为空")
           return
         }
         let url = "/myauth/web/updCard";

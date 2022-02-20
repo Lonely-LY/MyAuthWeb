@@ -1,186 +1,204 @@
 <template>
-  <a-modal
+  <!-- <a-modal
     :title="this.title"
     width="80%"
     :visible="visible"
     @ok="()=>{this.visible=false}"
     @cancel="()=>{this.visible=false}"
-  >
-    <a-card :bordered="false">
-      <div
-        class="table-operator"
-        style="margin-bottom:15px"
+  > -->
+  <a-card :bordered="false">
+    <div
+      class="table-operator"
+      style="margin-bottom:15px"
+    >
+      <a-button
+        type="primary"
+        icon="plus"
+        @click="hanldleAdd(softId)"
+      >新建</a-button>
+
+      <a-button
+        type="primary"
+        icon="redo"
+        @click="getDataList()"
+        style="margin-left:15px"
+      >刷新</a-button>
+    </div>
+
+    <div class="table-page-search-wrapper">
+      <a-form layout="inline">
+        <a-row :gutter="10">
+          <a-col
+            :md="4"
+            :sm="24"
+          >
+            <a-form-model-item label="条件查询">
+              <a-select
+                v-model="queryParam.fromSoftId"
+                allowClear
+                showSearch
+                :filterOption="filterOption"
+                placeholder="所属软件"
+              >
+                <a-select-option
+                  v-for="item in softListEx"
+                  :key="item.id"
+                >{{item.name}}</a-select-option>
+              </a-select>
+            </a-form-model-item>
+          </a-col>
+          <a-col
+            :md="3"
+            :sm="24"
+          >
+            <a-form-model-item>
+              <a-input
+                v-model="queryParam.ver"
+                placeholder="版本号(精准)"
+              />
+            </a-form-model-item>
+          </a-col>
+          <a-col
+            :md="3"
+            :sm="24"
+          >
+            <a-form-model-item>
+              <a-input
+                v-model="queryParam.vkey"
+                placeholder="版本key(精准)"
+              />
+            </a-form-model-item>
+          </a-col>
+          <a-col
+            :md="3"
+            :sm="24"
+          >
+            <a-form-model-item>
+              <a-select
+                v-model="queryParam.updType"
+                allowClear
+                placeholder="更新模式"
+              >
+                <a-select-option :key="1">强制</a-select-option>
+                <a-select-option :key="0">可选</a-select-option>
+              </a-select>
+            </a-form-model-item>
+          </a-col>
+          <a-col
+            :md="2"
+            :sm="24"
+          >
+            <a-form-model-item>
+              <a-select
+                v-model="queryParam.status"
+                allowClear
+                placeholder="状态"
+              >
+                <a-select-option :key="1">正常</a-select-option>
+                <a-select-option :key="0">停用</a-select-option>
+              </a-select>
+            </a-form-model-item>
+          </a-col>
+
+          <a-col
+            :md="4"
+            :sm="24"
+          >
+            <a-button
+              type="primary"
+              @click="getDataList"
+            >查询</a-button>
+            <a-button
+              style="margin-left: 8px"
+              @click="() => (queryParam = {})"
+            >重置</a-button>
+          </a-col>
+        </a-row>
+      </a-form>
+    </div>
+
+    <a-table
+      ref="table"
+      :columns="columns"
+      :rowKey="row => row.id"
+      :dataSource="data"
+      :pagination="pagination"
+      :loading="loading"
+      @change="handleTableChange"
+      :bordered="true"
+      size="small"
+    >
+      <span
+        slot="status"
+        slot-scope="text"
       >
-        <a-button
-          type="primary"
-          icon="plus"
-          @click="hanldleAdd(softId)"
-          v-if="softId"
-        >新建</a-button>
+        <a-tag
+          color="#f50"
+          v-if="text==0"
+        >停用</a-tag>
+        <a-tag
+          color="#108ee9"
+          v-else-if="text==1"
+        >正常</a-tag>
+        <a-tag
+          color="#2db7f5"
+          v-else
+        >未知</a-tag>
+      </span>
 
-        <a-button
-          type="primary"
-          icon="redo"
-          @click="getDataList()"
-          style="margin-left:15px"
-        >刷新</a-button>
-      </div>
-
-      <div class="table-page-search-wrapper">
-        <a-form layout="inline">
-          <a-row :gutter="10">
-            <a-col
-              :md="4"
-              :sm="24"
-            >
-              <a-form-item label="条件查询">
-                <a-input
-                  v-model="queryParam.ver"
-                  placeholder="版本号（精准）"
-                />
-              </a-form-item>
-            </a-col>
-            <a-col
-              :md="3"
-              :sm="24"
-            >
-              <a-form-item>
-                <a-input
-                  v-model="queryParam.vkey"
-                  placeholder="版本key（精准）"
-                />
-              </a-form-item>
-            </a-col>
-            <a-col
-              :md="3"
-              :sm="24"
-            >
-              <a-form-model-item>
-                <a-select
-                  v-model="queryParam.updType"
-                  allowClear
-                  placeholder="更新模式"
-                >
-                  <a-select-option :key="1">强制</a-select-option>
-                  <a-select-option :key="0">可选</a-select-option>
-                </a-select>
-              </a-form-model-item>
-            </a-col>
-            <a-col
-              :md="2"
-              :sm="24"
-            >
-              <a-form-model-item>
-                <a-select
-                  v-model="queryParam.status"
-                  allowClear
-                  placeholder="状态"
-                >
-                  <a-select-option :key="1">正常</a-select-option>
-                  <a-select-option :key="0">停用</a-select-option>
-                </a-select>
-              </a-form-model-item>
-            </a-col>
-
-            <a-col
-              :md="4"
-              :sm="24"
-            >
-              <a-button
-                type="primary"
-                @click="getDataList"
-              >查询</a-button>
-              <a-button
-                style="margin-left: 8px"
-                @click="() => (queryParam = {fromSoftId:softId})"
-              >重置</a-button>
-            </a-col>
-          </a-row>
-        </a-form>
-      </div>
-
-      <a-table
-        ref="table"
-        :columns="columns"
-        :rowKey="row => row.id"
-        :dataSource="data"
-        :pagination="pagination"
-        :loading="loading"
-        @change="handleTableChange"
-        :bordered="true"
-        size="small"
+      <span
+        slot="updType"
+        slot-scope="text"
       >
-        <span
-          slot="status"
-          slot-scope="text"
-        >
-          <a-tag
-            color="#f50"
-            v-if="text==0"
-          >停用</a-tag>
-          <a-tag
-            color="#108ee9"
-            v-else-if="text==1"
-          >正常</a-tag>
-          <a-tag
-            color="#2db7f5"
-            v-else
-          >未知</a-tag>
-        </span>
+        <a-tag
+          color="#f50"
+          v-if="text==0"
+        >可选</a-tag>
+        <a-tag
+          color="#108ee9"
+          v-else-if="text==1"
+        >强制</a-tag>
+        <a-tag
+          color="#2db7f5"
+          v-else
+        >未知</a-tag>
+      </span>
 
-        <span
-          slot="updType"
-          slot-scope="text"
-        >
-          <a-tag
-            color="#f50"
-            v-if="text==0"
-          >可选</a-tag>
-          <a-tag
-            color="#108ee9"
-            v-else-if="text==1"
-          >强制</a-tag>
-          <a-tag
-            color="#2db7f5"
-            v-else
-          >未知</a-tag>
-        </span>
+      <span
+        slot="updTime"
+        slot-scope="text"
+      >
+        {{getFormatDate(text)}}
+      </span>
 
-        <span
-          slot="updTime"
-          slot-scope="text"
-        >
-          {{getFormatDate(text)}}
-        </span>
+      <a-tooltip
+        slot="longText"
+        slot-scope="text"
+      >
+        <span slot="title">
+          {{text}}
+        </span>{{getSubStr(text)}}
+      </a-tooltip>
 
-        <a-tooltip
-          slot="longText"
-          slot-scope="text"
-        >
-          <span slot="title">
-            {{text}}
-          </span>{{getSubStr(text)}}
-        </a-tooltip>
+      <span
+        slot="action"
+        slot-scope="text, record"
+      >
+        <template>
+          <a @click="handleEdit(record.fromSoftId, record.vkey)">编辑</a>
+          <a-divider type="vertical" />
+          <a @click="handleDelete(record.id)">删除</a>
+        </template>
+      </span>
+    </a-table>
 
-        <span
-          slot="action"
-          slot-scope="text, record"
-        >
-          <template>
-            <a @click="handleEdit(record.fromSoftId, record.vkey)">编辑</a>
-            <a-divider type="vertical" />
-            <a @click="handleDelete(record.id)">删除</a>
-          </template>
-        </span>
-      </a-table>
-
-      <edit-form
-        ref="editForm"
-        :afterSubmit="getDataList"
-        :behaviorType="behaviorType"
-      ></edit-form>
-    </a-card>
-  </a-modal>
+    <edit-form
+      ref="editForm"
+      :afterSubmit="getDataList"
+      :behaviorType="behaviorType"
+    ></edit-form>
+  </a-card>
+  <!-- </a-modal> -->
 </template>
 
 <script>
@@ -202,7 +220,10 @@ export default {
     EditForm
   },
   mounted() {
-    // this.getDataList()
+    this.getSoftListEx()
+    setTimeout(()=>{
+      this.getDataList()
+    },300)
   },
   data() {
     return {
@@ -216,14 +237,16 @@ export default {
       sorter: { field: 'Id', order: 'asc' },
       loading: false,
       columns,
-      queryParam: {fromSoftId:1},
+      queryParam: {fromSoftId:0},
       visible: false,
 
       getSubStr:(str,length=20)=>{
         return str==null? "" : str.length<20 ? str : str.substr(0, length)+"…"
       },
 
-      softId:"",
+      softListEx:[],
+
+      softId:0,
       title:"版本管理",
       behaviorType:1
     }
@@ -323,6 +346,26 @@ export default {
           this.$message.error(resJson.msg)
         }
       })
+    },
+    getSoftListEx(name=""){
+      this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
+        if(resJson.success){
+          this.softListEx = resJson.result
+          if(resJson.result.length>0){
+            this.softId = resJson.result[0].id
+            this.queryParam.fromSoftId = resJson.result[0].id
+          }
+        }
+        else{
+          this.$message.error(resJson.msg)
+          console.error(resJson)
+        }
+      })
+    },
+    filterOption(input, option) {
+      return (
+        option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
+      );
     }
   }
 }
