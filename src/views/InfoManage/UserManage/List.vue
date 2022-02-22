@@ -42,17 +42,15 @@
             </a-form-model-item>
           </a-col>
           <a-col
-            :md="4"
+            :md="2"
             :sm="24"
           >
-            <a-form-model-item
-              label="所属版本"
-              prop="fromVerId"
-            >
+            <a-form-model-item prop="fromVerId">
               <a-select
                 v-model="queryParam.fromVerId"
                 allowClear
                 @change="verChange"
+                placeholder="所属版本"
               >
                 <a-select-option
                   v-for="item in verList"
@@ -62,7 +60,7 @@
             </a-form-model-item>
           </a-col>
           <a-col
-            :md="3"
+            :md="2"
             :sm="24"
           >
             <a-form-model-item>
@@ -73,7 +71,7 @@
             </a-form-model-item>
           </a-col>
           <a-col
-            :md="3"
+            :md="2"
             :sm="24"
           >
             <a-form-model-item>
@@ -84,7 +82,7 @@
             </a-form-model-item>
           </a-col>
           <a-col
-            :md="3"
+            :md="2"
             :sm="24"
           >
             <a-form-model-item>
@@ -94,98 +92,102 @@
               />
             </a-form-model-item>
           </a-col>
-          <a-col
-            :md="3"
-            :sm="24"
-          >
-            <a-form-model-item>
-              <a-input
-                v-model="queryParam.qq"
-                placeholder="QQ"
-              />
-            </a-form-model-item>
-          </a-col>
-          <a-col
-            :md="3"
-            :sm="24"
-          >
-            <a-form-model-item>
-              <a-input
-                v-model="queryParam.lastIp"
-                placeholder="最后登录IP"
-              />
-            </a-form-model-item>
-          </a-col>
-          <a-col
-            :md="3"
-            :sm="24"
-          >
-            <a-form-model-item>
-              <a-input
-                v-model="queryParam.lastTime"
-                placeholder="最后登录时间"
-              />
-            </a-form-model-item>
-          </a-col>
-          <a-col
-            :md="3"
-            :sm="24"
-          >
-            <a-form-model-item>
-              <a-input
-                v-model="queryParam.authTime"
-                placeholder="授权到期时间"
-              />
-            </a-form-model-item>
-          </a-col>
-          <a-col
-            :md="3"
-            :sm="24"
-          >
-            <a-form-model-item>
-              <a-input
-                v-model="queryParam.deviceInfo"
-                placeholder="最后登录的设备"
-              />
-            </a-form-model-item>
-          </a-col>
-          <a-col
-            :md="3"
-            :sm="24"
-          >
-            <a-form-model-item>
-              <a-input
-                v-model="queryParam.deviceCode"
-                placeholder="最后登录的设备机器码"
-              />
-            </a-form-model-item>
-          </a-col>
-          <a-col
-            :md="3"
-            :sm="24"
-          >
-            <a-form-model-item>
-              <a-input
-                v-model="queryParam.ckey"
-                placeholder="卡密"
-              />
-            </a-form-model-item>
-          </a-col>
-          <a-col
-            :md="3"
-            :sm="24"
-          >
-            <a-form-model-item>
-              <a-input
-                v-model="queryParam.remark"
-                placeholder="备注"
-              />
-            </a-form-model-item>
-          </a-col>
+          <div v-if="expansion">
+            <a-col
+              :md="2"
+              :sm="24"
+            >
+              <a-form-model-item>
+                <a-input
+                  v-model="queryParam.qq"
+                  placeholder="QQ"
+                />
+              </a-form-model-item>
+            </a-col>
+            <a-col
+              :md="3"
+              :sm="24"
+            >
+              <a-form-model-item>
+                <a-input
+                  v-model="queryParam.lastIp"
+                  placeholder="最后登录IP"
+                />
+              </a-form-model-item>
+            </a-col>
+            <a-col
+              :md="3"
+              :sm="24"
+            >
+              <a-form-model-item>
+                <a-input
+                  v-model="queryParam.lastTime"
+                  placeholder="最后登录时间戳"
+                />
+              </a-form-model-item>
+            </a-col>
+            <a-col
+              :md="3"
+              :sm="24"
+            >
+              <a-form-model-item>
+                <a-input
+                  v-model="queryParam.authTime"
+                  placeholder="授权到期时间戳"
+                />
+              </a-form-model-item>
+            </a-col>
+            <a-col
+              :md="3"
+              :sm="24"
+            >
+              <a-form-model-item>
+                <a-input
+                  v-model="queryParam.deviceInfo"
+                  placeholder="最后登录的设备"
+                />
+              </a-form-model-item>
+            </a-col>
+            <a-col
+              :md="3"
+              :sm="24"
+            >
+              <a-form-model-item>
+                <a-input
+                  v-model="queryParam.deviceCode"
+                  placeholder="最后登录的设备机器码"
+                />
+              </a-form-model-item>
+            </a-col>
+            <a-col
+              :md="3"
+              :sm="24"
+            >
+              <a-form-model-item>
+                <a-input
+                  v-model="queryParam.ckey"
+                  placeholder="卡密"
+                />
+              </a-form-model-item>
+            </a-col>
+            <a-col
+              :md="3"
+              :sm="24"
+            >
+              <a-form-model-item>
+                <a-input
+                  v-model="queryParam.remark"
+                  placeholder="备注"
+                />
+              </a-form-model-item>
+            </a-col>
+          </div>
+
           <a-col
             :md="4"
             :sm="24"
           >
+
             <a-button
               type="primary"
               @click="getDataList"
@@ -194,6 +196,14 @@
               style="margin-left: 8px"
               @click="() => (queryParam = {})"
             >重置</a-button>
+            <div
+              style="display:inline;margin-left:15px;"
+              @click="expansionX"
+            >
+              <a>
+                <a-icon :type="iconType" />{{expansion ? "收起" : "展开"}}
+              </a>
+            </div>
           </a-col>
         </a-row>
       </a-form>
@@ -208,7 +218,7 @@
       :loading="loading"
       @change="handleTableChange"
       :bordered="true"
-      :scroll="{x:1800}"
+      :scroll="{x:2000}"
       size="small"
     >
       <span
@@ -277,24 +287,24 @@
 import EditForm from './EditForm'
 
 const columns = [
-  { title: '所属软件', align:'center', fixed: 'left', dataIndex: 'fromSoftName', width: '8%' },
-  { title: '用户', align:'center', fixed: 'left', dataIndex: 'user', width: '8%' },
-  { title: '密码', align:'center', dataIndex: 'pass', width: '8%' },
-  { title: '昵称', align:'center', dataIndex: 'name', width: '8%' },
-  { title: '点数', align:'center', dataIndex: 'point', width: '8%' },
-  { title: 'QQ', align:'center', dataIndex: 'qq', width: '8%' },
-  { title: '最后登录IP', align:'center', dataIndex: 'lastIp', width: '8%' },
-  { title: '最后登录时间', align:'center', dataIndex: 'lastTime', width: '8%' , scopedSlots: { customRender: 'time' } },
-  { title: '注册时间', align:'center', dataIndex: 'regTime', width: '8%' , scopedSlots: { customRender: 'time' } },
-  { title: '授权时间', align:'center', dataIndex: 'authTime', width: '8%' , scopedSlots: { customRender: 'time' } },
-  { title: '软件Key', align:'center', dataIndex: 'fromSoftKey', width: '8%' },
-  { title: '软件版本Key', align:'center', dataIndex: 'fromVerKey', width: '8%' },
-  { title: 'Token', align:'center', dataIndex: 'token', width: '15%' },
-  { title: '登录设备信息', align:'center', dataIndex: 'deviceInfo', width: '8%' },
+  { title: '所属软件', align:'center', fixed: 'left', dataIndex: 'fromSoftName', width: 100 },
+  { title: '用户', align:'center', fixed: 'left', dataIndex: 'user', width: 100, scopedSlots: { customRender: 'longText' } },
+  { title: '昵称', align:'center', dataIndex: 'name', width: '8%', scopedSlots: { customRender: 'longText' } },
+  { title: '密码', align:'center', dataIndex: 'pass', width: '8%', scopedSlots: { customRender: 'longText' } },
+  { title: '点数', align:'center', dataIndex: 'point', width: '8%', scopedSlots: { customRender: 'longText' } },
+  { title: 'QQ', align:'center', dataIndex: 'qq', width: '8%', scopedSlots: { customRender: 'longText' } },
+  { title: '最后登录IP', align:'center', dataIndex: 'lastIp', width: '10%', scopedSlots: { customRender: 'longText' } },
+  { title: '最后登录时间', align:'center', dataIndex: 'lastTime', width: '8%', scopedSlots: { customRender: 'time' } },
+  { title: '注册时间', align:'center', dataIndex: 'regTime', width: '8%', scopedSlots: { customRender: 'time' } },
+  { title: '授权到期时间', align:'center', dataIndex: 'authTime', width: '8%', scopedSlots: { customRender: 'time' } },
+  { title: '软件Key', align:'center', dataIndex: 'fromSoftKey', width: '10%', scopedSlots: { customRender: 'longText' } },
+  { title: '软件版本Key', align:'center', dataIndex: 'fromVerKey', width: '10%', scopedSlots: { customRender: 'longText' } },
+  { title: 'Token', align:'center', dataIndex: 'token', width: '10%', scopedSlots: { customRender: 'longText' } },
+  { title: '登录设备信息', align:'center', dataIndex: 'deviceInfo', width: '10%' },
   { title: '登录设备机器码', align:'center', dataIndex: 'deviceCode', width: '8%' },
-  { title: '卡密', align:'center', dataIndex: 'ckey', width: '8%' },
-  { title: '备注', align:'center', dataIndex: 'remark', width: '8%', scopedSlots: { customRender: 'longText' } },
-  { title: '操作', dataIndex: 'action', align:'center', fixed: 'right', scopedSlots: { customRender: 'action' } }
+  { title: '卡密', align:'center', dataIndex: 'ckey', width: '8%', scopedSlots: { customRender: 'longText' } },
+  { title: '备注', align:'center', dataIndex: 'remark', width: '15%', scopedSlots: { customRender: 'longText' } },
+  { title: '操作', dataIndex: 'action', align:'center', fixed: 'right', width: 100, scopedSlots: { customRender: 'action' } }
 ]
 
 export default {
@@ -324,10 +334,12 @@ export default {
       visible: false,
 
       getSubStr:(str,length=20)=>{
-        return str==null? "" : str.length<20 ? str : str.substr(0, length)+"…"
+        return (str==null || str=="")? "-" : str.length<20 ? str : str.substr(0, length)+"…"
       },
       softListEx:[],
       verList:[],
+      iconType:"down",
+      expansion:false,
 
       softId:"",
       title:"回复管理",
@@ -335,6 +347,13 @@ export default {
     }
   },
   methods: {
+    expansionX(){
+      this.expansion = !this.expansion
+      if(this.iconType=='down'){
+        this.iconType='up'
+        }
+      else if(this.iconType=='up')this.iconType='down'
+    },
     openForm(softId,title){
       if(!softId){
         this.$message.error("缺少软件id")
@@ -349,7 +368,9 @@ export default {
       this.queryParam.fromSoftId = softId
       this.getDataList()
     },
-    getFormatDate(nS) {    
+    getFormatDate(nS) {
+      if(!nS)return "-"
+      if(parseInt(nS)==-1)return "永久"
       let date = new Date(parseInt(nS) * 1000);
       let formatDate = (now) => {
         var year = now.getFullYear();

@@ -19,7 +19,7 @@
           prop="fromSoftId"
         >
           <a-select
-            v-model="queryParam.fromSoftId"
+            v-model="entity.fromSoftId"
             allowClear
             showSearch
             :filterOption="filterOption"
@@ -85,8 +85,8 @@
           <a-date-picker
             v-model="entity.authTime"
             show-time
-            valueFormat="x"
-            placeholder="Select Time"
+            valueFormat="X"
+            placeholder="到期时间"
           />
         </a-form-model-item>
         <a-form-model-item
@@ -137,12 +137,10 @@ export default {
       entity: {},
       rules: {
         fromSoftId: [{ required: true, message: '必填' }],
-        keyword: [{ required: true, message: '必填' }],
-        msg: [{ required: true, message: '必填' }],
-        status: [{ required: true, message: '必填' }]
+        user: [{ required: true, message: '必填' }]
       },
       softListEx:[],
-      title:"编辑回复",
+      title:"编辑用户",
       verList:[],
       softId:null
     }
@@ -168,11 +166,9 @@ export default {
         if (id) {
           this.$http.post('/myauth/web/getUser', { id:id }).then(resJson => {
             if(resJson.success){
-              this.entity = resJson.result
-              this.$nextTick(()=>{
-                this.entity.fromSoftId = softId
-                this.entity.authTime = moment(resJson.result.authTime)
-              })
+              let temp = {...resJson.result}
+              temp.authTime = temp.authTime==-1 ? null : moment.unix(resJson.result.authTime)
+              this.entity = temp
             }
             else{
               this.$message.error(resJson.msg)
@@ -189,23 +185,24 @@ export default {
         if (!valid) {
           return
         }
-        // this.entity.authTime = moment(this.entity.authTime).valueOf();
-        console.info("entity:",this.entity)
-        // let url = this.behaviorType==1 ? "/myauth/web/addUser" : this.behaviorType==2 ? "/myauth/web/updUser" : "";
-        // this.confirmLoading = true
-        // if(url){
-        //   this.$http.post(url, this.entity).then(resJson => {
-        //     this.confirmLoading = false
+        let entityX ={...this.entity}
+        entityX.authTime = this.entity.authTime ? this.entity.authTime.unix().toString() : "-1";
+        console.info("entityX:",entityX)
+        let url = this.behaviorType==1 ? "/myauth/web/addUser" : this.behaviorType==2 ? "/myauth/web/updUser" : "";
+        this.confirmLoading = true
+        if(url){
+          this.$http.post(url, entityX).then(resJson => {
+            this.confirmLoading = false
 
-        //     if (resJson.success) {
-        //       this.$message.success('操作成功!')
-        //       this.afterSubmit()
-        //       this.visible = false
-        //     } else {
-        //       this.$message.error(resJson.msg)
-        //     }
-        //   })
-        // }
+            if (resJson.success) {
+              this.$message.success('操作成功!')
+              this.afterSubmit()
+              this.visible = false
+            } else {
+              this.$message.error(resJson.msg)
+            }
+          })
+        }
       })
     },
     softChange(value){

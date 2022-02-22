@@ -42,17 +42,15 @@
             </a-form-model-item>
           </a-col>
           <a-col
-            :md="4"
+            :md="2"
             :sm="24"
           >
-            <a-form-model-item
-              label="所属版本"
-              prop="fromVerId"
-            >
+            <a-form-model-item prop="fromVerId">
               <a-select
                 v-model="queryParam.fromVerId"
                 allowClear
                 @change="verChange"
+                placeholder="所属版本"
               >
                 <a-select-option
                   v-for="item in verList"
