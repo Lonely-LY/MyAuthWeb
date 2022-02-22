@@ -60,31 +60,40 @@ const fixationRouter = [
   {
     title: '首页',
     icon: 'home',
-    children: [
-      {
-        path: '/Home/Introduce',
-        title: '主页'
-      },
-    ]
+    // children: [
+    //   {
+    path: '/Home/Introduce',
+    //   },
+    // ]
   },
   {
-    title: '软件管理',
+    title: '信息管理',
     icon: 'gold',
     children: [
       {
-        path: '/SoftManage/List',
+        path: '/InfoManage/SoftManage/List',
         title: '软件管理'
       },
       {
-        path: '/SoftManage/VersionsManage/List',
+        path: '/InfoManage/VersionsManage/List',
         title: '版本管理'
       },
       {
-        path: '/SoftManage/MsgManage/List',
+        path: '/InfoManage/UserManage/List',
+        title: '用户管理'
+      }
+    ]
+  },
+  {
+    title: '数据维护',
+    icon: 'gold',
+    children: [
+      {
+        path: '/DataMaintenance/MsgManage/List',
         title: '回复管理'
       },
       {
-        path: '/SoftManage/CardPassManage/List',
+        path: '/DataMaintenance/CardPassManage/List',
         title: '卡密管理'
       },
     ]
