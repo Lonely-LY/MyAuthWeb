@@ -96,6 +96,10 @@ const fixationRouter = [
         path: '/DataMaintenance/CardPassManage/List',
         title: '卡密管理'
       },
+      {
+        path: '/DataMaintenance/FuncManage/List',
+        title: '函数管理'
+      },
     ]
   }
 ]
