@@ -45,7 +45,8 @@
           label="回复内容"
           prop="msg"
         >
-          <a-input
+          <a-textarea
+            :rows="4"
             v-model="entity.msg"
             autocomplete="off"
           />

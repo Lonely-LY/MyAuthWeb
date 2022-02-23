@@ -99,7 +99,8 @@
           prop="msg"
           v-if="isAddMsg && behaviorType==1"
         >
-          <a-input
+          <a-textarea
+            :rows="4"
             v-model="entity.msg"
             autocomplete="off"
           />

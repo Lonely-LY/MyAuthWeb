@@ -39,6 +39,7 @@
                 showSearch
                 :filterOption="filterOption"
                 placeholder="所属软件"
+                @change="softChange"
               >
                 <a-select-option
                   v-for="item in softListEx"
@@ -283,6 +284,9 @@ export default {
       this.pagination = { ...pagination }
       this.filters = { ...filters }
       this.sorter = { ...sorter }
+      this.getDataList()
+    },
+    softChange(){
       this.getDataList()
     },
     getDataList() {
