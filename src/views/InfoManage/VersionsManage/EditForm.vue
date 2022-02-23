@@ -5,7 +5,7 @@
     :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="handleSubmit"
-    @cancel="()=>{this.visible=false}"
+    @cancel="()=>{this.visible=false;this.isAddMsg = false}"
   >
     <a-spin :spinning="confirmLoading">
       <a-form-model
@@ -189,6 +189,7 @@ export default {
         }
         let url = this.behaviorType==1 ? "/myauth/web/addVersion" : this.behaviorType==2 ? "/myauth/web/updVersion" : "";
         url = this.isAddMsg ? "/myauth/web/addVersionAndMsg" : url
+        this.isAddMsg = false
         this.confirmLoading = true
         if(url){
           this.$http.post(url, this.entity).then(resJson => {
