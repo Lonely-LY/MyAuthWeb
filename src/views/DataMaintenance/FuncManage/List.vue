@@ -25,8 +25,8 @@
 
       <a-button
         type="primary"
-        @click="handleOpenRunJs()"
-      >运行测试</a-button>
+        @click="handleOpenRunJs(null,'函数调试')"
+      >函数调试</a-button>
     </div>
 
     <div class="table-page-search-wrapper">
@@ -168,9 +168,9 @@
         slot-scope="text, record"
       >
         <template>
-          <a @click="handleOpenRunJs(record.id)">运行测试</a>
+          <a @click="handleOpenRunJs(record.id,'运行测试')">运行测试</a>
           <a-divider type="vertical" />
-          <a @click="handleEdit(record.fromSoftId, record.id)">编辑</a>
+          <a @click="handleEdit(null, record.id)">编辑</a>
           <a-divider type="vertical" />
           <a @click="handleDelete(record.id)">删除</a>
         </template>
@@ -360,8 +360,8 @@ export default {
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
       );
     },
-    handleOpenRunJs(id){
-      this.$refs.runJsTest.openForm(id)
+    handleOpenRunJs(id,title){
+      this.$refs.runJsTest.openForm(id,title)
     }
   }
 }

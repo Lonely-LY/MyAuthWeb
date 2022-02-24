@@ -17,6 +17,7 @@
         <a-form-model-item
           label="所属软件"
           prop="fromSoftId"
+          v-if="this.fromSoftId"
         >
           <a-select
             v-model="entity.fromSoftId"
@@ -66,7 +67,7 @@
         >
           <a-textarea
             :rows="4"
-            v-model="entity.msg"
+            v-model="entity.remark"
             autocomplete="off"
           />
         </a-form-model-item>
@@ -121,8 +122,8 @@ export default {
     },
     openForm(softId, id, title) {
       this.init()
+      this.fromSoftId = softId
       if(id){
-        this.fromSoftId = softId
         this.$http.post('/myauth/web/getJs', { id:id }).then(resJson => {
           if(resJson.success){
             this.entity = resJson.result

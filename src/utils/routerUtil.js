@@ -68,7 +68,7 @@ const fixationRouter = [
   },
   {
     title: '信息管理',
-    icon: 'gold',
+    icon: 'reconciliation',
     children: [
       {
         path: '/InfoManage/SoftManage/List',

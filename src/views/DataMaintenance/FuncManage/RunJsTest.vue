@@ -103,7 +103,7 @@
           <a-button
             @click="runJsBackTest"
             type="primary"
-          >后端执行</a-button>
+          >执行</a-button>
         </a-form-model-item>
 
       </a-form-model>
@@ -113,11 +113,7 @@
 </template>
 
 <script>
-const funcStr1 = "function ipToHex(c1){	var ip = c1;	var arr = ip.split(\".\");	var ret = \"\";	for(var i = 0;i < arr.length;i++){		var tmp = parseInt(arr[i]).toString(16).toUpperCase();		if(tmp.length==1){			tmp = \"0\" + tmp;		}		if(i==0){			ret = tmp;		}else{			ret = ret + \" \" + tmp;		}	}	return ret;}"
-const funcStr2 = "function test1(c1, c2){return test2(c1,c2,10); } function test2(c1,c2.c3){return c1+c2+c3;}"
-const funcStr3 = "function test1(c1, c2){return c1*c2; }"
 
-import {createExpInstance} from '@/views/DataMaintenance/FuncManage/runJs'
 export default {
   data(){
     return{
@@ -133,10 +129,7 @@ export default {
         // fromSoftId: [{ required: true, message: '必填' }],
       },
       data:{},
-      jsRes:"",
-      funcStr1,
-      funcStr2,
-      funcStr3
+      jsRes:""
     }
   },
   mounted(){
@@ -144,18 +137,12 @@ export default {
   methods:{
     runJsTest(){
 
-      // let paramsEntity = JSON.parse()
-      // let expStr = funcStr2
-
-      // let expInstance = new createExpInstance({});
-      // let expValue = expInstance.getValue(expStr);
-      // console.info("expValue:",expValue)
-      // let res = expValue(4,5)
-      // console.info("res:",res)
-
     },
-    openForm(id){
+    openForm(id,title){
       this.visible = true
+      this.entity = {}
+      this.data = {}
+      this.jsRes = ""
       if(id){
         this.$http.post('/myauth/web/getJs', { id:id }).then(resJson => {
           if(resJson.success){
@@ -167,21 +154,33 @@ export default {
           }
         })
       }
+      if(title){
+        this.title = title
+      }
     },
     runJsBackTest(){
       if(this.entity.id){
         this.$http.post('/myauth/web/runJs', { id:this.entity.id,data:{...this.data} }).then(resJson => {
-        if(resJson.success){
-          this.jsRes = JSON.stringify(resJson.result, null, '\t');
-        }
-        else{
-          this.$message.error(resJson.msg)
-          console.error(resJson)
-        }
-      })
+          if(resJson.success){
+            this.jsRes = JSON.stringify(resJson.result.ret, null, '\t');
+          }
+          else{
+            this.$message.error(resJson.msg)
+            console.error(resJson)
+          }
+        })
       }
       else{
         //调用后端方法传递funcstr和params进行解析
+        this.$http.post('/myauth/web/testJs', { jsFun:this.entity.jsFun, jsContent:this.entity.jsContent, data:{...this.data} }).then(resJson => {
+          if(resJson.success){
+            this.jsRes = JSON.stringify(resJson.result.ret, null, '\t');
+          }
+          else{
+            this.$message.error(resJson.msg)
+            console.error(resJson)
+          }
+        })
       }
     }
   }
