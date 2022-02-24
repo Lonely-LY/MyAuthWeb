@@ -162,7 +162,7 @@ export default {
       if(this.entity.id){
         this.$http.post('/myauth/web/runJs', { id:this.entity.id,data:{...this.data} }).then(resJson => {
           if(resJson.success){
-            this.jsRes = JSON.stringify(resJson.result.ret, null, '\t');
+            this.jsRes = resJson.result.ret;
           }
           else{
             this.$message.error(resJson.msg)
@@ -174,7 +174,7 @@ export default {
         //调用后端方法传递funcstr和params进行解析
         this.$http.post('/myauth/web/testJs', { jsFun:this.entity.jsFun, jsContent:this.entity.jsContent, data:{...this.data} }).then(resJson => {
           if(resJson.success){
-            this.jsRes = JSON.stringify(resJson.result.ret, null, '\t');
+            this.jsRes = resJson.result.ret;
           }
           else{
             this.$message.error(resJson.msg)
