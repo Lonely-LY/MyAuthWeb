@@ -15,7 +15,6 @@
         icon="minus"
         @click="handleDelete(selectedRowKeys)"
         :disabled="!hasSelected()"
-        style="margin-left:15px"
         :loading="loading"
       >删除</a-button>
       <a-button
@@ -23,7 +22,6 @@
         icon="minus"
         @click="handleBanCard(selectedRowKeys)"
         :disabled="!hasSelected()"
-        style="margin-left:15px"
         :loading="loading"
       >禁用卡密</a-button>
       <a-button
@@ -31,14 +29,18 @@
         icon="minus"
         @click="handleUnBanCard(selectedRowKeys)"
         :disabled="!hasSelected()"
-        style="margin-left:15px"
         :loading="loading"
       >解禁卡密</a-button>
       <a-button
         type="primary"
+        @click="copyCard(selectedRows)"
+        :disabled="!hasSelected()"
+        :loading="loading"
+      >复制卡密</a-button>
+      <a-button
+        type="primary"
         icon="redo"
         @click="getDataList()"
-        style="margin-left:15px"
       >刷新</a-button>
     </div>
 
@@ -291,6 +293,7 @@ export default {
       queryParam: {fromSoftId:0},
       visible: false,
       selectedRowKeys: [],
+      selectedRows:[],
 
       getSubStr:(str,length=20)=>{
         return str==null? "" : str.length<20 ? str : str.substr(0, length)+"…"
@@ -340,6 +343,7 @@ export default {
     },
     getDataList() {
       this.selectedRowKeys = []
+      this.selectedRows = []
       this.loading = true
       this.$http
         .post('/myauth/web/getCardList', {
@@ -370,8 +374,9 @@ export default {
           }
         })
     },
-    onSelectChange(selectedRowKeys) {
+    onSelectChange(selectedRowKeys, selectedRows) {
       this.selectedRowKeys = selectedRowKeys
+      this.selectedRows = selectedRows
     },
     hasSelected() {
       return this.selectedRowKeys.length > 0
@@ -440,6 +445,21 @@ export default {
           this.$message.error(resJson.msg)
         }
       })
+    },
+    copyCard(selectedRows){
+      var cpText = ""
+      if(selectedRows && selectedRows.length>0){
+        selectedRows.forEach((selectedRow)=>{
+          cpText += (selectedRow.ckey + "\r\n")
+        })
+        window.navigator.clipboard.writeText(cpText)
+          .then(() => {
+            this.$message.success("复制成功")
+          })
+          .catch(err => {
+              this.$message.error(err)
+          });
+      }
     },
     handleBanCard(ids) {
       var thisObj = this
