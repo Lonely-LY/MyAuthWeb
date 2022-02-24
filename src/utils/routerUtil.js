@@ -100,6 +100,10 @@ const fixationRouter = [
         path: '/DataMaintenance/FuncManage/List',
         title: '函数管理'
       },
+      {
+        path: '/DataMaintenance/EventManage/List',
+        title: '事件管理'
+      },
     ]
   }
 ]
