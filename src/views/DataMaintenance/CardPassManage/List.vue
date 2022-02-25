@@ -142,6 +142,13 @@
               style="margin-left: 8px"
               @click="() => (queryParam = {})"
             >重置</a-button>
+            <a-button
+              icon="download"
+              type="primary"
+              :disabled="!queryParam.fromSoftId"
+              style="margin-left: 8px"
+              @click="downloadClick"
+            >导出</a-button>
           </a-col>
         </a-row>
       </a-form>
@@ -452,14 +459,53 @@ export default {
         selectedRows.forEach((selectedRow)=>{
           cpText += (selectedRow.ckey + "\r\n")
         })
-        window.navigator.clipboard.writeText(cpText)
-          .then(() => {
-            this.$message.success("复制成功")
-          })
-          .catch(err => {
-              this.$message.error(err)
-          });
+        // 非本地或https无法使用
+        // window.navigator.clipboard.writeText(cpText)
+        //   .then(() => {
+        //     this.$message.success("复制成功")
+        //   })
+        //   .catch(err => {
+        //       this.$message.error(err)
+        //   });
+        this.copyToClipboard(cpText)
       }
+    },
+    copyToClipboard(textToCopy) {
+      try{
+        // navigator clipboard 需要https等安全上下文
+        if (navigator.clipboard && window.isSecureContext) {
+          // navigator clipboard 向剪贴板写文本
+          navigator.clipboard.writeText(textToCopy)
+            .then(() => {
+              this.$message.success("复制成功")
+            })
+            .catch(err => {
+                this.$message.error(err)
+            });
+        } else {
+          // 创建text area
+          let textArea = document.createElement("textarea");
+          textArea.value = textToCopy;
+          // 使text area不在viewport，同时设置不可见
+          textArea.style.position = "absolute";
+          textArea.style.opacity = 0;
+          textArea.style.left = "-999999px";
+          textArea.style.top = "-999999px";
+          document.body.appendChild(textArea);
+          textArea.focus();
+          textArea.select();
+          return new Promise((res, rej) => {
+            // 执行复制命令并移除文本框
+            document.execCommand('copy') ? res() : rej();
+            textArea.remove();
+            this.$message.success("复制成功")
+          });
+        }
+      }
+      catch{
+        this.$message.error("复制失败")
+      }
+      
     },
     handleBanCard(ids) {
       var thisObj = this
@@ -491,6 +537,13 @@ export default {
       })
     },
     softChange(value){
+      let fromSoft = this.softListEx.find((item, index) => {
+        return item.id == value;
+      })
+      console.info("fromSoft:",fromSoft)
+      if(fromSoft){
+        this.queryParam.fromSoftName = fromSoft.name
+      }
       this.getDataList()
     },
     getSoftListEx(name=""){
@@ -500,6 +553,7 @@ export default {
           if(resJson.result.length>0){
             this.softId = resJson.result[0].id
             this.queryParam.fromSoftId = resJson.result[0].id
+            this.queryParam.fromSoftName = resJson.result[0].name
           }
         }
         else{
@@ -512,6 +566,28 @@ export default {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
       );
+    },
+    downloadClick(){
+      var myDate = new Date();
+      this.loading = true
+      this.$http({url:'/myauth/web/exportCard', method: 'post',responseType: 'blob',data:this.queryParam }).then((resJson)=> {
+        this.loading = false
+        this.download(resJson,this.queryParam.fromSoftName+"卡密"+myDate.getTime()+".xls")
+      });
+    },
+    download (data,filename) {
+      if (!data) {
+          return
+      }
+      let url = window.URL.createObjectURL(new Blob([data]))
+      let link = document.createElement('a')
+      link.style.display = 'none'
+      link.href = url
+      // 获取文件名
+      // download 属性定义了下载链接的地址而不是跳转路径
+      link.setAttribute('download', filename)
+      document.body.appendChild(link)
+      link.click()
     }
   }
 }
