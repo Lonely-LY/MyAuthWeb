@@ -261,6 +261,7 @@
 <script>
 import EditForm from './EditForm'
 import AddForm from './AddForm'
+import TokenCache from '@/utils/cache/TokenCache'
 
 const columns = [
   { title: '所属软件', align:'center', dataIndex: 'fromSoftName', width: '12%' },
@@ -568,12 +569,46 @@ export default {
       );
     },
     downloadClick(){
+
+      
+      // this.$router.push({path:this.$publishRootUrl+'/myauth/web/exportCard',query: {...this.queryParam}})
+      // this.$router.push({path:this.$publishRootUrl+'/myauth/web/exportCard',query: {...this.queryParam}})
+      // window.location.href =
+      let href = this.$rootUrl+"/myauth/web/exportCard?fromSoftId=" +
+        this.queryParam.fromSoftId +
+        (this.queryParam.ckey ? "&ckey=" +
+        this.queryParam.ckey : "") + 
+        (this.queryParam.point ? "&point=" +
+        this.queryParam.point : "") +
+        (this.queryParam.seconds ? "&seconds=" +
+        this.queryParam.seconds : "") +
+        (this.queryParam.letTime ? "&letTime=" +
+        this.queryParam.letTime : "") +
+        (this.queryParam.letUser ? "&letUser=" +
+        this.queryParam.letUser : "") +
+        (this.queryParam.status ? "&status=" +
+        this.queryParam.status : "") +
+        "&token=" +
+        TokenCache.getToken()
+      
+      // let routeUrl = this.$router.resolve({
+      //   path: href,
+      //   query: {...this.queryParam},
+      // });
+      // window.open(href, "_blank");
+      
+
       var myDate = new Date();
       this.loading = true
-      this.$http({url:'/myauth/web/exportCard', method: 'post',responseType: 'blob',data:this.queryParam }).then((resJson)=> {
+      this.$http({url:href, method: 'get',responseType: 'blob'}).then((resJson)=> {
         this.loading = false
-        this.download(resJson,this.queryParam.fromSoftName+"卡密"+myDate.getTime()+".xls")
+        console.info(resJson)
+        this.download(resJson,this.queryParam.fromSoftName+"卡密"+myDate.getTime()+".xlsx")
       });
+      // this.$http({url:'/myauth/web/exportCard', method: 'post',responseType: 'blob',data:this.queryParam }).then((resJson)=> {
+      //   this.loading = false
+      //   this.download(resJson,this.queryParam.fromSoftName+"卡密"+myDate.getTime()+".xls")
+      // });
     },
     download (data,filename) {
       if (!data) {
