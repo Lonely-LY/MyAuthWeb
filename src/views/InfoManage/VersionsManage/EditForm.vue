@@ -40,6 +40,29 @@
             autocomplete="off"
           />
         </a-form-model-item>
+
+        <a-form-model-item
+          label="版本key"
+          v-if="behaviorType==1"
+        >
+          <a-input
+            v-model="entity.vkey"
+            autocomplete="off"
+            allowClear
+          >
+            <a-tooltip slot="addonAfter">
+              <template slot="title">
+                点击生成一个随机的uuid
+              </template>
+              <a-icon
+                type="redo"
+                @click="creatUuid"
+              />
+            </a-tooltip>
+
+          </a-input>
+        </a-form-model-item>
+
         <a-form-model-item
           label="更新日志"
           prop="updLog"
@@ -112,6 +135,7 @@
 </template>
 
 <script>
+var uuid = require('node-uuid')
 export default {
   props: {
     afterSubmit: {
@@ -156,6 +180,9 @@ export default {
         this.$refs['form'].clearValidate()
       })
       this.getSoftListEx()
+      // if(this.behaviorType==1){
+      //   this.creatUuid()
+      // }
     },
     openForm(softId, vkey, title) {
       this.init()
@@ -221,6 +248,12 @@ export default {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
       );
+    },
+    creatUuid(){
+      let uid = uuid.v4()
+      this.entity.vkey = uid.toUpperCase()
+      let entity = {...this.entity}
+      this.entity = entity
     }
   }
 }
