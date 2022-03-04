@@ -104,6 +104,18 @@ const fixationRouter = [
         path: '/DataMaintenance/EventManage/List',
         title: '事件管理'
       },
+      {
+        path: '/DataMaintenance/BannedManage/List',
+        title: '封禁管理'
+      },
+      {
+        path: '/DataMaintenance/DataManage/List',
+        title: '数据管理'
+      },
+      {
+        path: '/DataMaintenance/LogManage/List',
+        title: '日志管理'
+      },
     ]
   }
 ]
@@ -153,6 +165,16 @@ const generatorDynamicRouter = () => {
       meta: { title: '首页' },
       children: []
     }
+    //添加超级管理员限定路由
+    let user = localStorage.getItem('userInfo')
+    if (user && user.user == 'admin') {
+      fixationRouter.push({
+        title: '管理员管理',
+        icon: 'admin',
+        path: '/AdminManage/List',
+      })
+    }
+
     res.push(...fixationRouter)
 
     if (!ProcessHelper.isProduction()) {
