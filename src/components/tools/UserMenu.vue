@@ -9,16 +9,35 @@
       <!-- <notice-icon class="action" /> -->
       <a-dropdown>
         <span class="action ant-dropdown-link user-dropdown-menu">
+          <span>欢迎，{{ op().user }}</span>
           <a-avatar
             size="small"
-            icon="user"
-          />
-          <span>{{ op().UserName }}</span>
+            style="margin-left:5px;"
+          >
+            <img
+              slot="icon"
+              src="../../assets/icons/user.png"
+            />
+          </a-avatar>
         </span>
         <a-menu
           slot="overlay"
           class="user-dropdown-menu-wrapper"
         >
+          <a-menu-item key="-1">
+            <a href="javascript:;">
+              <a-icon type="user" />
+              <span>用户名：{{ op().user }}</span>
+            </a>
+          </a-menu-item>
+          <a-menu-divider />
+          <a-menu-item key="0">
+            <a href="javascript:;">
+              <a-icon type="qq" />
+              <span>QQ：{{ op().qq }}</span>
+            </a>
+          </a-menu-item>
+          <a-menu-divider />
           <a-menu-item key="1">
             <a
               href="javascript:;"
@@ -64,7 +83,7 @@
 <script>
 // import NoticeIcon from '@/components/NoticeIcon'
 // import { mapActions, mapGetters } from 'vuex'
-import OperatorCache from '@/utils/cache/OperatorCache'
+// import OperatorCache from '@/utils/cache/OperatorCache'
 import TokenCache from '@/utils/cache/TokenCache'
 import ChangePwdForm from './ChangePwdForm'
 import ChangeQQForm from './ChangeQQForm.vue'
@@ -78,7 +97,8 @@ export default {
   },
   methods: {
     op() {
-      return OperatorCache.info
+      // return OperatorCache.info
+      return JSON.parse(localStorage.getItem('userInfo'))
     },
     // ...mapActions(['Logout']),
     // ...mapGetters(['nickname', 'avatar']),
