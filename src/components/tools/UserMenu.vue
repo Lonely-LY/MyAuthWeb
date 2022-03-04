@@ -38,6 +38,15 @@
           </a-menu-item>
           <a-menu-divider />
           <a-menu-item key="3">
+            <a @click="handleChangeQQ">
+              <a-icon type="qq" />
+              <span>修改QQ</span>
+            </a>
+            <!-- <change-qq-form ref="changeQQ"></change-qq-form> -->
+            <ChangeQQForm ref="changeQQ"></ChangeQQForm>
+          </a-menu-item>
+          <a-menu-divider />
+          <a-menu-item key="4">
             <a
               href="javascript:;"
               @click="handleLogout()"
@@ -58,12 +67,14 @@
 import OperatorCache from '@/utils/cache/OperatorCache'
 import TokenCache from '@/utils/cache/TokenCache'
 import ChangePwdForm from './ChangePwdForm'
+import ChangeQQForm from './ChangeQQForm.vue'
 
 export default {
   name: 'UserMenu',
   components: {
     // NoticeIcon
-    ChangePwdForm
+    ChangePwdForm,
+    ChangeQQForm
   },
   methods: {
     op() {
@@ -97,6 +108,9 @@ export default {
           this.$message.error("失败,"+resJson.msg)
         }
       })
+    },
+    handleChangeQQ(){
+      this.$refs.changeQQ.open()
     }
   }
 }
