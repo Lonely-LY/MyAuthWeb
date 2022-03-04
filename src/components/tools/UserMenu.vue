@@ -90,9 +90,13 @@ export default {
         content: '真的要注销登录吗 ?',
         onOk() {
           TokenCache.deleteToken()
+          localStorage.removeItem('userInfo')
+
           OperatorCache.clear()
+          location.href = '/'
           location.reload()
           // that.$router.push({ path: '/user/login' })
+
         }
       })
     },

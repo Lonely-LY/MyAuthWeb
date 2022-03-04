@@ -166,13 +166,17 @@ const generatorDynamicRouter = () => {
       children: []
     }
     //添加超级管理员限定路由
-    let user = localStorage.getItem('userInfo')
-    if (user && user.user == 'admin') {
-      fixationRouter.push({
-        title: '管理员管理',
-        icon: 'admin',
-        path: '/AdminManage/List',
-      })
+    try {
+      let user = JSON.parse(localStorage.getItem('userInfo'))
+      if (user && user.user == 'admin') {
+        fixationRouter.push({
+          title: '管理员管理',
+          icon: 'admin',
+          path: '/AdminManage/List',
+        })
+      }
+    } catch {
+
     }
 
     res.push(...fixationRouter)

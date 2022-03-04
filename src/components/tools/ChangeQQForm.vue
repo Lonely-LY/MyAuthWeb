@@ -55,7 +55,7 @@ export default {
             this.confirmLoading = false
             if(resJson.success){
               this.$message.info("成功,"+resJson.msg)
-              let userInfo = localStorage.getItem('userInfo')
+              let userInfo = JSON.parse(localStorage.getItem('userInfo'))
               let user = {...userInfo}
               user.qq = this.entity.newQQ
               localStorage.setItem('userInfo', user)

@@ -147,7 +147,7 @@ export default {
 
             if (resJson.success) {
               TokenCache.setToken(resJson.result.token)
-              localStorage.setItem('userInfo', resJson.result)
+              localStorage.setItem('userInfo', JSON.stringify(resJson.result))
               //保存密码
               if (values['savePwd']) {
                 localStorage.setItem('user', values['user'])

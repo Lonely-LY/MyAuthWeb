@@ -16,6 +16,7 @@ router.beforeEach((to, from, next) => {
   to.meta && (typeof to.meta.title !== 'undefined' && setDocumentTitle(`${to.meta.title} - ${domTitle}`))
   // 已授权
   if (TokenCache.getToken()) {
+    console.info("还有授权")
     OperatorCache.init(() => {
       if (to.path === '/Home/Login') {
         next({ path: '/' })
@@ -38,6 +39,8 @@ router.beforeEach((to, from, next) => {
       }
     })
   } else {
+    console.info("授权失效")
+
     if (whiteList.includes(to.name)) {
       // 在免登录白名单，直接进入
       next()

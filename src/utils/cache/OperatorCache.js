@@ -25,8 +25,6 @@ let OperatorCache = {
                 if (resJson.success) {
                     inited = true
                     callBack()
-                } else {
-                    callBack()
                 }
             })
         }
