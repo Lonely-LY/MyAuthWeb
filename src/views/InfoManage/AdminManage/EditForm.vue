@@ -98,7 +98,6 @@ export default {
       this.$nextTick(() => {
         this.$refs['form'].clearValidate()
       })
-      this.getSoftListEx()
     },
     openForm(id,  title) {
       this.init()

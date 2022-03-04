@@ -170,9 +170,14 @@ const generatorDynamicRouter = () => {
       let user = JSON.parse(localStorage.getItem('userInfo'))
       if (user && user.user == 'admin') {
         fixationRouter.push({
-          title: '管理员管理',
-          icon: 'admin',
-          path: '/AdminManage/List',
+          title: '管理员菜单',
+          icon: 'user',
+          children: [
+            {
+              path: '/InfoManage/AdminManage/List',
+              title: '管理员管理'
+            },
+          ]
         })
       }
     } catch {

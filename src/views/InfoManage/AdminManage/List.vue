@@ -216,7 +216,6 @@ export default {
       getSubStr:(str,length=20)=>{
         return str==null? "" : str.length<20 ? str : str.substr(0, length)+"…"
       },
-      softListEx:[],
 
       softId:"",
       title:"回复管理",

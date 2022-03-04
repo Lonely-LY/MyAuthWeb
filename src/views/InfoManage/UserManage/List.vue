@@ -313,8 +313,8 @@ export default {
   },
   mounted() {
     this.getSoftListEx()
-    this.getVerList()
     setTimeout(()=>{
+      this.getVerList()
       this.getDataList()
     },300)
   },
