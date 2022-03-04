@@ -48,6 +48,7 @@ Axios.interceptors.response.use(res => {
       //405账号被禁用
       // this.$message.error(res.data.msg)
       TokenCache.deleteToken()
+      localStorage.removeItem('userInfo')
       location.href = '/'
       return Promise.resolve({ Success: false, Msg: res.data.msg })
     }
@@ -64,6 +65,7 @@ Axios.interceptors.response.use(res => {
       case 401:
         error.message = '未授权，请登录'
         TokenCache.deleteToken()
+        localStorage.removeItem('userInfo')
         location.href = '/'
         break
 

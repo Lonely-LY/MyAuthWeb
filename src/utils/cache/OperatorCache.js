@@ -19,11 +19,13 @@ let OperatorCache = {
             //     callBack()
             // })
             Axios.post('/myauth/web/checkLogin').then(resJson => {
-                //后端无用户信息及权限信息，不利于多用户扩展
+                //后端无用户权限获取接口，只有在登录时候才有
                 // this.info = resJson.Data.UserInfo
                 permissions = resJson
                 if (resJson.success) {
                     inited = true
+                    callBack()
+                } else {
                     callBack()
                 }
             })
