@@ -357,7 +357,7 @@ export default {
       this.selectedRowKeys = []
       this.loading = true
       this.$http
-        .post('/myauth/web/getDataList', {
+        .post('/myauth/web/getPlogList', {
           pageIndex: this.pagination.current,
           pageSize: this.pagination.pageSize,
           orders:{
