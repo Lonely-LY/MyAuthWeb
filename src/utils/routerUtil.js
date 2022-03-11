@@ -147,58 +147,57 @@ export const initRouter = (to, from, next) => {
 const generatorDynamicRouter = () => {
   return new Promise((resolve, reject) => {
     // ajax
-    // getRouterByUser().then(res => {
-    // console.log('菜单:', res)
-    let res = []
-    let allRouters = []
+    getRouterByUser().then(res => {
+      // console.log('菜单:', res)
+      let allRouters = []
 
-    //首页根路由
-    let rootRouter = {
-      // 路由地址 动态拼接生成如 /dashboard/workplace
-      path: '/',
-      redirect: defaultSettings.desktopPath,
-      // 路由名称，建议唯一
-      name: uuid.v4(),
-      // 该路由对应页面的 组件
-      component: BasicLayout,
-      // meta: 页面标题, 菜单图标, 页面权限(供指令权限用，可去掉)
-      meta: { title: '首页' },
-      children: []
-    }
-    //添加超级管理员限定路由
-    try {
-      let user = JSON.parse(localStorage.getItem('userInfo'))
-      if (user && user.user == 'admin') {
-        fixationRouter.push({
-          title: '管理员菜单',
-          icon: 'user',
-          children: [
-            {
-              path: '/InfoManage/AdminManage/List',
-              title: '管理员管理'
-            },
-          ]
-        })
+      //首页根路由
+      let rootRouter = {
+        // 路由地址 动态拼接生成如 /dashboard/workplace
+        path: '/',
+        redirect: defaultSettings.desktopPath,
+        // 路由名称，建议唯一
+        name: uuid.v4(),
+        // 该路由对应页面的 组件
+        component: BasicLayout,
+        // meta: 页面标题, 菜单图标, 页面权限(供指令权限用，可去掉)
+        meta: { title: '首页' },
+        children: []
       }
-    } catch {
+      //添加超级管理员限定路由
+      // try {
+      //   let user = JSON.parse(localStorage.getItem('userInfo'))
+      //   if (user && user.user == 'admin') {
+      //     fixationRouter.push({
+      //       title: '管理员菜单',
+      //       icon: 'user',
+      //       children: [
+      //         {
+      //           path: '/InfoManage/AdminManage/List',
+      //           title: '管理员管理'
+      //         },
+      //       ]
+      //     })
+      //   }
+      // } catch {
 
-    }
+      // }
 
-    res.push(...fixationRouter)
+      // res.push(...fixationRouter)
 
-    if (!ProcessHelper.isProduction()) {
-      res.push(...devRouter)
-    }
+      if (!ProcessHelper.isProduction()) {
+        res.push(...devRouter)
+      }
 
-    rootRouter.children = generator(res)
-    allRouters.push(rootRouter)
+      rootRouter.children = generator(res)
+      allRouters.push(rootRouter)
 
-    allRouters.push(notFoundRouter)
+      allRouters.push(notFoundRouter)
 
-    resolve(allRouters)
-    // }).catch(err => {
-    //   reject(err)
-    // })
+      resolve(allRouters)
+    }).catch(err => {
+      reject(err)
+    })
   })
 }
 
@@ -209,12 +208,11 @@ const generatorDynamicRouter = () => {
 const getRouterByUser = () => {
   // return Axios.post('/Base_Manage/Base_Action/GetMenuTreeList')
   return new Promise((resolve, reject) => {
-    // Axios.post('/Base_Manage/Home/GetOperatorMenuList', {}).then(resJson => {
-    //   if (resJson.Success) {
-    //     resolve(resJson.Data)
-    //   }
-    // })
-    resolve([])
+    Axios.get('/myauth/web/getMenuList').then(resJson => {
+      if (resJson.success) {
+        resolve(resJson.result)
+      }
+    })
   })
 }
 
