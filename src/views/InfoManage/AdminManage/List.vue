@@ -77,6 +77,17 @@
             </a-form-model-item>
           </a-col>
           <a-col
+            :md="3"
+            :sm="24"
+          >
+            <a-form-model-item>
+              <a-input
+                v-model="queryParam.role"
+                placeholder="角色ID"
+              />
+            </a-form-model-item>
+          </a-col>
+          <a-col
             :md="2"
             :sm="24"
           >
@@ -161,6 +172,8 @@
         <template>
           <a @click="handleEdit(record.id)">编辑</a>
           <a-divider type="vertical" />
+          <a @click="handleBehavior(record.id)">奖惩</a>
+          <a-divider type="vertical" />
           <a @click="handleDelete(record.id)">删除</a>
         </template>
       </span>
@@ -171,6 +184,38 @@
       :afterSubmit="getDataList"
       :behaviorType="behaviorType"
     ></edit-form>
+    <a-modal
+      title="Title"
+      :visible="visible"
+      @ok="submitBehavior"
+      @cancel="()=>{this.visible=false}"
+    >
+      <a-form-model
+        :model="entity"
+        v-bind="layout"
+      >
+        <a-form-model-item
+          label="变动金额"
+          prop="money"
+        >
+          <a-input-group compact>
+            <a-select v-model="entity.flag">
+              <a-select-option :key="1">
+                奖励
+              </a-select-option>
+              <a-select-option :value="2">
+                惩罚
+              </a-select-option>
+            </a-select>
+            <a-input />
+          </a-input-group>
+          <a-input
+            v-model="entity.money"
+            autocomplete="off"
+          />
+        </a-form-model-item>
+      </a-form-model>
+    </a-modal>
   </a-card>
 </template>
 
@@ -179,8 +224,12 @@ import EditForm from './EditForm'
 
 const columns = [
   { title: '账号', align:'center', dataIndex: 'user', width: '8%' },
+  { title: '账号', align:'center', dataIndex: 'user', width: '8%' },
   { title: 'QQ', align:'center', dataIndex: 'qq', width: '8%' },
   { title: '密码', align:'center', dataIndex: 'pass', width: '8%' },
+  { title: '角色ID', align:'center', dataIndex: 'role', width: '8%' },
+  { title: '角色名', align:'center', dataIndex: 'roleName', width: '8%' },
+  { title: '账户余额', align:'center', dataIndex: 'money', width: '8%' },
   { title: '最后登录IP', align:'center', dataIndex: 'lastIp', width: '8%' },
   { title: 'Token', align:'center', dataIndex: 'token', width: '8%' },
   { title: '注册时间', align:'center', dataIndex: 'regTime', width: '15%', scopedSlots: { customRender: 'time' } },
@@ -207,7 +256,7 @@ export default {
         showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
       },
       filters: {},
-      sorter: { field: 'Id', order: 'asc' },
+      sorter: { field: 'id', order: 'ascend' },
       loading: false,
       columns,
       queryParam: {fromSoftId:1},
@@ -219,24 +268,17 @@ export default {
 
       softId:"",
       title:"回复管理",
-      behaviorType:1
+      behaviorType:1,
+      entity:{
+        flag:1
+      },
+      layout: {
+        labelCol: { span: 5 },
+        wrapperCol: { span: 18 }
+      },
     }
   },
   methods: {
-    openForm(softId,title){
-      if(!softId){
-        this.$message.error("缺少软件id")
-        return
-      }
-      if(title)
-      {
-        this.title = title
-      }
-      this.visible = true
-      this.softId = softId
-      this.queryParam.fromSoftId = softId
-      this.getDataList()
-    },
     getFormatDate(nS) {    
       let date = new Date(parseInt(nS) * 1000);
       let formatDate = (now) => {
@@ -293,6 +335,21 @@ export default {
     handleEdit(id) {
       this.behaviorType = 2
       this.$refs.editForm.openForm(id, "编辑管理员")
+    },
+    //奖惩行为
+    handleBehavior(id){
+      this.visible = true;
+    },
+    submitBehavior(id){
+      this.$http.post('/myauth/web/chaMoney', {id:id}).then(resJson => {
+        if (resJson.success) {
+          this.$message.success('操作成功!')
+
+          this.getDataList()
+        } else {
+          this.$message.error(resJson.msg)
+        }
+      })
     },
     handleDelete(id) {
       var thisObj = this

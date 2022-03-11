@@ -35,6 +35,10 @@ const devRouter = [
         path: '/Develop/IconSelectorView',
         title: '图标选择'
       },
+      {
+        path: '/SystemManage/MenuManage/List',
+        title: '菜单管理'
+      },
       // {
       //   path: '/Develop/UploadImg',
       //   title: '图片上传Demo'

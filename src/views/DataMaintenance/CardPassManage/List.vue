@@ -73,6 +73,17 @@
           >
             <a-form-model-item>
               <a-input
+                v-model="queryParam.fromAdminId"
+                placeholder="管理员Id"
+              />
+            </a-form-model-item>
+          </a-col>
+          <a-col
+            :md="3"
+            :sm="24"
+          >
+            <a-form-model-item>
+              <a-input
                 v-model="queryParam.ckey"
                 placeholder="卡密(精准)"
               />
@@ -148,7 +159,7 @@
               :disabled="!queryParam.fromSoftId"
               style="margin-left: 8px"
               @click="downloadClick"
-            >导出</a-button>
+            >导出卡密</a-button>
           </a-col>
         </a-row>
       </a-form>
@@ -265,6 +276,7 @@ import TokenCache from '@/utils/cache/TokenCache'
 
 const columns = [
   { title: '所属软件', align:'center', dataIndex: 'fromSoftName', width: '12%' },
+  { title: '管理员Id', align:'center', dataIndex: 'fromAdminId', width: '12%' },
   { title: '卡密', align:'center', dataIndex: 'ckey', width: '12%' },
   { title: '点数', align:'center', dataIndex: 'point', width: '8%' },
   { title: '秒数', align:'center', dataIndex: 'seconds', width: '8%' },
@@ -576,20 +588,22 @@ export default {
       // window.location.href =
       let href = this.$rootUrl+"/myauth/web/exportCard?fromSoftId=" +
         this.queryParam.fromSoftId +
+        (this.queryParam.fromAdminId ? "&fromAdminId=" +
+          this.queryParam.fromAdminId : "") + 
         (this.queryParam.ckey ? "&ckey=" +
-        this.queryParam.ckey : "") + 
+          this.queryParam.ckey : "") + 
         (this.queryParam.point ? "&point=" +
-        this.queryParam.point : "") +
+          this.queryParam.point : "") +
         (this.queryParam.seconds ? "&seconds=" +
-        this.queryParam.seconds : "") +
+          this.queryParam.seconds : "") +
         (this.queryParam.letTime ? "&letTime=" +
-        this.queryParam.letTime : "") +
+          this.queryParam.letTime : "") +
         (this.queryParam.letUser ? "&letUser=" +
-        this.queryParam.letUser : "") +
+          this.queryParam.letUser : "") +
         (this.queryParam.status ? "&status=" +
-        this.queryParam.status : "") +
+          this.queryParam.status : "") +
         "&token=" +
-        TokenCache.getToken()
+          TokenCache.getToken()
       
       // let routeUrl = this.$router.resolve({
       //   path: href,
@@ -623,6 +637,10 @@ export default {
       link.setAttribute('download', filename)
       document.body.appendChild(link)
       link.click()
+    },
+    //获取管理员列表
+    getAdminList(){
+      //to do
     }
   }
 }

@@ -43,6 +43,24 @@
           />
         </a-form-model-item>
         <a-form-model-item
+          label="角色ID"
+          prop="role"
+        >
+          <a-input-number
+            v-model="entity.role"
+            autocomplete="off"
+          />
+        </a-form-model-item>
+        <a-form-model-item
+          label="账户余额"
+          prop="money"
+        >
+          <a-input
+            v-model="entity.money"
+            autocomplete="off"
+          />
+        </a-form-model-item>
+        <a-form-model-item
           label="状态"
           prop="status"
         >
