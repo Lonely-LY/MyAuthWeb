@@ -24,21 +24,45 @@
           slot="overlay"
           class="user-dropdown-menu-wrapper"
         >
-          <a-menu-item key="-1">
+          <a-menu-item key="0">
             <a href="javascript:;">
               <a-icon type="user" />
               <span>用户名：{{ op().user }}</span>
             </a>
           </a-menu-item>
           <a-menu-divider />
-          <a-menu-item key="0">
+          <a-menu-item key="1">
             <a href="javascript:;">
               <a-icon type="qq" />
               <span>QQ：{{ op().qq }}</span>
             </a>
           </a-menu-item>
           <a-menu-divider />
-          <a-menu-item key="1">
+          <a-menu-item key="2">
+            <a href="javascript:;">
+              <a-icon type="user" />
+              <span>角色：{{ op().roleName }}</span>
+            </a>
+          </a-menu-item>
+          <a-menu-divider />
+          <a-menu-item key="3">
+            <a href="javascript:;">
+              <a-icon type="money-collect" />
+              <span>余额{{ op().money }}</span>
+            </a>
+          </a-menu-item>
+          <a-menu-divider />
+          <a-menu-item
+            key="4"
+            v-if="op().fromSoftName"
+          >
+            <a href="javascript:;">
+              <a-icon type="slack" />
+              <span>所属软件{{ op().fromSoftName }}</span>
+            </a>
+          </a-menu-item>
+          <a-menu-divider v-if="op().fromSoftName" />
+          <a-menu-item key="5">
             <a
               href="javascript:;"
               @click="handleChangePwd()"
@@ -49,14 +73,14 @@
             <change-pwd-form ref="changePwd"></change-pwd-form>
           </a-menu-item>
           <a-menu-divider />
-          <a-menu-item key="2">
+          <a-menu-item key="6">
             <a @click="checkToken">
               <a-icon type="check-circle" />
               <span>检查token</span>
             </a>
           </a-menu-item>
           <a-menu-divider />
-          <a-menu-item key="3">
+          <a-menu-item key="7">
             <a @click="handleChangeQQ">
               <a-icon type="qq" />
               <span>修改QQ</span>
