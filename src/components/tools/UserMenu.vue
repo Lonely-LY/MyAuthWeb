@@ -32,15 +32,19 @@
           </a-menu-item>
           <a-menu-divider />
           <a-menu-item key="1">
-            <a href="javascript:;">
+            <a
+              href="javascript:;"
+              @click="handleChangeQQ"
+            >
               <a-icon type="qq" />
               <span>QQ：{{ op().qq }}</span>
             </a>
+            <ChangeQQForm ref="changeQQ"></ChangeQQForm>
           </a-menu-item>
           <a-menu-divider />
           <a-menu-item key="2">
             <a href="javascript:;">
-              <a-icon type="user" />
+              <a-icon type="robot" />
               <span>角色：{{ op().roleName }}</span>
             </a>
           </a-menu-item>
@@ -81,15 +85,6 @@
           </a-menu-item>
           <a-menu-divider />
           <a-menu-item key="7">
-            <a @click="handleChangeQQ">
-              <a-icon type="qq" />
-              <span>修改QQ</span>
-            </a>
-            <!-- <change-qq-form ref="changeQQ"></change-qq-form> -->
-            <ChangeQQForm ref="changeQQ"></ChangeQQForm>
-          </a-menu-item>
-          <a-menu-divider />
-          <a-menu-item key="4">
             <a
               href="javascript:;"
               @click="handleLogout()"

@@ -58,7 +58,7 @@ export default {
               let userInfo = JSON.parse(localStorage.getItem('userInfo'))
               let user = {...userInfo}
               user.qq = this.entity.newQQ
-              localStorage.setItem('userInfo', user)
+              localStorage.setItem('userInfo',  JSON.stringify(user))
               setTimeout(() => {
                 this.handleCancel() 
               }, 500);
