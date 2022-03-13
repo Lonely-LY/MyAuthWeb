@@ -64,8 +64,8 @@
           v-model="entity.dingbotMsg"
           :disabled="settingFlag"
         >
-          <a-selet-option :key="1">开启通知</a-selet-option>
-          <a-selet-option :key="0">关闭通知</a-selet-option>
+          <a-select-option :key="1">开启通知</a-select-option>
+          <a-select-option :key="0">关闭通知</a-select-option>
         </a-select>
       </a-form-model-item>
     </a-form-model>
@@ -74,6 +74,7 @@
       type="primary"
     >{{flagText}}</a-button>
     <a-button
+      style="margin-left:5px;"
       @click="submit"
       type="primary"
       :disabled="settingFlag"
@@ -85,11 +86,11 @@
 
 export default {
   mounted() {
-   
+   this.init()
   },
   data() {
     return {
-      entity: [],
+      entity: {},
       rules: {
         seoTitle: [{ required: true, message: '必填' }],
         seoKeywords: [{ required: true, message: '必填' }],
@@ -99,8 +100,8 @@ export default {
         openApiKey: [{ required: true, message: '必填' }],
       },
       layout: {
-        labelCol: { span: 5 },
-        wrapperCol: { span: 18 }
+        labelCol: { span: 2 },
+        wrapperCol: { span: 20 }
       },
       settingFlag:true,
       flagText:"修改设置信息"

@@ -60,7 +60,7 @@
             </a-form-model-item>
           </a-col>
           <a-col
-            :md="3"
+            :md="2"
             :sm="24"
           >
             <a-form-model-item prop="fromEventId">
@@ -78,7 +78,7 @@
             </a-form-model-item>
           </a-col>
           <a-col
-            :md="3"
+            :md="2"
             :sm="24"
           >
             <a-form-model-item>
@@ -93,10 +93,9 @@
             :sm="24"
           >
             <a-form-model-item>
-              <a-input-number
+              <a-input
                 v-model="queryParam.addTime"
                 placeholder="变动时间戳"
-                style="width:120px;"
               />
             </a-form-model-item>
           </a-col>
@@ -107,10 +106,9 @@
               :sm="24"
             >
               <a-form-model-item>
-                <a-input-number
+                <a-input
                   v-model="queryParam.point"
                   placeholder="变动点数"
-                  style="width:120px;"
                 />
               </a-form-model-item>
             </a-col>
@@ -119,10 +117,9 @@
               :sm="24"
             >
               <a-form-model-item>
-                <a-input-number
-                  style="width:120px;"
-                  v-model="queryParam.afterPoint"
+                <a-input
                   placeholder="变动后点数"
+                  v-model="queryParam.afterPoint"
                 />
               </a-form-model-item>
             </a-col>
@@ -131,8 +128,7 @@
               :sm="24"
             >
               <a-form-model-item>
-                <a-input-number
-                  style="width:120px;"
+                <a-input
                   v-model="queryParam.seconds"
                   placeholder="变动秒数"
                 />
@@ -143,8 +139,7 @@
               :sm="24"
             >
               <a-form-model-item>
-                <a-input-number
-                  style="width:120px;"
+                <a-input
                   v-model="queryParam.afterSeconds"
                   placeholder="变动后秒数"
                 />
@@ -153,7 +148,7 @@
           </div>
 
           <a-col
-            :md="5"
+            :md="4"
             :sm="24"
           >
             <a-button

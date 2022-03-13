@@ -19,11 +19,13 @@
           prop="ParentId"
         >
           <a-tree-select
-            v-model="entity.ParentId"
+            v-model="entity.parentId"
             allowClear
             :treeData="menuTreeData"
             placeholder="请选择上级菜单"
+            :replaceFields="replaceFields"
             treeDefaultExpandAll
+            @select="select"
           ></a-tree-select>
         </a-form-model-item>
         <a-form-model-item
@@ -33,6 +35,7 @@
           <a-input-number
             v-model="entity.level"
             autocomplete="off"
+            disabled
           />
         </a-form-model-item>
         <a-form-model-item
@@ -117,7 +120,8 @@ export default {
       },
       softListEx:[],
       title:"编辑菜单",
-      menuTreeData:[]
+      menuTreeData:[],
+      replaceFields:{children:'children', title:'title', key:'id', value: 'id' }
     }
   },
   mounted(){
@@ -184,6 +188,9 @@ export default {
             this.$message.error(resJson.msg)
           }
         })
+    },
+    select(value, node, extra){
+      this.entity.level = node.dataRef.level+1
     }
   }
 }

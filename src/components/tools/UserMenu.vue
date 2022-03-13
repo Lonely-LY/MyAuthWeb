@@ -16,7 +16,7 @@
           >
             <img
               slot="icon"
-              src="../../assets/icons/user.png"
+              :src="imgSrc()"
             />
           </a-avatar>
         </span>
@@ -124,6 +124,9 @@ export default {
       // return OperatorCache.info
       return JSON.parse(localStorage.getItem('userInfo'))
     },
+    imgSrc(){
+      return "http://q1.qlogo.cn/g?b=qq&nk="+this.op().qq+"&s=640"
+    },
     // ...mapActions(['Logout']),
     // ...mapGetters(['nickname', 'avatar']),
     handleLogout() {
@@ -136,7 +139,7 @@ export default {
           TokenCache.deleteToken()
           localStorage.removeItem('userInfo')
 
-          OperatorCache.clear()
+          // OperatorCache.clear()
           location.href = '/'
           location.reload()
           // that.$router.push({ path: '/user/login' })

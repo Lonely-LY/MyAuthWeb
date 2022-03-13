@@ -7,7 +7,7 @@
       <a-button
         type="primary"
         icon="plus"
-        @click="hanldleAdd()"
+        @click="hanldleAdd"
       >新建</a-button>
 
       <a-button
@@ -26,64 +26,65 @@
             :sm="24"
           >
             <a-form-model-item label="条件查询">
-              <a-input
-                v-model="queryParam.user"
-                placeholder="账号"
-              />
+              <a-select
+                v-model="queryParam.fromSoftId"
+                allowClear
+                showSearch
+                :filterOption="filterOption"
+                placeholder="所属软件"
+                @change="softChange"
+              >
+                <a-select-option
+                  v-for="item in softListEx"
+                  :key="item.id"
+                >{{item.name}}</a-select-option>
+              </a-select>
             </a-form-model-item>
           </a-col>
           <a-col
-            :md="3"
+            :md="2"
             :sm="24"
           >
             <a-form-model-item>
               <a-input
-                v-model="queryParam.qq"
-                placeholder="QQ"
+                v-model="queryParam.name"
+                placeholder="策略名称"
               />
             </a-form-model-item>
           </a-col>
           <a-col
-            :md="3"
+            :md="2"
+            :sm="24"
+          >
+            <a-form-model-item>
+              <a-select
+                v-model="queryParam.type"
+                placeholder="类型"
+              >
+                <a-select-option :key="1">期限</a-select-option>
+                <a-select-option :key="2">余额</a-select-option>
+              </a-select>
+            </a-form-model-item>
+          </a-col>
+          <a-col
+            :md="2"
             :sm="24"
           >
             <a-form-model-item>
               <a-input
-                v-model="queryParam.regTime"
-                placeholder="注册时间戳"
+                v-model="queryParam.value"
+                placeholder="面额"
               />
             </a-form-model-item>
           </a-col>
           <a-col
-            :md="3"
+            :md="2"
             :sm="24"
           >
             <a-form-model-item>
               <a-input
-                v-model="queryParam.lastTime"
-                placeholder="最后登录时间戳"
-              />
-            </a-form-model-item>
-          </a-col>
-          <a-col
-            :md="3"
-            :sm="24"
-          >
-            <a-form-model-item>
-              <a-input
-                v-model="queryParam.lastIp"
-                placeholder="最后登录IP"
-              />
-            </a-form-model-item>
-          </a-col>
-          <a-col
-            :md="3"
-            :sm="24"
-          >
-            <a-form-model-item>
-              <a-input
-                v-model="queryParam.role"
-                placeholder="角色ID"
+                v-model="queryParam.price"
+                placeholder="价格"
               />
             </a-form-model-item>
           </a-col>
@@ -94,7 +95,6 @@
             <a-form-model-item>
               <a-select
                 v-model="queryParam.status"
-                allowClear
                 placeholder="状态"
               >
                 <a-select-option :key="1">正常</a-select-option>
@@ -104,7 +104,7 @@
           </a-col>
 
           <a-col
-            :md="4"
+            :md="3"
             :sm="24"
           >
             <a-button
@@ -132,19 +132,37 @@
       size="small"
     >
       <span
+        slot="type"
+        slot-scope="text"
+      >
+        <a-tag
+          color="#F4A460"
+          v-if="text==1"
+        >期限</a-tag>
+        <a-tag
+          color="#108ee9"
+          v-else-if="text==2"
+        >余额</a-tag>
+        <a-tag
+          color="#f50"
+          v-else
+        >未知</a-tag>
+      </span>
+
+      <span
         slot="status"
         slot-scope="text"
       >
         <a-tag
-          color="#f50"
-          v-if="text==0"
-        >禁用</a-tag>
-        <a-tag
-          color="#108ee9"
-          v-else-if="text==1"
+          color="#F4A460"
+          v-if="text==1"
         >正常</a-tag>
         <a-tag
-          color="#F4A460"
+          color="#108ee9"
+          v-else-if="text==0"
+        >禁用</a-tag>
+        <a-tag
+          color="#f50"
           v-else
         >未知</a-tag>
       </span>
@@ -158,12 +176,18 @@
         </span>{{getSubStr(text)}}
       </a-tooltip>
 
-      <span
-        slot="time"
+      <a-tooltip
+        slot="icon"
         slot-scope="text"
       >
-        {{getFormatDate(text)}}
-      </span>
+        <span slot="title">
+          {{text}}
+        </span>
+        <a-icon
+          v-if="text"
+          :type="text"
+        />
+      </a-tooltip>
 
       <span
         slot="action"
@@ -171,8 +195,6 @@
       >
         <template>
           <a @click="handleEdit(record.id)">编辑</a>
-          <a-divider type="vertical" />
-          <a @click="handleBehavior(record.id)">奖惩</a>
           <a-divider type="vertical" />
           <a @click="handleDelete(record.id)">删除</a>
         </template>
@@ -184,38 +206,6 @@
       :afterSubmit="getDataList"
       :behaviorType="behaviorType"
     ></edit-form>
-    <a-modal
-      title="Title"
-      :visible="visible"
-      @ok="submitBehavior"
-      @cancel="()=>{this.visible=false}"
-    >
-      <a-form-model
-        :model="entity"
-        v-bind="layout"
-      >
-        <a-form-model-item
-          label="变动金额"
-          prop="money"
-        >
-          <a-input-group compact>
-            <a-select v-model="entity.flag">
-              <a-select-option :key="1">
-                奖励
-              </a-select-option>
-              <a-select-option :value="2">
-                惩罚
-              </a-select-option>
-            </a-select>
-            <a-input />
-          </a-input-group>
-          <a-input
-            v-model="entity.money"
-            autocomplete="off"
-          />
-        </a-form-model-item>
-      </a-form-model>
-    </a-modal>
   </a-card>
 </template>
 
@@ -223,19 +213,15 @@
 import EditForm from './EditForm'
 
 const columns = [
-  { title: '账号', align:'center', dataIndex: 'user', width: '8%' },
-  { title: '账号', align:'center', dataIndex: 'user', width: '8%' },
-  { title: 'QQ', align:'center', dataIndex: 'qq', width: '8%' },
-  { title: '密码', align:'center', dataIndex: 'pass', width: '8%' },
-  { title: '角色ID', align:'center', dataIndex: 'role', width: '8%' },
-  { title: '角色名', align:'center', dataIndex: 'roleName', width: '8%' },
-  { title: '账户余额', align:'center', dataIndex: 'money', width: '8%' },
-  { title: '最后登录IP', align:'center', dataIndex: 'lastIp', width: '8%' },
-  { title: 'Token', align:'center', dataIndex: 'token', width: '8%' },
-  { title: '注册时间', align:'center', dataIndex: 'regTime', width: '15%', scopedSlots: { customRender: 'time' } },
-  { title: '最后登录时间', align:'center', dataIndex: 'lastTime', width: '15%', scopedSlots: { customRender: 'time' } },
-  { title: '状态', align:'center', sorter: true, dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
-  { title: '操作', dataIndex: 'action', align:'center', scopedSlots: { customRender: 'action' } }
+  { title: '策略名称', align:'center', dataIndex: 'name', width: 40 },
+  { title: '所属软件', align:'center', dataIndex: 'fromSoftName', width: 40, scopedSlots: { customRender: 'longText' } },
+  { title: '类型', align:'center', dataIndex: 'type', width: 40, scopedSlots: { customRender: 'type' } },
+  { title: '状态', align:'center', dataIndex: 'status', width: 40, scopedSlots: { customRender: 'status' } },
+  { title: '面额', align:'center', dataIndex: 'value', width: 40 },
+  { title: '价格', align:'center', dataIndex: 'price', width: 40 },
+  { title: '排序', align:'center', dataIndex: 'sort', width: 40 },
+
+  { title: '操作', dataIndex: 'action', align:'center', width: 100, scopedSlots: { customRender: 'action' } }
 ]
 
 export default {
@@ -243,6 +229,7 @@ export default {
     EditForm
   },
   mounted() {
+    this.getSoftListEx();
     setTimeout(()=>{
       this.getDataList()
     },300)
@@ -250,36 +237,32 @@ export default {
   data() {
     return {
       data: [],
+      softListEx:[],
       pagination: {
         current: 1,
         pageSize: 10,
         showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
       },
       filters: {},
-      sorter: { field: 'id', order: 'ascend' },
+      sorter: { field: 'Id', order: 'asc' },
       loading: false,
       columns,
-      queryParam: {fromSoftId:1},
+      queryParam: {},
       visible: false,
 
       getSubStr:(str,length=20)=>{
-        return str==null? "" : str.length<20 ? str : str.substr(0, length)+"…"
+        return (str==null || str=="")? "(无)" : str.length<20 ? str : str.substr(0, length)+"…"
       },
 
       softId:"",
       title:"回复管理",
-      behaviorType:1,
-      entity:{
-        flag:1
-      },
-      layout: {
-        labelCol: { span: 5 },
-        wrapperCol: { span: 18 }
-      },
+      behaviorType:1
     }
   },
   methods: {
-    getFormatDate(nS) {    
+    getFormatDate(nS) {
+      if(!nS)return "-"
+      if(parseInt(nS)==-1)return "永久"
       let date = new Date(parseInt(nS) * 1000);
       let formatDate = (now) => {
         var year = now.getFullYear();
@@ -299,10 +282,9 @@ export default {
       this.getDataList()
     },
     getDataList() {
-      this.selectedRowKeys = []
       this.loading = true
       this.$http
-        .post('/myauth/web/getAdminList', {
+        .post('/myauth/web/getStrategyList', {
           pageIndex: this.pagination.current,
           pageSize: this.pagination.pageSize,
           orders:{
@@ -315,7 +297,7 @@ export default {
         .then(resJson => {
           this.loading = false
           if(resJson.success){
-            let result = resJson.result
+           let result = resJson.result
             if(result.records){
               this.data = result.records
             }
@@ -330,26 +312,11 @@ export default {
     },
     hanldleAdd() {
       this.behaviorType = 1
-      this.$refs.editForm.openForm(null,  "新增管理员")
+      this.$refs.editForm.openForm(null,  "新增策略")
     },
     handleEdit(id) {
       this.behaviorType = 2
-      this.$refs.editForm.openForm(id, "编辑管理员")
-    },
-    //奖惩行为
-    handleBehavior(id){
-      this.visible = true;
-    },
-    submitBehavior(id){
-      this.$http.post('/myauth/web/chaMoney', {id:id}).then(resJson => {
-        if (resJson.success) {
-          this.$message.success('操作成功!')
-
-          this.getDataList()
-        } else {
-          this.$message.error(resJson.msg)
-        }
-      })
+      this.$refs.editForm.openForm(id, "编辑策略")
     },
     handleDelete(id) {
       var thisObj = this
@@ -363,7 +330,7 @@ export default {
       })
     },
     submitDelete(id, resolve, reject) {
-      this.$http.post('/myauth/web/delAdmin', {id:id}).then(resJson => {
+      this.$http.post('/myauth/web/delStrategy', {id:id}).then(resJson => {
         resolve()
 
         if (resJson.success) {
@@ -375,13 +342,28 @@ export default {
         }
       })
     },
-    softChange(value){
-      this.getDataList()
+    getSoftListEx(name=""){
+      this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
+        if(resJson.success){
+          this.softListEx = resJson.result
+          if(resJson.result.length>0){
+            this.softId = resJson.result[0].id
+            this.queryParam.fromSoftId = resJson.result[0].id
+          }
+        }
+        else{
+          this.$message.error(resJson.msg)
+          console.error(resJson)
+        }
+      })
     },
     filterOption(input, option) {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
       );
+    },
+    softChange(){
+      this.getDataList()
     }
   }
 }

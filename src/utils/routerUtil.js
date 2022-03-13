@@ -39,6 +39,10 @@ const devRouter = [
         path: '/SystemManage/MenuManage/List',
         title: '菜单管理'
       },
+      {
+        path: '/SystemManage/RoleManage/List',
+        title: '角色管理'
+      },
       // {
       //   path: '/Develop/UploadImg',
       //   title: '图片上传Demo'
@@ -55,71 +59,6 @@ const devRouter = [
       //   path: '/Develop/SelectSearch',
       //   title: '下拉搜索Demo'
       // }
-    ]
-  }
-]
-
-//固定模式下的路由
-const fixationRouter = [
-  {
-    title: '首页',
-    icon: 'home',
-    // children: [
-    //   {
-    path: '/Home/Introduce',
-    //   },
-    // ]
-  },
-  {
-    title: '信息管理',
-    icon: 'reconciliation',
-    children: [
-      {
-        path: '/InfoManage/SoftManage/List',
-        title: '软件管理'
-      },
-      {
-        path: '/InfoManage/VersionsManage/List',
-        title: '版本管理'
-      },
-      {
-        path: '/InfoManage/UserManage/List',
-        title: '用户管理'
-      }
-    ]
-  },
-  {
-    title: '数据维护',
-    icon: 'gold',
-    children: [
-      {
-        path: '/DataMaintenance/MsgManage/List',
-        title: '回复管理'
-      },
-      {
-        path: '/DataMaintenance/CardPassManage/List',
-        title: '卡密管理'
-      },
-      {
-        path: '/DataMaintenance/FuncManage/List',
-        title: '函数管理'
-      },
-      {
-        path: '/DataMaintenance/EventManage/List',
-        title: '事件管理'
-      },
-      {
-        path: '/DataMaintenance/BannedManage/List',
-        title: '封禁管理'
-      },
-      {
-        path: '/DataMaintenance/DataManage/List',
-        title: '数据管理'
-      },
-      {
-        path: '/DataMaintenance/LogManage/List',
-        title: '日志管理'
-      },
     ]
   }
 ]
@@ -168,26 +107,6 @@ const generatorDynamicRouter = () => {
         meta: { title: '首页' },
         children: []
       }
-      //添加超级管理员限定路由
-      // try {
-      //   let user = JSON.parse(localStorage.getItem('userInfo'))
-      //   if (user && user.user == 'admin') {
-      //     fixationRouter.push({
-      //       title: '管理员菜单',
-      //       icon: 'user',
-      //       children: [
-      //         {
-      //           path: '/InfoManage/AdminManage/List',
-      //           title: '管理员管理'
-      //         },
-      //       ]
-      //     })
-      //   }
-      // } catch {
-
-      // }
-
-      // res.push(...fixationRouter)
 
       if (!ProcessHelper.isProduction()) {
         res.push(...devRouter)

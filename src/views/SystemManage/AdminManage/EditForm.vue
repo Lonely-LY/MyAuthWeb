@@ -42,14 +42,48 @@
             autocomplete="off"
           />
         </a-form-model-item>
+
         <a-form-model-item
-          label="角色ID"
+          label="软件"
+          prop="fromSoftId"
+          v-if="behaviorType==1"
+        >
+          <a-select
+            v-model="entity.fromSoftId"
+            allowClear
+            showSearch
+            :filterOption="filterOption"
+            placeholder="软件"
+            @change="softChange"
+          >
+            <a-select-option
+              v-for="item in softListEx"
+              :key="item.id"
+            >{{item.name}}</a-select-option>
+          </a-select>
+        </a-form-model-item>
+
+        <a-form-model-item
+          label="角色"
           prop="role"
         >
-          <a-input-number
+
+          <a-select
+            v-model="entity.role"
+            allowClear
+            showSearch
+            :filterOption="filterOption"
+            placeholder="角色"
+          >
+            <a-select-option
+              v-for="item in roleList"
+              :key="item.id"
+            >{{item.name}}</a-select-option>
+          </a-select>
+          <!-- <a-input-number
             v-model="entity.role"
             autocomplete="off"
-          />
+          /> -->
         </a-form-model-item>
         <a-form-model-item
           label="账户余额"
@@ -100,9 +134,11 @@ export default {
         user: [{ required: true, message: '必填' }],
         user: [{ required: true, message: '必填' }],
         pass: [{ required: true, message: '必填' }],
+        role: [{ required: true, message: '必填' }],
         status: [{ required: true, message: '必填' }],
       },
       softListEx:[],
+      roleList:[],
       title:"",
       softId:null
     }
@@ -116,6 +152,10 @@ export default {
       this.$nextTick(() => {
         this.$refs['form'].clearValidate()
       })
+      this.getSoftListEx()
+      setTimeout(() => {
+        this.getRoleListEx() 
+      }, 200);
     },
     openForm(id,  title) {
       this.init()
@@ -155,8 +195,38 @@ export default {
         }
       })
     },
-    softChange(value){
-      
+    getSoftListEx(name=""){
+      this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
+        if(resJson.success){
+          this.softListEx = resJson.result
+          if(resJson.result.length>0){
+            this.softId = resJson.result[0].id
+            this.entity.fromSoftId = resJson.result[0].id
+            this.softChange()
+          }
+        }
+        else{
+          this.$message.error(resJson.msg)
+          console.error(resJson)
+        }
+      })
+    },
+    getRoleListEx(name=""){
+      this.$http.post('/myauth/web/getRoleListEx', { name: name, fromSoftId:this.entity.fromSoftId }).then(resJson => {
+        if(resJson.success){
+          this.roleList = resJson.result
+          if(resJson.result.length>0){
+            // this.entity.role = resJson.result[0].id
+          }
+        }
+        else{
+          this.$message.error(resJson.msg)
+          console.error(resJson)
+        }
+      })
+    },
+    softChange(){
+      this.getRoleListEx()
     },
     filterOption(input, option) {
       return (

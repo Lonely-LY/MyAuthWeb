@@ -22,7 +22,7 @@
       <a-form layout="inline">
         <a-row :gutter="10">
           <a-col
-            :md="3"
+            :md="2"
             :sm="24"
           >
             <a-form-model-item>
@@ -33,7 +33,7 @@
             </a-form-model-item>
           </a-col>
           <a-col
-            :md="3"
+            :md="2"
             :sm="24"
           >
             <a-form-model-item>
@@ -44,7 +44,7 @@
             </a-form-model-item>
           </a-col>
           <a-col
-            :md="3"
+            :md="2"
             :sm="24"
           >
             <a-form-model-item>
@@ -70,7 +70,10 @@
             :sm="24"
           >
             <a-form-model-item>
-              <a-select v-model="queryParam.type">
+              <a-select
+                v-model="queryParam.type"
+                placeholder="变动类型"
+              >
                 <a-select-option key="管理员奖惩">管理员奖惩</a-select-option>
                 <a-select-option key="生成卡密">生成卡密</a-select-option>
                 <a-select-option key="添加授权">添加授权</a-select-option>
@@ -80,19 +83,6 @@
           </a-col>
           <a-col
             :md="2"
-            :sm="24"
-          >
-            <a-form-model-item>
-              <a-input-number
-                v-model="queryParam.addTime"
-                placeholder="变动时间戳"
-                style="width:120px;"
-              />
-            </a-form-model-item>
-          </a-col>
-
-          <a-col
-            :md="3"
             :sm="24"
           >
             <a-form-model-item>
@@ -110,7 +100,7 @@
               <a-input-number
                 v-model="queryParam.addTime"
                 placeholder="变动时间戳"
-                style="width:120px;"
+                style="width:150px;"
               />
             </a-form-model-item>
           </a-col>
@@ -217,12 +207,12 @@
 // import EditForm from './EditForm'
 
 const columns = [
+  { title: '类型', align:'center', dataIndex: 'type', width: '8%' },
+  { title: '变动时间', align:'center', dataIndex: 'addTime', width: '8%', scopedSlots: { customRender: 'time' } },
   { title: '变动余额', align:'center', dataIndex: 'money', width: '8%' },
   { title: '变动后的余额', align:'center', dataIndex: 'afterMoney', width: '8%' },
   { title: '变动账号ID', align:'center', dataIndex: 'adminId', width: '8%' },
   { title: '描述信息', align:'center', dataIndex: 'data', width: '8%' },
-  { title: '类型', align:'center', dataIndex: 'type', width: '8%' },
-  { title: '变动时间', align:'center', dataIndex: 'addTime', width: '8%', scopedSlots: { customRender: 'time' } },
 
   // { title: '操作', dataIndex: 'action', align:'center', scopedSlots: { customRender: 'action' } }
 ]
