@@ -299,8 +299,9 @@ import EditForm from './EditForm'
 
 const columns = [
   { title: '所属软件', align:'center', fixed: 'left', dataIndex: 'fromSoftName', width: 100 },
+  { title: '所属版本', align:'center', fixed: 'left', dataIndex: 'fromVerName', width: 100 },
   { title: '管理员ID', align:'center', fixed: 'left', dataIndex: 'fromAdminId', width: 100 },
-  { title: '用户', align:'center', fixed: 'left', dataIndex: 'user', width: 100, scopedSlots: { customRender: 'longText' } },
+  { title: '用户', align:'center', dataIndex: 'user', width: 100, scopedSlots: { customRender: 'longText' } },
   { title: '昵称', align:'center', dataIndex: 'name', width: '8%', scopedSlots: { customRender: 'longText' } },
   { title: '密码', align:'center', dataIndex: 'pass', width: '8%', scopedSlots: { customRender: 'longText' } },
   { title: '点数', align:'center', dataIndex: 'point', width: '8%', scopedSlots: { customRender: 'longText' } },
