@@ -7,8 +7,14 @@
         </span>
       </a> -->
       <!-- <notice-icon class="action" /> -->
-      <a-dropdown>
-        <span class="action ant-dropdown-link user-dropdown-menu">
+      <a-dropdown
+        :trigger="['click']"
+        :visible="visible"
+      >
+        <span
+          class="action ant-dropdown-link user-dropdown-menu"
+          @click="visibleChange"
+        >
           <span>欢迎，{{ op().user }}</span>
           <a-avatar
             size="small"
@@ -42,6 +48,14 @@
             <ChangeQQForm ref="changeQQ"></ChangeQQForm>
           </a-menu-item>
           <a-menu-divider />
+          <a-menu-item key="3">
+            <a href="javascript:;">
+              <a-icon type="money-collect" />
+              <span>余额：{{ op().money }}￥</span>
+            </a>
+          </a-menu-item>
+          <a-menu-divider />
+
           <a-menu-item key="2">
             <a href="javascript:;">
               <a-icon type="robot" />
@@ -49,20 +63,14 @@
             </a>
           </a-menu-item>
           <a-menu-divider />
-          <a-menu-item key="3">
-            <a href="javascript:;">
-              <a-icon type="money-collect" />
-              <span>余额{{ op().money }}</span>
-            </a>
-          </a-menu-item>
-          <a-menu-divider />
+
           <a-menu-item
             key="4"
             v-if="op().fromSoftName"
           >
             <a href="javascript:;">
               <a-icon type="slack" />
-              <span>所属软件{{ op().fromSoftName }}</span>
+              <span>软件：{{ op().fromSoftName }}</span>
             </a>
           </a-menu-item>
           <a-menu-divider v-if="op().fromSoftName" />
@@ -77,13 +85,13 @@
             <change-pwd-form ref="changePwd"></change-pwd-form>
           </a-menu-item>
           <a-menu-divider />
-          <a-menu-item key="6">
+          <!-- <a-menu-item key="6">
             <a @click="checkToken">
               <a-icon type="check-circle" />
               <span>检查token</span>
             </a>
           </a-menu-item>
-          <a-menu-divider />
+          <a-menu-divider /> -->
           <a-menu-item key="7">
             <a
               href="javascript:;"
@@ -114,6 +122,11 @@ export default {
     ChangePwdForm,
     ChangeQQForm
   },
+  data(){
+    return{
+      visible:false
+    }
+  },
   methods: {
     op() {
       // return OperatorCache.info
@@ -124,6 +137,20 @@ export default {
     },
     // ...mapActions(['Logout']),
     // ...mapGetters(['nickname', 'avatar']),
+    //手动触发以控制刷新
+    visibleChange(){
+      this.visible = !this.visible
+      if(this.visible){
+        this.$http.get('/myauth/web/getMyInfo').then(resJson => {
+          if(resJson.success){
+            localStorage.setItem('userInfo', JSON.stringify(resJson.result))
+          }
+          else{
+            this.$message.error("获取用户信息失败："+resJson.msg)
+          }
+        })
+      }
+    },
     handleLogout() {
       const that = this
 
