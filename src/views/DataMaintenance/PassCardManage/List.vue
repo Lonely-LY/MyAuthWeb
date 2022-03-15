@@ -9,7 +9,7 @@
         icon="plus"
         @click="hanldleAdd(softId)"
         v-if="softId"
-      >新建</a-button>
+      >生成卡密</a-button>
       <a-button
         type="primary"
         icon="minus"
@@ -94,10 +94,9 @@
             :sm="24"
           >
             <a-form-model-item>
-              <a-input-number
+              <a-input
                 v-model="queryParam.point"
                 placeholder="点数"
-                :min="0"
               />
             </a-form-model-item>
           </a-col>
@@ -106,10 +105,9 @@
             :sm="24"
           >
             <a-form-model-item>
-              <a-input-number
+              <a-input
                 v-model="queryParam.seconds"
                 placeholder="秒数"
-                :min="0"
               />
             </a-form-model-item>
           </a-col>
@@ -322,25 +320,10 @@ export default {
       softListEx:[],
 
       softId:null,
-      title:"回复管理",
       behaviorType:1
     }
   },
   methods: {
-    openForm(softId,title){
-      if(!softId){
-        this.$message.error("缺少软件id")
-        return
-      }
-      if(title)
-      {
-        this.title = title
-      }
-      this.visible = true
-      this.softId = softId
-      this.queryParam.fromSoftId = softId
-      this.getDataList()
-    },
     getFormatDate(nS) {
       if(!nS) return "（未设置）"
       let date = new Date(parseInt(nS) * 1000);
