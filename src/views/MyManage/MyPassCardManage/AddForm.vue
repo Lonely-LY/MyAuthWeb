@@ -1,0 +1,176 @@
+<template>
+  <a-modal
+    :title="this.title"
+    width="40%"
+    :visible="visible"
+    :confirmLoading="confirmLoading"
+    @ok="handleSubmit"
+    @cancel="()=>{this.visible=false}"
+  >
+    <a-spin :spinning="confirmLoading">
+      <a-form-model
+        ref="form"
+        :model="entity"
+        :rules="rules"
+        v-bind="layout"
+      >
+        <a-form-model-item
+          label="类型"
+          prop="type"
+        >
+          <a-select
+            v-model="entity.type"
+            @select="select"
+          >
+            <a-select-option :key="1">期限</a-select-option>
+            <a-select-option :key="2">余额</a-select-option>
+          </a-select>
+        </a-form-model-item>
+        <a-form-model-item
+          label="策略"
+          prop="strategyId"
+        >
+          <a-select
+            v-model="entity.strategyId"
+            allowClear
+            showSearch
+            :filterOption="filterOption"
+          >
+            <a-select-option
+              v-for="item in strategyListEx"
+              :key="item.id"
+            >{{item.name}}</a-select-option>
+          </a-select>
+        </a-form-model-item>
+        <a-form-model-item
+          label="卡密前缀"
+          prop="prefix"
+        >
+          <a-input v-model="entity.prefix" />
+        </a-form-model-item>
+        <a-form-model-item
+          label="张数"
+          prop="count"
+        >
+          <a-input-number
+            v-model="entity.count"
+            :min="0"
+          />
+        </a-form-model-item>
+      </a-form-model>
+    </a-spin>
+  </a-modal>
+</template>
+
+<script>
+export default {
+  props: {
+    afterSubmit: {
+      type: Function,
+      default: null
+    },
+    /**行为，1新增，2更新 */
+    behaviorType:{
+      type:Number,
+      default: 1
+    }
+  },
+  data() {
+    return {
+      layout: {
+        labelCol: { span: 5 },
+        wrapperCol: { span: 18 }
+      },
+      visible: false,
+      confirmLoading: false,
+      entity: {},
+      rules: {
+        strategyId: [{ required: true, message: '必填' }],
+        count: [{ required: true, message: '必填' }],
+        // point: [{ required: true, message: '必填' }]
+      },
+      strategyListEx:[],
+      title:"编辑卡密",
+      softId:null
+    }
+  },
+  mounted(){
+  },
+  methods: {
+    init() {
+      this.visible = true
+      this.entity = {}
+      this.$nextTick(() => {
+        this.$refs['form'].clearValidate()
+      })
+      this.select(1)
+    },
+    openForm(title) {
+      this.init()
+      this.$http.post('/myauth/web/getCard', { id:id }).then(resJson => {
+        if(resJson.success){
+          this.entity = resJson.result
+          this.$nextTick(()=>{
+            this.entity.fromSoftId = softId
+          })
+        }
+        else{
+          this.$message.error(resJson.msg)
+        }
+      })
+ 
+      if(title){
+        this.title = title
+      }
+    },
+    handleSubmit() {
+      this.$refs['form'].validate(valid => {
+        if (!valid) {
+          return
+        }
+        if(!this.entity.point && !this.entity.seconds){
+          this.$message.error("点数和秒数不可同时为空")
+          return
+        }
+        let url = "/myauth/web/addMyCard"
+        this.confirmLoading = true
+        if(url){
+          this.$http.post(url, this.entity).then(resJson => {
+            this.confirmLoading = false
+
+            if (resJson.success) {
+              this.$message.success('操作成功!')
+              this.afterSubmit()
+              this.visible = false
+            } else {
+              this.$message.error(resJson.msg)
+            }
+          })
+        }
+      })
+    },
+    getStrategyListEx(name="", type=1){
+      this.$http.post('/myauth/web/getStrategyListEx', { name: name, type: type }).then(resJson => {
+        if(resJson.success){
+          this.strategyListEx = resJson.result
+          if(resJson.result.length>0){
+            this.softId = resJson.result[0].id
+          }
+        }
+        else{
+          this.$message.error(resJson.msg)
+          console.error(resJson)
+        }
+      })
+    },
+    filterOption(input, option) {
+      return (
+        option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
+      );
+    },
+    select(value){
+      getStrategyListEx("",value)
+    }
+  }
+}
+</script>
