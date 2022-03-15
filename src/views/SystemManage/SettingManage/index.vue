@@ -4,7 +4,6 @@
       ref="form"
       :model="entity"
       :rules="rules"
-      v-bind="layout"
     >
       <a-form-model-item
         label="网站标题"
@@ -30,10 +29,11 @@
         label="网站描述"
         prop="seoDescription"
       >
-        <a-input
+        <a-textarea
           v-model="entity.seoDescription"
           autocomplete="off"
           :disabled="settingFlag"
+          :rows="4"
         />
       </a-form-model-item>
       <a-form-model-item
@@ -100,7 +100,7 @@ export default {
         openApiKey: [{ required: true, message: '必填' }],
       },
       layout: {
-        labelCol: { span: 2 },
+        labelCol: { span: 3 },
         wrapperCol: { span: 20 }
       },
       settingFlag:true,
