@@ -93,10 +93,10 @@
 import EditForm from './EditForm'
 
 const columns = [
+  { title: '标题', align:'center', align:'left', dataIndex: 'title', width: 40 },
   { title: '类型', align:'center', dataIndex: 'type', width: '8%', scopedSlots: { customRender: 'type' } },
   { title: '层级', align:'center', dataIndex: 'level', width: 40 },
   { title: '排序', align:'center', dataIndex: 'sort', width: 40 },
-  { title: '标题', align:'center', dataIndex: 'title', width: 80 },
   { title: '图标', align:'center', dataIndex: 'icon', width: 40, scopedSlots: { customRender: 'icon' } },
   { title: '路由', align:'center', dataIndex: 'path', width: 100 },
   

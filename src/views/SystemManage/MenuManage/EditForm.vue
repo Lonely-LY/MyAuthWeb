@@ -16,7 +16,7 @@
       >
         <a-form-model-item
           label="上级菜单"
-          prop="ParentId"
+          prop="parentId"
         >
           <a-tree-select
             v-model="entity.parentId"
@@ -28,7 +28,7 @@
             @select="select"
           ></a-tree-select>
         </a-form-model-item>
-        <a-form-model-item
+        <!-- <a-form-model-item
           label="层级"
           prop="level"
         >
@@ -37,7 +37,7 @@
             autocomplete="off"
             disabled
           />
-        </a-form-model-item>
+        </a-form-model-item> -->
         <a-form-model-item
           label="排序"
           prop="sort"
@@ -59,6 +59,7 @@
         <a-form-model-item
           label="路径"
           prop="path"
+          extra="为菜单时必填"
         >
           <a-input
             v-model="entity.path"
@@ -112,7 +113,7 @@ export default {
       confirmLoading: false,
       entity: {},
       rules: {
-        parentId: [{ required: true, message: '必填' }],
+        // parentId: [{ required: true, message: '必填' }],
         level: [{ required: true, message: '必填' }],
         sort: [{ required: true, message: '必填' }],
         type: [{ required: true, message: '必填' }],
@@ -124,13 +125,21 @@ export default {
       replaceFields:{children:'children', title:'title', key:'id', value: 'id' }
     }
   },
+  watch:{
+    'entity.parentId'(now,old){
+      if(now==null){
+        this.entity.level = 1
+      }
+    },
+    deep:true
+  },
   mounted(){
   },
   methods: {
     moment,
     init() {
       this.visible = true
-      this.entity = {}
+      this.entity = {level:1}
       this.$nextTick(() => {
         this.$refs['form'].clearValidate()
       })
