@@ -4,7 +4,7 @@
       <a
         href="/Home/Introduce"
         target="_blank"
-      >首页</a>
+      >MyAuth</a>
       <!-- <a
         href="https://github.com/sendya/ant-design-pro-vue"
         target="_blank"
@@ -14,22 +14,22 @@
       <a href="https://ant.design/">Ant Design</a>
       <a href="https://vue.ant.design/">Vue Antd</a> -->
     </div>
-    <connect-status></connect-status>
+    <!-- <connect-status></connect-status> -->
     <div class="copyright">
       Copyright
-      <a-icon type="copyright" /> 2022 <span>My团队技术出品</span>
+      <a-icon type="copyright" /> 2022 <span>Server By Daen | Web By Shine</span>
     </div>
   </div>
 </template>
 
 <script>
-import ConnectStatus from '../tools/ConnectStatus'
+// import ConnectStatus from '../tools/ConnectStatus'
 
 export default {
   name: 'GlobalFooter',
-  components:{
-    ConnectStatus
-  },
+  // components:{
+  //   ConnectStatus
+  // },
   data () {
     return {}
   }

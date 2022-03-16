@@ -5,7 +5,6 @@
       <p>关键字：{{keywords}}</p>
       <p>描述：{{description}}</p>
     </a-card>
-    <p>这是主页，放置想要展示的数据，比如广告、统计数据等</p>
   </a-card>
 </template>
 

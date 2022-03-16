@@ -16,7 +16,7 @@
       <a-form layout="inline">
         <a-row :gutter="10">
           <a-col
-            :md="2"
+            :md="4"
             :sm="24"
           >
             <a-form-model-item label="查询条件：">
@@ -140,7 +140,7 @@
           </div>
 
           <a-col
-            :md="4"
+            :md="6"
             :sm="24"
           >
 
@@ -259,7 +259,7 @@ export default {
         showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
       },
       filters: {},
-      sorter: { field: 'id', order: 'asc' },
+      sorter: { field: 'Id', order: 'descend' },
       loading: false,
       columns,
       queryParam: {},

@@ -104,6 +104,8 @@ export default {
       rules: {
         fromSoftId: [{ required: true, message: '必填' }],
         keywnameord: [{ required: true, message: '必填' }],
+        value: [{ required: true, message: '必填' }],
+        type: [{ required: true, message: '必填' }],
       },
       softListEx:[],
       title:"编辑回复",
@@ -146,7 +148,7 @@ export default {
           return
         }
         let entityX ={...this.entity}
-        entityX.toTime = this.entity.toTime ? this.entity.toTime.unix().toString() : -1;
+        entityX.toTime = this.entity.toTime ? this.entity.toTime : -1;
         
         let url = this.behaviorType==1 ? "/myauth/web/addBan" : this.behaviorType==2 ? "/myauth/web/updBan" : "";
         this.confirmLoading = true
@@ -155,7 +157,7 @@ export default {
             this.confirmLoading = false
 
             if (resJson.success) {
-              this.$message.success('操作成功!')
+              this.$message.success(resJson.msg)
               this.afterSubmit()
               this.visible = false
             } else {

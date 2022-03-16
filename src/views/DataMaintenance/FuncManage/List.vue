@@ -125,6 +125,7 @@
       :dataSource="data"
       :pagination="pagination"
       :loading="loading"
+      :scroll="{x:1000}"
       @change="handleTableChange"
       :bordered="true"
       size="small"
@@ -194,10 +195,10 @@ import RunJsTest from './RunJsTest.vue'
 const columns = [
   { title: '所属软件', align:'center', dataIndex: 'fromSoftName', width: '8%' },
   { title: '函数名称', align:'center', sorter: true, dataIndex: 'jsFun', width: '8%' },
-  { title: '函数内容', align:'center', dataIndex: 'jsContent', width: '20%', scopedSlots: { customRender: 'longText' } },
+  { title: '函数内容', align:'center', dataIndex: 'jsContent', width: '10%', scopedSlots: { customRender: 'longText' } },
   { title: '更新时间', align:'center', sorter: true, dataIndex: 'addTime', width: '10%', scopedSlots: { customRender: 'time' } },
   { title: '状态', align:'center', sorter: true, dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
-  { title: '备注', align:'center', dataIndex: 'remark', width: '20%', scopedSlots: { customRender: 'longText' } },
+  { title: '备注', align:'center', dataIndex: 'remark', width: '10%', scopedSlots: { customRender: 'longText' } },
 
   { title: '操作', dataIndex: 'action', align:'center', scopedSlots: { customRender: 'action' } }
 ]
@@ -222,7 +223,7 @@ export default {
         showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
       },
       filters: {},
-      sorter: { field: 'Id', order: 'asc' },
+      sorter: { field: 'Id', order: 'descend' },
       loading: false,
       columns,
       queryParam: {fromSoftId:0},
@@ -257,6 +258,8 @@ export default {
       this.getDataList()
     },
     getFormatDate(nS) {    
+      if(!nS)return "-"
+      if(parseInt(nS)==-1)return "永久"
       let date = new Date(parseInt(nS) * 1000);
       let formatDate = (now) => {
         var year = now.getFullYear();
@@ -332,7 +335,7 @@ export default {
         resolve()
 
         if (resJson.success) {
-          this.$message.success('操作成功!')
+          this.$message.success(resJson.msg)
 
           this.getDataList()
         } else {

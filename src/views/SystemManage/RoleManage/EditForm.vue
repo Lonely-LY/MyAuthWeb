@@ -145,7 +145,7 @@ export default {
             this.confirmLoading = false
 
             if (resJson.success) {
-              this.$message.success('操作成功!')
+              this.$message.success(resJson.msg)
               this.afterSubmit()
               this.visible = false
             } else {

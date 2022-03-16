@@ -340,7 +340,7 @@ export default {
         showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
       },
       filters: {},
-      sorter: { field: 'Id', order: 'asc' },
+      sorter: { field: 'Id', order: 'descend' },
       loading: false,
       columns,
       queryParam: {fromSoftId:1},
@@ -456,7 +456,7 @@ export default {
         resolve()
 
         if (resJson.success) {
-          this.$message.success('操作成功!')
+          this.$message.success(resJson.msg)
 
           this.getDataList()
         } else {

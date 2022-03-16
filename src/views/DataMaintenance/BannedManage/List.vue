@@ -132,6 +132,7 @@
       :pagination="pagination"
       :loading="loading"
       :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }"
+      :scroll="{x:1000}"
       @change="handleTableChange"
       :bordered="true"
       size="small"
@@ -204,7 +205,7 @@ const columns = [
   { title: '封禁添加时间', align:'center', dataIndex: 'addTime', width: '15%', scopedSlots: { customRender: 'time' } },
   { title: '封禁到期时间', align:'center', dataIndex: 'toTime', width: '15%', scopedSlots: { customRender: 'time' } },
   { title: '封禁类型', align:'center', sorter: true, dataIndex: 'type', width: '8%', scopedSlots: { customRender: 'type' } },
-  { title: '操作', dataIndex: 'action', align:'center', scopedSlots: { customRender: 'action' } }
+  { title: '操作', dataIndex: 'action', align:'center', fixed: 'right', scopedSlots: { customRender: 'action' } }
 ]
 
 export default {
@@ -226,7 +227,7 @@ export default {
         showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
       },
       filters: {},
-      sorter: { field: 'Id', order: 'asc' },
+      sorter: { field: 'Id', order: 'descend' },
       loading: false,
       columns,
       queryParam: {fromSoftId:1},
@@ -261,6 +262,8 @@ export default {
       this.getDataList()
     },
     getFormatDate(nS) {    
+      if(!nS)return "-"
+      if(parseInt(nS)==-1)return "永久"
       let date = new Date(parseInt(nS) * 1000);
       let formatDate = (now) => {
         var year = now.getFullYear();
@@ -345,7 +348,7 @@ export default {
         resolve()
 
         if (resJson.success) {
-          this.$message.success('操作成功!')
+          this.$message.success(resJson.msg)
 
           this.getDataList()
         } else {

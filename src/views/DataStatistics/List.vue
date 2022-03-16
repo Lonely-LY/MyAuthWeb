@@ -328,8 +328,8 @@ export default {
         showTotal: (total, range) => `当前:${range[0]}-${range[1]}`
       },
       filters: {},
-      sorter: { field: 'id', order: 'asc' },
-      sorter2: { field: 'id', order: 'asc' },
+      sorter: { field: 'Id', order: 'descend' },
+      sorter2: { field: 'Id', order: 'descend' },
       loading: false,
       columns,
       columns2,
@@ -360,6 +360,8 @@ export default {
       this.getDataList()
     },
     getFormatDate(nS) {    
+      if(!nS)return "-"
+      if(parseInt(nS)==-1)return "永久"
       let date = new Date(parseInt(nS) * 1000);
       let formatDate = (now) => {
         var year = now.getFullYear();

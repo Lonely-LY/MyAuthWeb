@@ -128,6 +128,7 @@
       :pagination="pagination"
       :loading="loading"
       @change="handleTableChange"
+      :scroll="{x:2000}"
       :bordered="true"
       size="small"
     >
@@ -221,7 +222,7 @@ const columns = [
   { title: '价格', align:'center', dataIndex: 'price', width: 40 },
   { title: '排序', align:'center', dataIndex: 'sort', width: 40 },
 
-  { title: '操作', dataIndex: 'action', align:'center', width: 100, scopedSlots: { customRender: 'action' } }
+  { title: '操作', dataIndex: 'action', align:'center', fixed: 'right', width: 100, scopedSlots: { customRender: 'action' } }
 ]
 
 export default {
@@ -244,7 +245,7 @@ export default {
         showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
       },
       filters: {},
-      sorter: { field: 'Id', order: 'asc' },
+      sorter: { field: 'Id', order: 'descend' },
       loading: false,
       columns,
       queryParam: {},
@@ -334,7 +335,7 @@ export default {
         resolve()
 
         if (resJson.success) {
-          this.$message.success('操作成功!')
+          this.$message.success(resJson.msg)
 
           this.getDataList()
         } else {

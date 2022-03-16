@@ -108,6 +108,7 @@
       :dataSource="data"
       :pagination="pagination"
       :loading="loading"
+      :scroll="{x:1000}"
       @change="handleTableChange"
       :bordered="true"
       size="small"
@@ -187,7 +188,7 @@ const columns = [
   { title: '变动余额', align:'center', dataIndex: 'money', width: '8%' },
   { title: '变动后的余额', align:'center', dataIndex: 'afterMoney', width: '8%' },
   { title: '变动账号ID', align:'center', dataIndex: 'adminId', width: '8%' },
-  { title: '描述信息', align:'center', dataIndex: 'data', width: '8%' },
+  { title: '描述信息', align:'center', dataIndex: 'data' },
 ]
 
 export default {
@@ -207,7 +208,7 @@ export default {
         showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
       },
       filters: {},
-      sorter: { field: 'Id', order: 'asc' },
+      sorter: { field: 'Id', order: 'descend' },
       loading: false,
       columns,
       queryParam: {},
@@ -230,6 +231,8 @@ export default {
   },
   methods: {
     getFormatDate(nS) {    
+      if(!nS)return "-"
+      if(parseInt(nS)==-1)return "永久"
       let date = new Date(parseInt(nS) * 1000);
       let formatDate = (now) => {
         var year = now.getFullYear();
@@ -280,6 +283,7 @@ export default {
     },
     userAgencyPassCard(){
       this.visible = true
+      this.entity = {}
     },
     handleSubmit(){
       this.$refs['form'].validate(valid => {
@@ -294,7 +298,6 @@ export default {
 
             if (resJson.success) {
               this.$message.success('操作成功!')
-              this.afterSubmit()
               this.visible = false
             } else {
               this.$message.error(resJson.msg)

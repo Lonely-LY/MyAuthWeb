@@ -186,8 +186,7 @@ export default {
           return
         }
         let entityX ={...this.entity}
-        entityX.authTime = this.entity.authTime ? this.entity.authTime.unix().toString() : "-1";
-        console.info("entityX:",entityX)
+        entityX.authTime = this.entity.authTime ? this.entity.authTime : "-1";
         let url = this.behaviorType==1 ? "/myauth/web/addUser" : this.behaviorType==2 ? "/myauth/web/updUser" : "";
         this.confirmLoading = true
         if(url){
@@ -195,7 +194,7 @@ export default {
             this.confirmLoading = false
 
             if (resJson.success) {
-              this.$message.success('操作成功!')
+              this.$message.success(resJson.msg)
               this.afterSubmit()
               this.visible = false
             } else {

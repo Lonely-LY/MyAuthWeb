@@ -103,6 +103,7 @@
       :dataSource="data"
       :pagination="pagination"
       :loading="loading"
+      :scroll="{x:2000}"
       @change="handleTableChange"
       :bordered="true"
       size="small"
@@ -193,7 +194,7 @@ export default {
         showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
       },
       filters: {},
-      sorter: { field: 'Id', order: 'asc' },
+      sorter: { field: 'Id', order: 'descend' },
       loading: false,
       columns,
       queryParam: {fromSoftId:1},
@@ -225,6 +226,8 @@ export default {
       this.getDataList()
     },
     getFormatDate(nS) {    
+      if(!nS)return "-"
+      if(parseInt(nS)==-1)return "永久"
       let date = new Date(parseInt(nS) * 1000);
       let formatDate = (now) => {
         var year = now.getFullYear();
@@ -297,7 +300,7 @@ export default {
         resolve()
 
         if (resJson.success) {
-          this.$message.success('操作成功!')
+          this.$message.success(resJson.msg)
 
           this.getDataList()
         } else {

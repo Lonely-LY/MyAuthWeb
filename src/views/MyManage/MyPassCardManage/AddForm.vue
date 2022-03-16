@@ -90,7 +90,7 @@ export default {
         // point: [{ required: true, message: '必填' }]
       },
       strategyListEx:[],
-      title:"添加卡密",
+      title:"生成卡密",
       softId:null
     }
   },
@@ -107,18 +107,6 @@ export default {
     },
     openForm(title) {
       this.init()
-      this.$http.post('/myauth/web/getCard', { id:id }).then(resJson => {
-        if(resJson.success){
-          this.entity = resJson.result
-          this.$nextTick(()=>{
-            this.entity.fromSoftId = softId
-          })
-        }
-        else{
-          this.$message.error(resJson.msg)
-        }
-      })
- 
       if(title){
         this.title = title
       }
@@ -135,7 +123,7 @@ export default {
             this.confirmLoading = false
 
             if (resJson.success) {
-              this.$message.success('操作成功!')
+              this.$message.success(resJson.msg)
               this.afterSubmit()
               this.visible = false
             } else {
@@ -145,7 +133,7 @@ export default {
         }
       })
     },
-    getStrategyListEx(name="", type=1){
+    getStrategyListEx(name="", type=1) {
       this.$http.post('/myauth/web/getStrategyListEx', { name: name, type: type }).then(resJson => {
         if(resJson.success){
           this.strategyListEx = resJson.result

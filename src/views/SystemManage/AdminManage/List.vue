@@ -27,6 +27,17 @@
           >
             <a-form-model-item label="条件查询">
               <a-input
+                v-model="queryParam.id"
+                placeholder="id"
+              />
+            </a-form-model-item>
+          </a-col>
+          <a-col
+            :md="2"
+            :sm="24"
+          >
+            <a-form-model-item>
+              <a-input
                 v-model="queryParam.user"
                 placeholder="账号"
               />
@@ -158,6 +169,7 @@
       :loading="loading"
       @change="handleTableChange"
       :bordered="true"
+      :scroll="{x:2000}"
       size="small"
     >
       <span
@@ -219,30 +231,25 @@
       @ok="submitBehavior"
       @cancel="()=>{this.visible=false}"
     >
-      <a-form-model
-        :model="entity"
-        layout="inline"
-      >
+      <a-form-model :model="entity">
         <a-form-model-item
           label="变动金额"
           prop="money"
         >
+          <a-select v-model="entity.flag">
+            <a-select-option :value="1">
+              奖励
+            </a-select-option>
+            <a-select-option :value="2">
+              惩罚
+            </a-select-option>
+          </a-select>
+        </a-form-model-item>
+        <a-form-model-item>
           <a-input
             v-model="entity.money"
             autocomplete="off"
-            style="width: 360px"
           >
-            <a-select
-              slot="addonBefore"
-              v-model="entity.flag"
-            >
-              <a-select-option :value="1">
-                奖励
-              </a-select-option>
-              <a-select-option :value="2">
-                惩罚
-              </a-select-option>
-            </a-select>
           </a-input>
         </a-form-model-item>
       </a-form-model>
@@ -254,7 +261,8 @@
 import EditForm from './EditForm'
 
 const columns = [
-  { title: '所属软件', align:'center', dataIndex: 'fromSoftName', width: '8%', scopedSlots: { customRender: 'longText' }  },
+  { title: 'Id', align:'center', dataIndex: 'id', width: '8%'},
+  { title: '所属软件', align:'center', dataIndex: 'fromSoftName', width: '8%', scopedSlots: { customRender: 'longText' } },
   { title: '账号', align:'center', dataIndex: 'user', width: '8%' },
   { title: 'QQ', align:'center', dataIndex: 'qq', width: '8%' },
   { title: '密码', align:'center', dataIndex: 'pass', width: '8%' },
@@ -265,7 +273,7 @@ const columns = [
   { title: '注册时间', align:'center', dataIndex: 'regTime', width: '8%', scopedSlots: { customRender: 'time' } },
   { title: '最后登录时间', align:'center', dataIndex: 'lastTime', width: '8%', scopedSlots: { customRender: 'time' } },
   { title: '状态', align:'center', sorter: true, dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
-  { title: '操作', dataIndex: 'action', align:'center', scopedSlots: { customRender: 'action' } }
+  { title: '操作', dataIndex: 'action', align:'center', fixed: 'right', scopedSlots: { customRender: 'action' } }
 ]
 
 export default {
@@ -288,7 +296,7 @@ export default {
         showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
       },
       filters: {},
-      sorter: { field: 'id', order: 'ascend' },
+      sorter: { field: 'id', order: 'descend' },
       loading: false,
       columns,
       queryParam: {},
@@ -311,6 +319,8 @@ export default {
   },
   methods: {
     getFormatDate(nS) {    
+      if(!nS)return "-"
+      if(parseInt(nS)==-1)return "永久"
       let date = new Date(parseInt(nS) * 1000);
       let formatDate = (now) => {
         var year = now.getFullYear();
@@ -379,7 +389,8 @@ export default {
       }
       this.$http.post('/myauth/web/chaMoney', this.entity).then(resJson => {
         if (resJson.success) {
-          this.$message.success('操作成功!')
+          this.$message.success(resJson.msg)
+          this.visible = false;
 
           this.getDataList()
         } else {
@@ -403,7 +414,7 @@ export default {
         resolve()
 
         if (resJson.success) {
-          this.$message.success('操作成功!')
+          this.$message.success(resJson.msg)
 
           this.getDataList()
         } else {

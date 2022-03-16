@@ -171,6 +171,7 @@
       :pagination="pagination"
       :loading="loading"
       :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }"
+      :scroll="{x:2000}"
       @change="handleTableChange"
       :bordered="true"
       size="small"
@@ -273,16 +274,16 @@ import AddForm from './AddForm'
 import TokenCache from '@/utils/cache/TokenCache'
 
 const columns = [
-  { title: '所属软件', align:'center', dataIndex: 'fromSoftName', width: '12%' },
-  { title: '管理员Id', align:'center', dataIndex: 'fromAdminId', width: '12%' },
-  { title: '卡密', align:'center', dataIndex: 'ckey', width: '12%' },
+  { title: '所属软件', align:'center', dataIndex: 'fromSoftName', width: '8%' },
+  { title: '管理员Id', align:'center', dataIndex: 'fromAdminId', width: '8%' },
+  { title: '卡密', align:'center', dataIndex: 'ckey', width: '8%' },
   { title: '点数', align:'center', dataIndex: 'point', width: '8%' },
   { title: '秒数', align:'center', dataIndex: 'seconds', width: '8%' },
   { title: '添加时间', align:'center', sorter: true, dataIndex: 'addTime', width: '8%', scopedSlots: { customRender: 'time' } },
   { title: '使用时间', align:'center', sorter: true, dataIndex: 'letTime', width: '8%', scopedSlots: { customRender: 'time' } },
   { title: '使用人账号', align:'center', dataIndex: 'letUser', width: '8%', scopedSlots: { customRender: 'user' }  },
   { title: '卡密状态', align:'center', dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
-  { title: '操作', dataIndex: 'action', align:'center', scopedSlots: { customRender: 'action' } }
+  { title: '操作', dataIndex: 'action', align:'center', fixed: 'right', scopedSlots: { customRender: 'action' } }
 ]
 
 export default {
@@ -305,7 +306,7 @@ export default {
         showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
       },
       filters: {},
-      sorter: { field: 'Id', order: 'asc' },
+      sorter: { field: 'Id', order: 'descend' },
       loading: false,
       columns,
       queryParam: {fromSoftId:0},
@@ -326,6 +327,7 @@ export default {
   methods: {
     getFormatDate(nS) {
       if(!nS) return "（未设置）"
+      if(parseInt(nS)==-1)return "永久"
       let date = new Date(parseInt(nS) * 1000);
       let formatDate = (now) => {
         var year = now.getFullYear();
@@ -412,7 +414,7 @@ export default {
         resolve()
 
         if (resJson.success) {
-          this.$message.success('操作成功!')
+          this.$message.success(resJson.msg)
 
           this.getDataList()
         } else {
@@ -441,7 +443,7 @@ export default {
         resolve()
 
         if (resJson.success) {
-          this.$message.success('操作成功!')
+          this.$message.success(resJson.msg)
 
           this.getDataList()
         } else {
@@ -524,7 +526,7 @@ export default {
         resolve()
 
         if (resJson.success) {
-          this.$message.success('操作成功!')
+          this.$message.success(resJson.msg)
 
           this.getDataList()
         } else {
