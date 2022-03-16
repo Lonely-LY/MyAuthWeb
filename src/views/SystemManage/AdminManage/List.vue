@@ -370,9 +370,14 @@ export default {
     //奖惩行为
     handleBehavior(id){
       this.visible = true;
+      this.entity={}
+      this.entity.id = id
     },
-    submitBehavior(id){
-      this.$http.post('/myauth/web/chaMoney', {id:id}).then(resJson => {
+    submitBehavior(){
+      if(this.entity.flag==2){
+        this.entity.money = 0-this.entity.money
+      }
+      this.$http.post('/myauth/web/chaMoney', this.entity).then(resJson => {
         if (resJson.success) {
           this.$message.success('操作成功!')
 
