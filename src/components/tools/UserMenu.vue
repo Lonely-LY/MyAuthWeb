@@ -7,102 +7,110 @@
         </span>
       </a> -->
       <!-- <notice-icon class="action" /> -->
-      <a-dropdown
-        :trigger="['click']"
-        :visible="visible"
+      <a-spin
+        tip="Loading..."
+        :spinning="loading"
       >
-        <span
-          class="action ant-dropdown-link user-dropdown-menu"
-          @click="visibleChange"
+        <a-dropdown
+          :visible="visible"
+          :trigger="['hover']"
         >
-          <span>欢迎，{{ op().user }}</span>
-          <a-avatar
-            size="small"
-            style="margin-left:5px;"
+          <span
+            class="action ant-dropdown-link user-dropdown-menu"
+            @click="visibleChange"
           >
-            <img
-              slot="icon"
-              :src="imgSrc()"
-            />
-          </a-avatar>
-        </span>
-        <a-menu
-          slot="overlay"
-          class="user-dropdown-menu-wrapper"
-        >
-          <a-menu-item key="0">
-            <a href="javascript:;">
-              <a-icon type="user" />
-              <span>用户名：{{ op().user }}</span>
-            </a>
-          </a-menu-item>
-          <a-menu-divider />
-          <a-menu-item key="1">
-            <a
-              href="javascript:;"
-              @click="handleChangeQQ"
+            <span>欢迎，{{ op.user }}</span>
+            <a-avatar
+              size="small"
+              style="margin-left:5px;"
             >
-              <a-icon type="qq" />
-              <span>QQ：{{ op().qq }}</span>
-            </a>
-            <ChangeQQForm ref="changeQQ"></ChangeQQForm>
-          </a-menu-item>
-          <a-menu-divider />
-          <a-menu-item key="3">
-            <a href="javascript:;">
-              <a-icon type="money-collect" />
-              <span>余额：{{ op().money }}￥</span>
-            </a>
-          </a-menu-item>
-          <a-menu-divider />
-
-          <a-menu-item key="2">
-            <a href="javascript:;">
-              <a-icon type="robot" />
-              <span>角色：{{ op().roleName }}</span>
-            </a>
-          </a-menu-item>
-          <a-menu-divider />
-
-          <a-menu-item
-            key="4"
-            v-if="op().fromSoftName"
+              <img
+                slot="icon"
+                :src="imgSrc"
+              />
+            </a-avatar>
+          </span>
+          <a-menu
+            slot="overlay"
+            class="user-dropdown-menu-wrapper"
           >
-            <a href="javascript:;">
-              <a-icon type="slack" />
-              <span>软件：{{ op().fromSoftName }}</span>
-            </a>
-          </a-menu-item>
-          <a-menu-divider v-if="op().fromSoftName" />
-          <a-menu-item key="5">
-            <a
-              href="javascript:;"
-              @click="handleChangePwd()"
+            <a-menu-item key="0">
+              <a href="javascript:;">
+                <a-icon type="user" />
+                <span>用户名：{{ op.user }}</span>
+              </a>
+            </a-menu-item>
+            <a-menu-divider />
+            <a-menu-item key="1">
+              <a
+                href="javascript:;"
+                @click="handleChangeQQ"
+              >
+                <a-icon type="qq" />
+                <span>QQ：{{ op.qq }}</span>
+              </a>
+              <ChangeQQForm
+                ref="changeQQ"
+                :afterSubmit="getMyInfo"
+              ></ChangeQQForm>
+            </a-menu-item>
+            <a-menu-divider />
+            <a-menu-item key="3">
+              <a href="javascript:;">
+                <a-icon type="money-collect" />
+                <span>余额：{{ op.money }}￥</span>
+              </a>
+            </a-menu-item>
+            <a-menu-divider />
+
+            <a-menu-item key="2">
+              <a href="javascript:;">
+                <a-icon type="robot" />
+                <span>角色：{{ op.roleName }}</span>
+              </a>
+            </a-menu-item>
+            <a-menu-divider />
+
+            <a-menu-item
+              key="4"
+              v-if="op.fromSoftName"
             >
-              <a-icon type="lock" />
-              <span>修改密码</span>
-            </a>
-            <change-pwd-form ref="changePwd"></change-pwd-form>
-          </a-menu-item>
-          <a-menu-divider />
-          <!-- <a-menu-item key="6">
+              <a href="javascript:;">
+                <a-icon type="slack" />
+                <span>软件：{{ op.fromSoftName }}</span>
+              </a>
+            </a-menu-item>
+            <a-menu-divider v-if="op.fromSoftName" />
+            <a-menu-item key="5">
+              <a
+                href="javascript:;"
+                @click="handleChangePwd()"
+              >
+                <a-icon type="lock" />
+                <span>修改密码</span>
+              </a>
+              <change-pwd-form ref="changePwd"></change-pwd-form>
+            </a-menu-item>
+            <a-menu-divider />
+            <!-- <a-menu-item key="6">
             <a @click="checkToken">
               <a-icon type="check-circle" />
               <span>检查token</span>
             </a>
           </a-menu-item>
           <a-menu-divider /> -->
-          <a-menu-item key="7">
-            <a
-              href="javascript:;"
-              @click="handleLogout()"
-            >
-              <a-icon type="logout" />
-              <span>退出登录</span>
-            </a>
-          </a-menu-item>
-        </a-menu>
-      </a-dropdown>
+            <a-menu-item key="7">
+              <a
+                href="javascript:;"
+                @click="handleLogout()"
+              >
+                <a-icon type="logout" />
+                <span>退出登录</span>
+              </a>
+            </a-menu-item>
+          </a-menu>
+        </a-dropdown>
+      </a-spin>
     </div>
   </div>
 </template>
@@ -124,16 +132,21 @@ export default {
   },
   data(){
     return{
-      visible:false
+      visible:false,
+      op:{},
+      imgSrc:"",
+      loading:false
     }
   },
+  mounted(){
+    this.opCache()
+  },
   methods: {
-    op() {
+    opCache() {
       // return OperatorCache.info
-      return JSON.parse(localStorage.getItem('userInfo'))
-    },
-    imgSrc(){
-      return "http://q1.qlogo.cn/g?b=qq&nk="+this.op().qq+"&s=640"
+      let cache = JSON.parse(localStorage.getItem('userInfo'))
+      this.op = cache
+      this.imgSrc = "http://q1.qlogo.cn/g?b=qq&nk="+cache.qq+"&s=640"
     },
     // ...mapActions(['Logout']),
     // ...mapGetters(['nickname', 'avatar']),
@@ -141,15 +154,22 @@ export default {
     visibleChange(){
       this.visible = !this.visible
       if(this.visible){
-        this.$http.get('/myauth/web/getMyInfo').then(resJson => {
-          if(resJson.success){
-            localStorage.setItem('userInfo', JSON.stringify(resJson.result))
-          }
-          else{
-            this.$message.error("获取用户信息失败："+resJson.msg)
-          }
-        })
+        this.getMyInfo(this.visible)
       }
+    },
+    getMyInfo(visible){
+      if(visible)this.loading = true
+      this.$http.get('/myauth/web/getMyInfo').then(resJson => {
+        if(resJson.success){
+          this.op = resJson.result
+          this.imgSrc =  "http://q1.qlogo.cn/g?b=qq&nk="+resJson.result.qq+"&s=640"
+          localStorage.setItem('userInfo', JSON.stringify(resJson.result))
+        }
+        else{
+          this.$message.error("获取用户信息失败，用户信息可能会出现延迟："+resJson.msg)
+        }
+        if(visible) this.loading = false
+      })
     },
     handleLogout() {
       const that = this
