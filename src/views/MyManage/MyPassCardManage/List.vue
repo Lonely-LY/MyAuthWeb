@@ -7,8 +7,7 @@
       <a-button
         type="primary"
         icon="plus"
-        @click="hanldleAdd(softId)"
-        v-if="softId"
+        @click="hanldleAdd()"
       >生成卡密</a-button>
       <a-button
         type="primary"
@@ -293,7 +292,7 @@ export default {
     hasSelected() {
       return this.selectedRowKeys.length > 0
     },
-    hanldleAdd(softId) {
+    hanldleAdd() {
       this.behaviorType = 1
       this.$refs.addForm.openForm("新增卡密")
     },
