@@ -24,6 +24,12 @@
 <script>
 
 export default {
+  props:{
+    afterSubmit:{
+      type:Function,
+      default:()=>{}
+    }
+  },
   data() {
     return {
       form: this.$form.createForm(this),
@@ -60,7 +66,8 @@ export default {
               user.qq = this.entity.newQQ
               localStorage.setItem('userInfo',  JSON.stringify(user))
               setTimeout(() => {
-                this.handleCancel() 
+                this.handleCancel()
+                this.afterSubmit()
               }, 500);
             }
             else{
