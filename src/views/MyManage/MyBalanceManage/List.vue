@@ -10,6 +10,12 @@
         @click="getDataList()"
         style="margin-left:15px"
       >刷新</a-button>
+      <a-button
+        type="primary"
+        icon="redo"
+        @click="userAgencyPassCard()"
+        style="margin-left:15px"
+      >使用代理余额卡密</a-button>
     </div>
 
     <div class="table-page-search-wrapper">
@@ -148,7 +154,28 @@
         {{getFormatDate(text)}}
       </span>
     </a-table>
-
+    <a-modal
+      title="使用代理余额卡密"
+      width="40%"
+      :visible="visible"
+      :confirmLoading="confirmLoading"
+      @ok="handleSubmit"
+      @cancel="()=>{this.visible=false}"
+    >
+      <a-form-model
+        ref="form"
+        :model="entity"
+        :rules="rules"
+        v-bind="layout"
+      >
+        <a-form-model-item
+          label="卡密"
+          prop="ckey"
+        >
+          <a-input v-model="entity.ckey" />
+        </a-form-model-item>
+      </a-form-model>
+    </a-modal>
   </a-card>
 </template>
 
@@ -183,17 +210,22 @@ export default {
       sorter: { field: 'Id', order: 'asc' },
       loading: false,
       columns,
-      queryParam: {fromSoftId:1},
+      queryParam: {},
       visible: false,
 
       getSubStr:(str,length=20)=>{
         return str==null? "" : str.length<20 ? str : str.substr(0, length)+"…"
       },
-      softListEx:[],
-      verList:[],
-      eventList:[],
 
-      softId:"",
+      entity: {},
+      rules: {
+        ckey: [{ required: true, message: '必填' }]
+      },
+      layout: {
+        labelCol: { span: 5 },
+        wrapperCol: { span: 18 }
+      },
+      confirmLoading:false
     }
   },
   methods: {
@@ -246,6 +278,31 @@ export default {
           }
         })
     },
+    userAgencyPassCard(){
+      this.visible = true
+    },
+    handleSubmit(){
+      this.$refs['form'].validate(valid => {
+        if (!valid) {
+          return
+        }
+        let url = "/myauth/web/letACard"
+        this.confirmLoading = true
+        if(url){
+          this.$http.post(url, this.entity).then(resJson => {
+            this.confirmLoading = false
+
+            if (resJson.success) {
+              this.$message.success('操作成功!')
+              this.afterSubmit()
+              this.visible = false
+            } else {
+              this.$message.error(resJson.msg)
+            }
+          })
+        }
+      })
+    }
   }
 }
 </script>
