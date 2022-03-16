@@ -8,7 +8,7 @@
         <a-button
           type="primary"
           icon="redo"
-          @click="getDataList()"
+          @click="init()"
           style="margin-left:15px"
         >刷新</a-button>
       </div>
@@ -207,12 +207,81 @@
         </a-col>
       </a-row>
     </a-card>
-    <chart></chart>
+    <div>
+      <a-row
+        :gutter="20"
+        style="margin-top:20px"
+      >
+        <a-col
+          :md="12"
+          :sm="24"
+        >
+          <a-card>
+            <div
+              id="userDatNew"
+              style=" height:600px"
+            ></div>
+          </a-card>
+        </a-col>
+        <a-col
+          :md="12"
+          :sm="24"
+        >
+          <a-card>
+            <div
+              id="userDistribution"
+              style=" height:600px"
+            ></div>
+          </a-card>
+        </a-col>
+      </a-row>
+
+      <a-row
+        :gutter="20"
+        style="margin-top:20px"
+      >
+        <a-col
+          :md="12"
+          :sm="24"
+        >
+          <a-card>
+            <div
+              id="cardDistribution"
+              style=" height:600px"
+            ></div>
+          </a-card>
+        </a-col>
+        <a-col
+          :md="12"
+          :sm="24"
+        >
+          <a-card>
+            <div
+              id="banTypeCount"
+              style=" height:600px"
+            ></div>
+          </a-card>
+        </a-col>
+      </a-row>
+
+    </div>
   </div>
 </template>
 
 <script>
-import Chart from './Chart.vue'
+// import Chart from './Chart.vue'
+import * as echarts from 'echarts';
+
+const tempData = [
+  {count:10, date:"2022-03-10"},
+  {count:10, date:"2022-03-11"},
+  {count:9, date:"2022-03-12"},
+  {count:8, date:"2022-03-13"},
+  {count:12, date:"2022-03-14"},
+  {count:14, date:"2022-03-15"},
+  {count:15, date:"2022-03-16"},
+  {count:16, date:"2022-03-17"},
+]
 
 const columns = [
   { title: '软件名', align:'center', dataIndex: 'fromSoftName', width: '8%' },
@@ -229,13 +298,19 @@ const columns2 = [
 
 export default {
   components: {
-    Chart
+    // Chart
   },
   mounted() {
     this.getSoftListEx()
     setTimeout(()=>{
-      this.getDataList()
+      this.init()
     },300)
+  },
+  // 导航离开该组件的对应路由时调用[可以访问组件实例 `this`]
+  beforeRouteLeave (to, from, next) {
+    // 销毁组件，避免通过vue-router再次进入时，仍是上次的history缓存的状态
+    this.$destroy(true)
+    next()
   },
   data() {
     return {
@@ -245,12 +320,12 @@ export default {
       pagination: {
         current: 1,
         pageSize: 10,
-        showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
+        showTotal: (total, range) => `当前:${range[0]}-${range[1]}`
       },
       pagination2: {
         current: 1,
         pageSize: 10,
-        showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
+        showTotal: (total, range) => `当前:${range[0]}-${range[1]}`
       },
       filters: {},
       sorter: { field: 'id', order: 'asc' },
@@ -270,10 +345,20 @@ export default {
 
       softId:"",
       title:"",
-      behaviorType:1
+      behaviorType:1,
+
+      userDatNewData:[],
+      tempData
     }
   },
   methods: {
+    init(){
+      this.getUserDatNew()
+      this.getUserDistribution()
+      this.getCardDistribution()
+      this.getBanTypeCount()
+      this.getDataList()
+    },
     getFormatDate(nS) {    
       let date = new Date(parseInt(nS) * 1000);
       let formatDate = (now) => {
@@ -390,7 +475,148 @@ export default {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
       );
-    }
+    },
+    setLineData(id, data, xField, yField, titleText="未设置标题"){
+      var chartDom = document.getElementById(id);
+      var myChart = echarts.init(chartDom);
+      var option;
+
+      option = {
+        title: {
+          text: titleText,
+          // subtext: 'Fake Data',
+          left: 'center'
+        },
+        legend: {},
+        tooltip: {},
+        dataset: {
+          source: data
+        },
+        xAxis: { type: 'category' },
+        yAxis: {},
+        series: [{ 
+          type: 'line',
+          encode: {
+            x: xField,
+            y: yField
+          } 
+        }]
+      };
+
+      option && myChart.setOption(option);
+    },
+    setPieData(id, data, itemName, value, titleText="未设置标题"){
+      var chartDom = document.getElementById(id);
+      var myChart = echarts.init(chartDom);
+      var option;
+
+      option = {
+        title: {
+          text: titleText,
+          // subtext: 'Fake Data',
+          left: 'center'
+        },
+        tooltip: {
+          trigger: 'item'
+        },
+        legend: {
+          orient: 'vertical',
+          left: 'left'
+        },
+        dataset: {
+          source: data
+        },
+        series: [
+          {
+            type: 'pie',
+            radius: '50%',
+            encode: {
+              itemName: itemName,
+              value: value
+            }
+          }
+        ]
+      };
+
+      option && myChart.setOption(option);
+    },
+    setBarData(id, data, xField, yField, titleText="未设置标题"){
+      var chartDom = document.getElementById(id);
+      var myChart = echarts.init(chartDom);
+      var option;
+
+      option = {
+        title: {
+          text: titleText,
+          // subtext: 'Fake Data',
+          left: 'center'
+        },
+        legend: {},
+        tooltip: {},
+        dataset: {
+          source: data
+        },
+        xAxis: { type: 'category' },
+        yAxis: {},
+        series: [{ 
+          type: 'bar',
+          encode: {
+            x: xField,
+            y: yField
+          } 
+        }]
+      };
+
+      option && myChart.setOption(option);
+    },
+    getUserDatNew(){
+      this.$http.get('/myauth/web/getUserDatNew').then(resJson => {
+        if(resJson.success){
+          if(resJson.result.list.length>0){
+            this.setLineData("userDatNew", resJson.result.list, 'date', 'count', '近7天每日新增用户数')
+          }
+        }
+        else{
+          this.$message.error(resJson.msg)
+        }
+      })
+    },
+    getUserDistribution(){
+      this.$http.get('/myauth/web/getUserDistribution').then(resJson => {
+        if(resJson.success){
+          if(resJson.result.list.length>0){
+            this.setPieData("userDistribution",resJson.result.list, 'fromSoftName', 'count', '用户分布比例')
+          }
+        }
+        else{
+          this.$message.error(resJson.msg)
+        }
+      })
+    },
+    getCardDistribution(){
+      this.$http.get('/myauth/web/getCardDistribution').then(resJson => {
+        if(resJson.success){
+          if(resJson.result.list.length>0){
+            this.setPieData("cardDistribution",resJson.result.list, 'desc', 'count', '卡密状态比例')
+          }
+        }
+        else{
+          this.$message.error(resJson.msg)
+        }
+      })
+    },
+    getBanTypeCount(){
+      this.$http.get('/myauth/web/getBanTypeCount').then(resJson => {
+        if(resJson.success){
+          if(resJson.result.list.length>0){
+            this.setPieData("banTypeCount",resJson.result.list, 'type', 'count', '封禁类型数量')
+          }
+        }
+        else{
+          this.$message.error(resJson.msg)
+        }
+      })
+    },
   }
 }
 </script>
