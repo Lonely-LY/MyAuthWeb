@@ -90,7 +90,7 @@ export default {
         // point: [{ required: true, message: '必填' }]
       },
       strategyListEx:[],
-      title:"编辑卡密",
+      title:"添加卡密",
       softId:null
     }
   },
@@ -169,7 +169,7 @@ export default {
       );
     },
     select(value){
-      getStrategyListEx("",value)
+      this.getStrategyListEx("",value)
     }
   }
 }

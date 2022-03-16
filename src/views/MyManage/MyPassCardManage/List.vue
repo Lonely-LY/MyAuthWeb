@@ -227,7 +227,6 @@ export default {
       softListEx:[],
 
       softId:null,
-      title:"回复管理",
       behaviorType:1
     }
   },
