@@ -128,10 +128,6 @@ export default {
         if (!valid) {
           return
         }
-        if(!this.entity.point && !this.entity.seconds){
-          this.$message.error("点数和秒数不可同时为空")
-          return
-        }
         let url = "/myauth/web/addMyCard"
         this.confirmLoading = true
         if(url){
