@@ -139,6 +139,9 @@ export default {
         if (!valid) {
           return
         }
+        if(!this.entity.fromSoftId){
+          this.entity.fromSoftId = 0
+        }
         let url = this.behaviorType==1 ? "/myauth/web/addRole" : this.behaviorType==2 ? "/myauth/web/updRole" : "";
         this.confirmLoading = true
         if(url){
