@@ -26,6 +26,7 @@
         <a-form-model-item
           label="所属软件"
           prop="fromSoftId"
+          extra="不填则为超级管理员"
         >
           <a-select
             v-model="entity.fromSoftId"
@@ -93,7 +94,7 @@ export default {
       entity: {},
       rules: {
         name: [{ required: true, message: '必填' }],
-        fromSoftId: [{ required: true, message: '必填' }],
+        // fromSoftId: [{ required: true, message: '必填' }],
         discount: [{ required: true, message: '必填' }]
       },
       softListEx:[],

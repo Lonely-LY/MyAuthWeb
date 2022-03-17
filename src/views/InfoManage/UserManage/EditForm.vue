@@ -81,6 +81,7 @@
         <a-form-model-item
           label="授权到期时间"
           prop="authTime"
+          extra="不填则为永久"
         >
           <a-date-picker
             v-model="entity.authTime"

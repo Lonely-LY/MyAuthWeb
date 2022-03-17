@@ -45,6 +45,7 @@
         <a-form-model-item
           label="封禁到期时间"
           prop="toTime"
+          extra="不填则为永久"
         >
           <a-date-picker
             v-model="entity.toTime"

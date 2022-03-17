@@ -63,21 +63,9 @@
                   disabled
                 />
               </a-form-item>
-              <a-form-item label="1天内新增用户数">
-                <a-input
-                  v-model="entity.nearly1"
-                  disabled
-                />
-              </a-form-item>
               <a-form-item label="在线用户数">
                 <a-input
                   v-model="entity.onlineCount"
-                  disabled
-                />
-              </a-form-item>
-              <a-form-item label="7天内新增用户数">
-                <a-input
-                  v-model="entity.nearly7"
                   disabled
                 />
               </a-form-item>
@@ -87,6 +75,20 @@
                   disabled
                 />
               </a-form-item>
+              <a-form-item label="1天内新增用户数">
+                <a-input
+                  v-model="entity.nearly1"
+                  disabled
+                />
+              </a-form-item>
+
+              <a-form-item label="7天内新增用户数">
+                <a-input
+                  v-model="entity.nearly7"
+                  disabled
+                />
+              </a-form-item>
+
               <a-form-item label="30天内新增用户数">
                 <a-input
                   v-model="entity.nearly30"
@@ -162,7 +164,7 @@
             :dataSource="data2"
             :pagination="pagination2"
             :loading="loading2"
-            @change="handleTableChange"
+            @change="handleTableChange2"
             :bordered="true"
             size="small"
           >
@@ -216,23 +218,29 @@
           :md="12"
           :sm="24"
         >
-          <a-card>
-            <div
-              id="userDatNew"
-              style=" height:600px"
-            ></div>
-          </a-card>
+          <a-spin :spinning="spinning1">
+            <a-card>
+              <div
+                id="userDatNew"
+                style=" height:600px"
+              >
+
+              </div>
+            </a-card>
+          </a-spin>
         </a-col>
         <a-col
           :md="12"
           :sm="24"
         >
-          <a-card>
-            <div
-              id="userDistribution"
-              style=" height:600px"
-            ></div>
-          </a-card>
+          <a-spin :spinning="spinning2">
+            <a-card>
+              <div
+                id="userDistribution"
+                style=" height:600px"
+              ></div>
+            </a-card>
+          </a-spin>
         </a-col>
       </a-row>
 
@@ -244,23 +252,27 @@
           :md="12"
           :sm="24"
         >
-          <a-card>
-            <div
-              id="cardDistribution"
-              style=" height:600px"
-            ></div>
-          </a-card>
+          <a-spin :spinning="spinning3">
+            <a-card>
+              <div
+                id="cardDistribution"
+                style=" height:600px"
+              ></div>
+            </a-card>
+          </a-spin>
         </a-col>
         <a-col
           :md="12"
           :sm="24"
         >
-          <a-card>
-            <div
-              id="banTypeCount"
-              style=" height:600px"
-            ></div>
-          </a-card>
+          <a-spin :spinning="spinning4">
+            <a-card>
+              <div
+                id="banTypeCount"
+                style=" height:600px"
+              ></div>
+            </a-card>
+          </a-spin>
         </a-col>
       </a-row>
 
@@ -317,21 +329,28 @@ export default {
       data: [],
       data2: [],
       entity:{},
+      selectedRowKeys:[],
+      selectedRowKeys2:[],
       pagination: {
         current: 1,
         pageSize: 10,
-        showTotal: (total, range) => `当前:${range[0]}-${range[1]}`
+        showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
       },
       pagination2: {
         current: 1,
         pageSize: 10,
-        showTotal: (total, range) => `当前:${range[0]}-${range[1]}`
+        showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
       },
       filters: {},
-      sorter: { field: 'Id', order: 'descend' },
-      sorter2: { field: 'Id', order: 'descend' },
+      filters2: {},
+      sorter: { field: 'id', order: 'descend' },
+      sorter2: { field: 'id', order: 'descend' },
       loading: false,
       loading2: false,
+      spinning1: true,
+      spinning2: true,
+      spinning3: true,
+      spinning4: true,
       columns,
       columns2,
       queryParam: {},
@@ -433,9 +452,9 @@ export default {
               }
               // this.data = result.list
             }
-            // const pagination = { ...this.pagination }
-            // pagination.total = result.total
-            // this.pagination = pagination
+            const pagination = { ...this.pagination }
+            pagination.total = result.total
+            this.pagination = pagination
           }
           else{
             this.$message.error(resJson.msg)
@@ -471,9 +490,9 @@ export default {
               }
               // this.data2 = result.list
             }
-            // const pagination = { ...this.pagination }
-            // pagination.total = result.total
-            // this.pagination2 = pagination
+            const pagination = { ...this.pagination2 }
+            pagination.total = result.total
+            this.pagination2 = pagination
           }
           else{
             this.$message.error(resJson.msg)
@@ -597,7 +616,9 @@ export default {
       option && myChart.setOption(option);
     },
     getUserDatNew(){
+      this.spinning1 = true
       this.$http.get('/myauth/web/getUserDatNew').then(resJson => {
+        this.spinning1 = false
         if(resJson.success){
           if(resJson.result.list.length>0){
             this.setLineData("userDatNew", resJson.result.list, 'date', 'count', '近7天每日新增用户数')
@@ -609,7 +630,9 @@ export default {
       })
     },
     getUserDistribution(){
+      this.spinning2 = true
       this.$http.get('/myauth/web/getUserDistribution').then(resJson => {
+        this.spinning2 = false
         if(resJson.success){
           if(resJson.result.list.length>0){
             this.setPieData("userDistribution",resJson.result.list, 'fromSoftName', 'count', '用户分布比例')
@@ -621,7 +644,9 @@ export default {
       })
     },
     getCardDistribution(){
+      this.spinning3 = true
       this.$http.get('/myauth/web/getCardDistribution').then(resJson => {
+        this.spinning3 = false
         if(resJson.success){
           if(resJson.result.list.length>0){
             this.setPieData("cardDistribution",resJson.result.list, 'desc', 'count', '卡密状态比例')
@@ -633,7 +658,9 @@ export default {
       })
     },
     getBanTypeCount(){
+      this.spinning4 = true
       this.$http.get('/myauth/web/getBanTypeCount').then(resJson => {
+        this.spinning4 = false
         if(resJson.success){
           if(resJson.result.list.length>0){
             this.setPieData("banTypeCount",resJson.result.list, 'type', 'count', '封禁类型数量')
