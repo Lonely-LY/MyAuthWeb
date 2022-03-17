@@ -195,10 +195,10 @@ export default {
     checkToken(){
       this.$http.post('/myauth/web/checkLogin').then(resJson => {
         if(resJson.success){
-          this.$message.info("成功,"+resJson.msg)
+          this.$message.success(resJson.msg)
         }
         else{
-          this.$message.error("失败,"+resJson.msg)
+          this.$message.error(resJson.msg)
         }
       })
     },

@@ -386,7 +386,7 @@ export default {
         resolve()
 
         if (resJson.success) {
-          this.$message.success('操作成功：'+resJson.msg)
+          this.$message.success(resJson.msg)
 
           this.getDataList()
         } else {
