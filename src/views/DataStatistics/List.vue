@@ -161,7 +161,7 @@
             :rowKey="row => row.id"
             :dataSource="data2"
             :pagination="pagination2"
-            :loading="loading"
+            :loading="loading2"
             @change="handleTableChange"
             :bordered="true"
             size="small"
@@ -286,7 +286,7 @@ const tempData = [
 const columns = [
   { title: '软件名', align:'center', dataIndex: 'fromSoftName', width: '8%' },
   { title: '类型', align:'center', dataIndex: 'type', width: '8%' },
-  { title: '内容', align:'center', dataIndex: 'content', width: '8%' },
+  { title: '内容', align:'center', dataIndex: 'content', width: '8%', scopedSlots: { customRender: 'longText' } },
   { title: '次数', align:'center', dataIndex: 'count', width: '8%' }
 ]
 
@@ -331,6 +331,7 @@ export default {
       sorter: { field: 'Id', order: 'descend' },
       sorter2: { field: 'Id', order: 'descend' },
       loading: false,
+      loading2: false,
       columns,
       columns2,
       queryParam: {},
@@ -378,11 +379,18 @@ export default {
       this.pagination = { ...pagination }
       this.filters = { ...filters }
       this.sorter = { ...sorter }
-      this.getDataList()
+      this.getDataRanking()
+    },
+     handleTableChange2(pagination, filters, sorter) {
+      this.pagination2 = { ...pagination }
+      this.filters2 = { ...filters }
+      this.sorter2 = { ...sorter }
+      this.getUserDeviceInfoRanking()
     },
     getDataList() {
       this.getSoftStatisData()
       this.getDataRanking()
+      this.getUserDeviceInfoRanking()
     },
     getSoftStatisData(){
       this.$http.post('/myauth/web/getSoftStatisData', { id: this.queryParam.id }).then(resJson => {
@@ -413,8 +421,17 @@ export default {
           this.loading = false
           if(resJson.success){
             let result = resJson.result
-            if(result.list){
-              this.data = result.records
+            if(result.list && result.list.length){
+              this.date = []
+              for(let i=0; i<result.list.length; i++){
+                this.data.push({id:i,
+                  fromSoftName:result.list[i].fromSoftName,
+                  count:result.list[i].count,
+                  content:result.list[i].content,
+                  type:result.list[i].type,
+                })
+              }
+              // this.data = result.list
             }
             // const pagination = { ...this.pagination }
             // pagination.total = result.total
@@ -427,7 +444,7 @@ export default {
     },
     getUserDeviceInfoRanking(){
       this.selectedRowKeys2 = []
-      this.loading = true
+      this.loading2 = true
       this.$http
         .post('/myauth/web/getUserDeviceInfoRanking', {
           pageIndex: this.pagination2.current,
@@ -440,11 +457,19 @@ export default {
           ...this.queryParam
         })
         .then(resJson => {
-          this.loading = false
+          this.loading2 = false
           if(resJson.success){
             let result = resJson.result
-            if(result.list){
-              this.data2 = result.list
+             if(result.list && result.list.length){
+              this.date2 = []
+              for(let i=0; i<result.list.length; i++){
+                this.data2.push({id:i,
+                  fromSoftName:result.list[i].fromSoftName,
+                  count:result.list[i].count,
+                  deviceInfo:result.list[i].deviceInfo,
+                })
+              }
+              // this.data2 = result.list
             }
             // const pagination = { ...this.pagination }
             // pagination.total = result.total
