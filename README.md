@@ -2,7 +2,7 @@
 
 #### 介绍
 My框架系列的auth管理前端部分
-
+预览：https://www.cnblogs.com/daen/p/16019664.html
 #### 软件架构
 VUE 3 + Antd vue
 
