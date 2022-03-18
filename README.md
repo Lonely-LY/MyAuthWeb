@@ -2,7 +2,10 @@
 
 #### 介绍
 My框架系列的auth管理前端部分
+
 预览：https://www.cnblogs.com/daen/p/16019664.html
+
+本分支的部分配置内容使用公开文件，修改public/serverConfig.json文件配置初始值，编译后此文件也会出现在根目录，修改后同样生效，注：务必与.env文件以及src/config/defautSetting.js区别使用，此分支下的部分配置限制伪public/serverConfig.json生效，详见对应文件引用
 #### 软件架构
 VUE 3 + Antd vue
 
