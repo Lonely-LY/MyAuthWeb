@@ -373,6 +373,16 @@ export default {
   },
   methods: {
     init(){
+      this.pagination={
+        current: 1,
+        pageSize: 10,
+        showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
+      },
+      this.pagination2={
+        current: 1,
+        pageSize: 10,
+        showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
+      },
       this.getUserDatNew()
       this.getUserDistribution()
       this.getCardDistribution()
@@ -407,6 +417,16 @@ export default {
       this.getUserDeviceInfoRanking()
     },
     getDataList() {
+      this.pagination={
+        current: 1,
+        pageSize: 10,
+        showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
+      },
+      this.pagination2={
+        current: 1,
+        pageSize: 10,
+        showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
+      },
       this.getSoftStatisData()
       this.getDataRanking()
       this.getUserDeviceInfoRanking()
@@ -421,6 +441,9 @@ export default {
           console.error(resJson)
         }
       })
+    },
+    setRowKey(o){
+      return {id:Math.random(),...o}
     },
     getDataRanking(){
       this.selectedRowKeys = []
@@ -441,16 +464,7 @@ export default {
           if(resJson.success){
             let result = resJson.result
             if(result.list && result.list.length){
-              this.date = []
-              for(let i=0; i<result.list.length; i++){
-                this.data.push({id:i,
-                  fromSoftName:result.list[i].fromSoftName,
-                  count:result.list[i].count,
-                  content:result.list[i].content,
-                  type:result.list[i].type,
-                })
-              }
-              // this.data = result.list
+              this.data = result.list.map(this.setRowKey)
             }
             const pagination = { ...this.pagination }
             pagination.total = result.total
@@ -478,17 +492,10 @@ export default {
         .then(resJson => {
           this.loading2 = false
           if(resJson.success){
-            let result = resJson.result
+            let result = []
+            result = resJson.result
              if(result.list && result.list.length){
-              this.date2 = []
-              for(let i=0; i<result.list.length; i++){
-                this.data2.push({id:i,
-                  fromSoftName:result.list[i].fromSoftName,
-                  count:result.list[i].count,
-                  deviceInfo:result.list[i].deviceInfo,
-                })
-              }
-              // this.data2 = result.list
+              this.data2 = result.list.map(this.setRowKey)
             }
             const pagination = { ...this.pagination2 }
             pagination.total = result.total
