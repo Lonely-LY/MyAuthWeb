@@ -2,7 +2,7 @@
   <div class="footer">
     <div class="links">
       <a
-        href="/Home/Introduce"
+        href="https://beian.miit.gov.cn/#/Integrated/index"
         target="_blank"
       >{{settings.projectName}} 备案号{{settings.internetContentProvider}}</a>
       <!-- <a
