@@ -9,7 +9,13 @@
         icon="plus"
         @click="hanldleAdd(softId)"
       >新建</a-button>
-
+      <a-button
+        type="primary"
+        icon="minus"
+        @click="handleDelete(selectedRowKeys)"
+        :disabled="!hasSelected()"
+        :loading="loading"
+      >删除</a-button>
       <a-button
         type="primary"
         icon="redo"
@@ -228,6 +234,7 @@
       :pagination="pagination"
       :loading="loading"
       @change="handleTableChange"
+      :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }"
       :bordered="true"
       :scroll="{x:2000}"
       size="small"
@@ -281,7 +288,7 @@
         <template>
           <a @click="handleEdit(record.id, record.fromSoftId )">编辑</a>
           <a-divider type="vertical" />
-          <a @click="handleDelete(record.id)">删除</a>
+          <a @click="handleDelete([record.id])">删除</a>
         </template>
       </span>
     </a-table>
@@ -334,6 +341,7 @@ export default {
   data() {
     return {
       data: [],
+      selectedRowKeys: [],
       pagination: {
         current: 1,
         pageSize: 10,
@@ -380,6 +388,12 @@ export default {
       this.softId = softId
       this.queryParam.fromSoftId = softId
       this.getDataList()
+    },
+    onSelectChange(selectedRowKeys) {
+      this.selectedRowKeys = selectedRowKeys
+    },
+    hasSelected() {
+      return this.selectedRowKeys.length > 0
     },
     getFormatDate(nS) {
       if(!nS)return "-"
@@ -440,19 +454,24 @@ export default {
       this.behaviorType = 2
       this.$refs.editForm.openForm(id, softId, "编辑用户")
     },
-    handleDelete(id) {
+    handleDelete(ids) {
       var thisObj = this
+      //序列拼接ids（,）
+      let idsStr = ""
+      ids.forEach(id => {
+        idsStr += (id + ',')
+      });
       this.$confirm({
         title: '确认删除吗?',
         onOk() {
           return new Promise((resolve, reject) => {
-            thisObj.submitDelete(id, resolve, reject)
+            thisObj.submitDelete(idsStr, resolve, reject)
           }).catch(() => console.log('Oops errors!'))
         }
       })
     },
-    submitDelete(id, resolve, reject) {
-      this.$http.post('/myauth/web/delUser', {id:id}).then(resJson => {
+    submitDelete(ids, resolve, reject) {
+      this.$http.post('/myauth/web/delUser', {ids:ids}).then(resJson => {
         resolve()
 
         if (resJson.success) {
