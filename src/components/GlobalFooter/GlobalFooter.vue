@@ -4,7 +4,7 @@
       <a
         href="/Home/Introduce"
         target="_blank"
-      >MyAuth</a>
+      >{{settings.projectName}} 备案号{{settings.internetContentProvider}}</a>
       <!-- <a
         href="https://github.com/sendya/ant-design-pro-vue"
         target="_blank"
@@ -17,13 +17,14 @@
     <!-- <connect-status></connect-status> -->
     <div class="copyright">
       Copyright
-      <a-icon type="copyright" /> 2022 <span>Server By Daen | Web By Shine</span>
+      <a-icon type="copyright" /><span> {{settings.copyright}}</span>
     </div>
   </div>
 </template>
 
 <script>
 // import ConnectStatus from '../tools/ConnectStatus'
+import defaultSettings from '@/config/defaultSettings'
 
 export default {
   name: 'GlobalFooter',
@@ -31,7 +32,12 @@ export default {
   //   ConnectStatus
   // },
   data () {
-    return {}
+    return {
+      settings:""
+    }
+  },
+  mounted(){
+    this.settings = defaultSettings
   }
 }
 </script>
