@@ -4,7 +4,7 @@
       <a
         href="/Home/Introduce"
         target="_blank"
-      >MyAuth</a>
+      >{{settings.projectName}} 备案号{{settings.internetContentProvider}}</a>
       <!-- <a
         href="https://github.com/sendya/ant-design-pro-vue"
         target="_blank"
@@ -17,7 +17,7 @@
     <!-- <connect-status></connect-status> -->
     <div class="copyright">
       Copyright
-      <a-icon type="copyright" /> 2022 <span>Server By Daen | Web By Shine</span>
+      <a-icon type="copyright" /><span> {{settings.copyright}}</span>
     </div>
   </div>
 </template>
@@ -31,7 +31,15 @@ export default {
   //   ConnectStatus
   // },
   data () {
-    return {}
+    return {
+      settings:{}
+    }
+  },
+  mounted(){
+    let serverConfigJson = localStorage.getItem('serverConfig')
+    if(serverConfigJson){
+      this.settings = JSON.parse(serverConfigJson)
+    }
   }
 }
 </script>
