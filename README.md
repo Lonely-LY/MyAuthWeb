@@ -2,7 +2,9 @@
 
 #### 介绍
 My框架系列的auth管理前端部分
+
 预览：https://www.cnblogs.com/daen/p/16019664.html
+
 若你是开发小白，可以使用custom分支的发行版，修改serverConfig.json文件即可快速配置前端网页
 #### 软件架构
 VUE 3 + Antd vue
