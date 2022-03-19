@@ -119,7 +119,7 @@
           </a-col>
 
           <a-col
-            :md="4"
+            :md="6"
             :sm="24"
           >
             <a-button

@@ -227,7 +227,7 @@
 const columns = [
   { title: '所属软件', align:'center', fixed: 'left', dataIndex: 'fromSoftName', width: 100 },
   { title: '所属版本', align:'center', fixed: 'left', dataIndex: 'fromVerName', width: 100 },
-  { title: '管理员ID', align:'center', fixed: 'left', dataIndex: 'fromAdminId', width: 100 },
+  { title: '管理员ID', align:'center', dataIndex: 'fromAdminId', width: 100 },
   { title: '用户', align:'center', dataIndex: 'user', width: 100, scopedSlots: { customRender: 'longText' } },
   { title: '昵称', align:'center', dataIndex: 'name', width: '8%', scopedSlots: { customRender: 'longText' } },
   { title: '密码', align:'center', dataIndex: 'pass', width: '8%', scopedSlots: { customRender: 'longText' } },
@@ -241,7 +241,7 @@ const columns = [
   { title: '软件版本Key', align:'center', dataIndex: 'fromVerKey', width: '10%', scopedSlots: { customRender: 'longText' } },
   { title: 'Token', align:'center', dataIndex: 'token', width: '10%', scopedSlots: { customRender: 'longText' } },
   { title: '登录设备信息', align:'center', dataIndex: 'deviceInfo', width: '10%' },
-  { title: '登录设备机器码', align:'center', dataIndex: 'deviceCode', width: '8%' },
+  { title: '登录设备机器码', align:'center', dataIndex: 'deviceCode', width: '10%' },
   { title: '卡密', align:'center', dataIndex: 'ckey', width: '8%', scopedSlots: { customRender: 'longText' } },
   { title: '备注', align:'center', dataIndex: 'remark', width: '15%', scopedSlots: { customRender: 'longText' } },
 ]
