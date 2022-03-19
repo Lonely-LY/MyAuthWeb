@@ -78,6 +78,7 @@
             <a-input
               v-model="data.user"
               autocomplete="off"
+              disabled
             />
           </a-form-item>
           <a-form-item
@@ -87,12 +88,14 @@
             <a-input
               v-model="data.name"
               autocomplete="off"
+              disabled
             />
           </a-form-item>
           <a-form-item label="QQ">
             <a-input
               v-model="data.qq"
               autocomplete="off"
+              disabled
             />
           </a-form-item>
           <a-form-item label="注册时间">
@@ -101,6 +104,7 @@
               show-time
               valueFormat="X"
               placeholder="为空表示永久"
+              disabled
             />
           </a-form-item>
           <a-form-item
@@ -112,12 +116,14 @@
               show-time
               valueFormat="X"
               placeholder="授权时间"
+              disabled
             />
           </a-form-item>
           <a-form-item label="点数">
             <a-input
               v-model="data.point"
               autocomplete="off"
+              disabled
             />
           </a-form-item>
 
@@ -128,6 +134,7 @@
             <a-input
               v-model="data.status"
               autocomplete="off"
+              disabled
             />
           </a-form-item>
 
@@ -135,7 +142,10 @@
             v-if="entity.type==2"
             label="状态"
           >
-            <a-select v-model="data.status">
+            <a-select
+              v-model="data.status"
+              disabled
+            >
               <a-select-option :key="1">正常</a-select-option>
               <a-select-option :key="0">禁用</a-select-option>
             </a-select>
@@ -148,12 +158,14 @@
             <a-input
               v-model="data.role"
               autocomplete="off"
+              disabled
             />
           </a-form-item>
           <a-form-item label="软件">
             <a-input
               v-model="data.fromSoftName"
               autocomplete="off"
+              disabled
             />
           </a-form-item>
           <a-form-item
@@ -163,6 +175,7 @@
             <a-input
               v-model="data.remark"
               autocomplete="off"
+              disabled
             />
           </a-form-item>
         </a-form>
