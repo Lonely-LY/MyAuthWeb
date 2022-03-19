@@ -129,7 +129,7 @@
 
           </div>
           <a-col
-            :md="5"
+            :md="6"
             :sm="24"
           >
             <a-button
@@ -243,7 +243,7 @@ const columns = [
   { title: '上报IP', align:'center', dataIndex: 'ip', width: '8%' },
   { title: '添加时间', align:'center', dataIndex: 'addTime', width: '8%', scopedSlots: { customRender: 'time' } },
   { title: '设备信息', align:'center', dataIndex: 'deviceInfo', width: '8%', scopedSlots: { customRender: 'longText' } },
-  { title: '设备机器码', align:'center', dataIndex: 'deviceCode', width: '8%', scopedSlots: { customRender: 'longText' } },
+  { title: '设备机器码', align:'center', dataIndex: 'deviceCode', width: '10%', scopedSlots: { customRender: 'longText' } },
   // { title: '操作', dataIndex: 'action', align:'center', scopedSlots: { customRender: 'action' } }
 ]
 

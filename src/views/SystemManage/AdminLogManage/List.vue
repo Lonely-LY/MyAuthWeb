@@ -106,7 +106,7 @@
           </a-col>
 
           <a-col
-            :md="5"
+            :md="6"
             :sm="24"
           >
             <a-button
