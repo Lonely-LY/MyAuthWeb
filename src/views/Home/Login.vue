@@ -33,10 +33,8 @@
             </a-form-item>
 
             <a-form-item>
-              <a-input
+              <a-input-password
                 size="large"
-                type="password"
-                autocomplete="false"
                 placeholder="请输入密码"
                 v-decorator="['pass', { rules: [{ required: true, message: '请输入密码' }] }]"
               >
@@ -45,57 +43,33 @@
                   type="lock"
                   :style="{ color: 'rgba(0,0,0,.25)' }"
                 />
-              </a-input>
+              </a-input-password>
             </a-form-item>
             <a-form-item>
               <a-checkbox v-decorator="['savePwd', { valuePropName: 'checked' }]">记住密码</a-checkbox>
+              <a-tooltip>
+                <span slot="title">
+                  自助暂未开放，请联系管理员进行密码重置
+                </span>
+                <a-button
+                  type="link"
+                  icon="question-circle"
+                  style="color:rgb(84,84,86);margin-left:45%"
+                >
+                  忘记密码
+                </a-button>
+              </a-tooltip>
             </a-form-item>
           </a-tab-pane>
-          <!-- <a-tab-pane key="tab2" tab="手机号登录">
-          <a-form-item>
-            <a-input
-              size="large"
-              type="text"
-              placeholder="手机号"
-              v-decorator="[
-                'mobile',
-                {
-                  rules: [{ required: true, pattern: /^1[34578]\d{9}$/, message: '请输入正确的手机号' }],
-                  validateTrigger: 'change'
-                }
-              ]"
-            >
-              <a-icon slot="prefix" type="mobile" :style="{ color: 'rgba(0,0,0,.25)' }" />
-            </a-input>
-          </a-form-item>
+          <!-- <a-tab-pane
+            key="tab2"
+            tab="扫码登录"
+          >
+            <a-form-item>
+              暂未开放，敬请期待
+            </a-form-item>
 
-          <a-row :gutter="16">
-            <a-col class="gutter-row" :span="16">
-              <a-form-item>
-                <a-input
-                  size="large"
-                  type="text"
-                  placeholder="验证码"
-                  v-decorator="[
-                    'captcha',
-                    { rules: [{ required: true, message: '请输入验证码' }], validateTrigger: 'blur' }
-                  ]"
-                >
-                  <a-icon slot="prefix" type="mail" :style="{ color: 'rgba(0,0,0,.25)' }" />
-                </a-input>
-              </a-form-item>
-            </a-col>
-            <a-col class="gutter-row" :span="8">
-              <a-button
-                class="getCaptcha"
-                tabindex="-1"
-                :disabled="state.smsSendBtn"
-                @click.stop.prevent="getCaptcha"
-                v-text="(!state.smsSendBtn && '获取验证码') || state.time + ' s'"
-              ></a-button>
-            </a-col>
-          </a-row>
-        </a-tab-pane> -->
+          </a-tab-pane> -->
         </a-tabs>
 
         <a-form-item style="margin-top:24px">
@@ -104,17 +78,58 @@
             type="primary"
             htmlType="submit"
             class="login-button"
-          >确定</a-button>
+          >登录</a-button>
+          <a-tooltip>
+            <div slot="title">
+              <a-button
+                type="link"
+                icon="edit"
+                @click="hanldleChangeUser"
+              >
+                账号修改
+              </a-button>
+              <a-button
+                type="link"
+                icon="search"
+                @click="hanldleUserSearch"
+              >
+                信息查询
+              </a-button>
+              <a-button
+                type="link"
+                icon="user-add"
+                @click="hanldleRegist"
+              >
+                用户注册
+              </a-button>
+            </div>
+            <a-button
+              size="large"
+              class="login-button"
+            >自助功能</a-button>
+          </a-tooltip>
         </a-form-item>
       </a-form>
+
+      <change-user ref="editForm"></change-user>
+      <regist-user ref="register"></regist-user>
+      <user-info-search ref="userSearch"></user-info-search>
     </a-spin>
   </div>
 </template>
 
 <script>
 import TokenCache from '@/utils/cache/TokenCache'
+import ChangeUser from '@/views/Home/ChangeUser'
+import RegistUser from '@/views/Home/RegistUser'
+import UserInfoSearch from '@/views/Home/UserInfoSearch'
 
 export default {
+  components:{
+    ChangeUser,
+    RegistUser,
+    UserInfoSearch
+  },
   data() {
     return {
       loading: false,
@@ -133,6 +148,15 @@ export default {
     handleTabClick(key) {
       this.customActiveKey = key
       // this.form.resetFields()
+    },
+    hanldleChangeUser() {
+      this.$refs.editForm.openForm()
+    },
+    hanldleRegist() {
+      this.$refs.register.openForm()
+    },
+    hanldleUserSearch() {
+      this.$refs.userSearch.openForm()
     },
     handleSubmit(e) {
       e.preventDefault()
@@ -186,10 +210,11 @@ export default {
   }
 
   button.login-button {
+    margin: 5%;
     padding: 0 15px;
     font-size: 16px;
     height: 40px;
-    width: 100%;
+    width: 40%;
   }
 
   .user-login-other {
