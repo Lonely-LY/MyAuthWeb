@@ -317,15 +317,20 @@ export default {
     setTimeout(()=>{
       this.init()
     },300)
+    //创建一个定时器，刷新页面，目前定时30s,后续加入配置项
+    this.timer = setInterval(()=>{
+      this.init()
+    }, 30000);
   },
-  // 导航离开该组件的对应路由时调用[可以访问组件实例 `this`]
   beforeRouteLeave (to, from, next) {
     // 销毁组件，避免通过vue-router再次进入时，仍是上次的history缓存的状态
     this.$destroy(true)
+    clearInterval(this.timer);
     next()
   },
   data() {
     return {
+      timer: 0,
       data: [],
       data2: [],
       entity:{},
