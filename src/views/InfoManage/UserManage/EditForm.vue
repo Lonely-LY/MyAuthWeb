@@ -187,7 +187,11 @@ export default {
           return
         }
         let entityX ={...this.entity}
-        entityX.authTime = this.entity.authTime ? this.entity.authTime : "-1";
+        try {
+          entityX.authTime = this.entity.authTime ? this.entity.authTime.unix().toString() : "-1";
+        } catch (error) {
+          entityX.authTime = this.entity.authTime ? this.entity.authTime : "-1";
+        }
         let url = this.behaviorType==1 ? "/myauth/web/addUser" : this.behaviorType==2 ? "/myauth/web/updUser" : "";
         this.confirmLoading = true
         if(url){

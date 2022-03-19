@@ -104,7 +104,6 @@ export default {
       entity: {},
       rules: {
         fromSoftId: [{ required: true, message: '必填' }],
-        keywnameord: [{ required: true, message: '必填' }],
         value: [{ required: true, message: '必填' }],
         type: [{ required: true, message: '必填' }],
       },
@@ -149,8 +148,11 @@ export default {
           return
         }
         let entityX ={...this.entity}
-        entityX.toTime = this.entity.toTime ? this.entity.toTime : -1;
-        
+        try {
+          entityX.toTime = this.entity.toTime ? this.entity.toTime.unix().toString() : -1;
+        } catch (error) {
+          entityX.toTime = this.entity.toTime ? this.entity.toTime : -1;
+        }
         let url = this.behaviorType==1 ? "/myauth/web/addBan" : this.behaviorType==2 ? "/myauth/web/updBan" : "";
         this.confirmLoading = true
         if(url){
