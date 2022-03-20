@@ -8,6 +8,7 @@ function resolve(dir) {
 
 // vue.config.js
 const vueConfig = {
+  publicPath: '',
   configureWebpack: {
     plugins: [
       // Ignore all locale files of moment.js
