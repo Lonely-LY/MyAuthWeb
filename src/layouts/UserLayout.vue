@@ -16,23 +16,26 @@
           </a>
         </div>
         <div class="desc">
-          My团队出品的权限管理工具
-          <br />要永远相信
+          {{settings.slogan}}
         </div>
       </div>
 
       <route-view></route-view>
 
-      <!-- <div class="footer">
+      <div class="footer">
         <div class="links">
-          <a href="_self">帮助</a>
-          <a href="_self">隐私</a>
-          <a href="_self">条款</a>
+          <a
+            href="https://beian.miit.gov.cn/#/Integrated/index"
+            target="_blank"
+          >{{settings.projectName}} 备案号{{settings.internetContentProvider}}</a>
         </div>
+        <!-- <connect-status></connect-status> -->
         <div class="copyright">
-          Copyright &copy; 2018 白鹭学园技术组出品
+          Copyright
+          <a-icon type="copyright" /><span> {{settings.copyright}}</span>
         </div>
-      </div> -->
+      </div>
+
     </div>
   </div>
 </template>
@@ -40,15 +43,19 @@
 <script>
 import RouteView from './RouteView'
 import { mixinDevice } from '@/utils/mixin'
+import defaultSettings from '@/config/defaultSettings'
 
 export default {
   name: 'UserLayout',
   components: { RouteView },
   mixins: [mixinDevice],
   data() {
-    return {}
+    return {
+      settings:""
+    }
   },
   mounted() {
+    this.settings = defaultSettings
     document.body.classList.add('userLayout')
   },
   beforeDestroy() {
@@ -56,7 +63,7 @@ export default {
   },
   methods: {
     getTitle() {
-      return process.env.VUE_APP_ProjectName
+      return defaultSettings.projectName
     }
   }
 }

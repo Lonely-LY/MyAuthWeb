@@ -40,4 +40,5 @@ export default {
   appSecret: process.env.VUE_APP_AppSecret,
   internetContentProvider: process.env.VUE_APP_InternetContentProvider,
   copyright: process.env.VUE_APP_Copyright,
+  slogan: process.env.VUE_APP_Slogan
 }
