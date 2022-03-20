@@ -8,7 +8,7 @@
   >
     <div slot="title">
       {{title}}
-      <a-tooltip>
+      <!-- <a-tooltip>
         <div slot="title">
           <pre>填写说明：
 1.收费模式
@@ -38,7 +38,7 @@
 ————无法修改</pre>
         </div>
         <a-icon type="question-circle" />
-      </a-tooltip>
+      </a-tooltip> -->
     </div>
     <a-spin :spinning="confirmLoading">
       <a-form-model
