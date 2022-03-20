@@ -311,7 +311,7 @@ const columns = [
   { title: '数据加密与否', align:'center', sorter: true, dataIndex: 'genStatus', width: '8%', scopedSlots: { customRender: 'yesNo' } },
   { title: '是否绑定机器码', align:'center', sorter: true, dataIndex: 'bindDeviceCode', width: '8%', scopedSlots: { customRender: 'yesNo' } },
   { title: '注册情况', align:'center', sorter: true, dataIndex: 'register', width: '8%', scopedSlots: { customRender: 'register' } },
-  { title: '心跳有效时间(ms)', align:'center', sorter: true, dataIndex: 'heartTime', width: '8%' },
+  { title: '心跳有效时间(s)', align:'center', sorter: true, dataIndex: 'heartTime', width: '8%' },
   { title: '操作', dataIndex: 'action', align:'center', fixed: 'right', scopedSlots: { customRender: 'action' } }
 ]
 
