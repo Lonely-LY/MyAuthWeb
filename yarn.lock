@@ -4842,11 +4842,6 @@ functional-red-black-tree@^1.0.1:
   resolved "http://registry.npm.taobao.org/functional-red-black-tree/download/functional-red-black-tree-1.0.1.tgz"
   integrity sha1-GwqzvVU7Kg1jmdKcDj6gslIHgyc=
 
-generate-asset-webpack-plugin@^0.3.0:
-  version "0.3.0"
-  resolved "https://registry.npmmirror.com/generate-asset-webpack-plugin/-/generate-asset-webpack-plugin-0.3.0.tgz#6662ef8033f6d4330c7889816461ce2568313318"
-  integrity sha512-q1Vc9tsQzPMIYF8gmzjAe9TkdYr5AGrjNl9CB/jJCBkavHAo+qYdQ0IlPJsPHzil8U/8ZJcP56HX6Li2s3B3bg==
-
 get-caller-file@^1.0.1:
   version "1.0.3"
   resolved "https://registry.npmjs.org/get-caller-file/-/get-caller-file-1.0.3.tgz"
