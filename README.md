@@ -1,7 +1,7 @@
 # MyAuthWeb
 
 #### 介绍
-My框架系列的auth管理前端部分
+My框架系列的auth管理前端部分，支持二级目录部署，绑定dist上级目录，修改dist名称即可
 
 预览：https://www.cnblogs.com/daen/p/16019664.html
 

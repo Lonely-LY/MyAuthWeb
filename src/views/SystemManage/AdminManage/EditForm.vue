@@ -46,7 +46,6 @@
         <a-form-model-item
           label="软件"
           prop="fromSoftId"
-          v-if="behaviorType==1"
         >
           <a-select
             v-model="entity.fromSoftId"
@@ -67,7 +66,6 @@
           label="角色"
           prop="role"
         >
-
           <a-select
             v-model="entity.role"
             allowClear
@@ -80,10 +78,6 @@
               :key="item.id"
             >{{item.name}}</a-select-option>
           </a-select>
-          <!-- <a-input-number
-            v-model="entity.role"
-            autocomplete="off"
-          /> -->
         </a-form-model-item>
         <a-form-model-item
           label="账户余额"
