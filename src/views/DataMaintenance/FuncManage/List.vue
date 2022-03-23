@@ -313,11 +313,11 @@ export default {
     },
     hanldleAdd(softId) {
       this.behaviorType = 1
-      this.$refs.editForm.openForm(softId, null,"新增版本")
+      this.$refs.editForm.openForm(softId, null,"新增函数")
     },
     handleEdit(softId, id) {
       this.behaviorType = 2
-      this.$refs.editForm.openForm(softId, id, "编辑版本")
+      this.$refs.editForm.openForm(softId, id, "编辑函数")
     },
     handleDelete(id) {
       var thisObj = this

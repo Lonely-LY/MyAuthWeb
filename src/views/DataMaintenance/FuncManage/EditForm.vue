@@ -108,7 +108,7 @@ export default {
       fromSoftId:0,
       softListEx:[],
       vkey:"",
-      title:"编辑版本",
+      title:"编辑函数",
     }
   },
   methods: {
