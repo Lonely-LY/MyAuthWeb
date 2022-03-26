@@ -46,6 +46,7 @@
         <a-form-model-item
           label="数据加密密钥"
           prop="genKey"
+          extra="仅支持英文和数字,长度必须为16位"
         >
           <a-input
             v-model="entity.genKey"
@@ -90,7 +91,7 @@
           </a-select>
         </a-form-model-item> -->
         <a-form-model-item
-          label="心跳有效时间"
+          label="心跳有效时间(S)"
           prop="heartTime"
         >
           <a-input-number
@@ -129,7 +130,11 @@ export default {
         name: [{ required: true, message: '必填' }],
         status: [{ required: true, message: '必填' }],
         type: [{ required: true, message: '必填' }],
-        genKey: [{ required: true, message: '必填' }],
+        genKey: [
+          { required: true, message: '必填' },
+          { len: 16, message: '密钥长度限定为16位'},
+          { pattern: new RegExp("^[A-Za-z0-9]+$"), message: '密钥限定为字母数字混合'},
+        ],
         genStatus: [{ required: true, message: '必填' }],
         bindDeviceCode: [{ required: true, message: '必填' }],
         // multipleLogin: [{ required: true, message: '必填' }],
