@@ -249,6 +249,8 @@
           /> -->
           <a @click="handleEdit(record.id)">编辑</a>
           <a-divider type="vertical" />
+          <a @click="routeToUpdateLog(record.skey)">查看更新日志</a>
+          <a-divider type="vertical" />
           <a @click="handleDelete(record.id)">删除</a>
         </template>
       </span>
@@ -346,6 +348,14 @@ export default {
     }
   },
   methods: {
+    routeToUpdateLog(skey){
+      // this.$router.push({name: 'UpdateLog', path: '/Soft/getUpdateLog/', query: {skey: skey}});
+      let routeUrl = this.$router.resolve({
+        path: '/Soft/getUpdateLog',
+        query: {skey: skey}
+      })
+      window.open(routeUrl.href, '_blank')
+    },
     getFormatDate(nS) {    
       if(!nS)return "-"
       if(parseInt(nS)==-1)return "永久"
