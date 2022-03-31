@@ -173,7 +173,7 @@ export default {
     },
     handleLogout() {
       const that = this
-
+      this.visible = false
       this.$confirm({
         title: '提示',
         content: '真的要注销登录吗 ?',
@@ -190,6 +190,7 @@ export default {
       })
     },
     handleChangePwd() {
+      this.visible = false
       this.$refs.changePwd.open()
     },
     checkToken(){
@@ -203,6 +204,7 @@ export default {
       })
     },
     handleChangeQQ(){
+      this.visible = false
       this.$refs.changeQQ.open()
     }
   }
