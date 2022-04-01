@@ -12,12 +12,12 @@
               class="logo"
               alt="logo"
             />
-            <span class="title">{{ getTitle() }}</span>
+            <span class="title">{{ settings.projectName }}</span>
           </a>
         </div>
-        <div class="desc">
+        <pre class="desc">
           {{settings.slogan}}
-        </div>
+        </pre>
       </div>
 
       <route-view></route-view>
@@ -62,9 +62,6 @@ export default {
     document.body.classList.remove('userLayout')
   },
   methods: {
-    getTitle() {
-      return defaultSettings.projectName
-    }
   }
 }
 </script>
