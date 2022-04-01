@@ -12,12 +12,12 @@
               class="logo"
               alt="logo"
             />
-            <span class="title">{{ getTitle() }}</span>
+            <span class="title">{{ settings.projectName }}</span>
           </a>
         </div>
-        <div class="desc">
+        <pre class="desc">
           {{settings.slogan}}
-        </div>
+        </pre>
       </div>
 
       <route-view></route-view>
@@ -48,7 +48,7 @@ export default {
   mixins: [mixinDevice],
   data() {
     return {
-      settings:{}
+      settings:{slogan:"如果你看到本句话，那说明网站自定义配置未生效，请刷新，直至本句话消失或被替换\r\nMyAuth QQ交流群：1016357430"}
     }
   },
   mounted() {
@@ -62,9 +62,7 @@ export default {
     document.body.classList.remove('userLayout')
   },
   methods: {
-    getTitle() {
-      return process.env.VUE_APP_ProjectName
-    }
+    
   }
 }
 </script>
