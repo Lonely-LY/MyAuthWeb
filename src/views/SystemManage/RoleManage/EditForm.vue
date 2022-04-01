@@ -121,9 +121,7 @@ export default {
       if (id) {
         this.$http.post('/myauth/web/getRole', { id:id }).then(resJson => {
           if(resJson.success){
-            let temp = {...resJson.result}
-            temp.authTime = temp.authTime==-1 ? null : moment.unix(resJson.result.authTime)
-            this.entity = temp
+            this.entity = resJson.result
           }
           else{
             this.$message.error(resJson.msg)
