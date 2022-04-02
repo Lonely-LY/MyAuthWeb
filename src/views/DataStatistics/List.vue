@@ -284,17 +284,6 @@
 // import Chart from './Chart.vue'
 import * as echarts from 'echarts';
 
-const tempData = [
-  {count:10, date:"2022-03-10"},
-  {count:10, date:"2022-03-11"},
-  {count:9, date:"2022-03-12"},
-  {count:8, date:"2022-03-13"},
-  {count:12, date:"2022-03-14"},
-  {count:14, date:"2022-03-15"},
-  {count:15, date:"2022-03-16"},
-  {count:16, date:"2022-03-17"},
-]
-
 const columns = [
   { title: '软件名', align:'center', dataIndex: 'fromSoftName', width: '8%' },
   { title: '类型', align:'center', dataIndex: 'type', width: '8%' },
@@ -314,9 +303,6 @@ export default {
   },
   mounted() {
     this.getSoftListEx()
-    setTimeout(()=>{
-      this.init()
-    },300)
     //创建一个定时器，刷新页面，目前定时30s,后续加入配置项
     this.timer = setInterval(()=>{
       this.init()
@@ -372,8 +358,7 @@ export default {
       title:"",
       behaviorType:1,
 
-      userDatNewData:[],
-      tempData
+      userDatNewData:[]
     }
   },
   methods: {
@@ -518,6 +503,7 @@ export default {
           if(resJson.result.length>0){
             // this.softId = resJson.result[0].id
             this.queryParam.id = resJson.result[0].id
+            this.init()
           }
         }
         else{
