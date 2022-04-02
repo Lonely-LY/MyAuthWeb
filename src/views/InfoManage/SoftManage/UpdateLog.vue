@@ -7,7 +7,7 @@
         size="large"
       >
         <h1 style="text-align:center;">
-          {{spinning?"":("软件:"+data.softName)}}
+          {{spinning?"":data.softName}}
         </h1>
         <a-divider orientation="left">
           <h2>软件更新日志</h2>
@@ -18,11 +18,6 @@
             v-for="(item, index) in data.updlogList"
             :key="index"
           >
-            <!-- <a-icon
-            type="smile"
-            slot="dot"
-            class="dots"
-          /> -->
             <div
               slot="dot"
               class="dots"
@@ -62,9 +57,9 @@ export default {
       data:{softName:"",updlogList:[]},
       colors:[
         "#009688",
-        "#FF5722",
+        "#FFB800",
         "#1E9FFF",
-        "#666699",
+        "#393D49",
         "#FF5722"
       ],
       spinning:true
@@ -105,14 +100,17 @@ export default {
       let date = new Date(parseInt(nS) * 1000);
       let formatDate = (now) => {
         var year = now.getFullYear();
-        var month = now.getMonth() + 1;
-        var date = now.getDate();
-        var hour = now.getHours();
-        var minute = now.getMinutes();
-        var second = now.getSeconds();
+        var month =  this.dateAddZero((now.getMonth() + 1));
+        var date =  this.dateAddZero(now.getDate());
+        var hour =  this.dateAddZero(now.getHours());
+        var minute =  this.dateAddZero(now.getMinutes());
+        var second = this.dateAddZero(now.getSeconds());
         return year + "-" + month + "-" + date + " " + hour + ":" + minute + ":" + second;
       }
       return formatDate(date)
+    },
+    dateAddZero(num){
+      return num<10 ? ('0'+num): num;
     },
     getUpdateLog(skey){
       console.info("skey:",skey)
@@ -135,7 +133,8 @@ export default {
 
 <style lang="less">
 .data-log {
-  width: 600px;
+  // min-width: 400px;
+  max-width: 600px;
   // height: 50%;
   overflow: visible;
   margin: auto;
@@ -145,6 +144,16 @@ export default {
   left: 0;
   bottom: 0;
   right: 0;
+
+  h1 {
+    font-size: 24px;
+  }
+  h2 {
+    font-size: 18px;
+  }
+  p {
+    height: 10px;
+  }
 
   .time-line {
     // width: 300px;
