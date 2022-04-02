@@ -311,7 +311,7 @@ const columns = [
   { title: '用户', align:'center', dataIndex: 'user', width: 100, scopedSlots: { customRender: 'longText' } },
   { title: '昵称', align:'center', dataIndex: 'name', width: '8%', scopedSlots: { customRender: 'longText' } },
   { title: '密码', align:'center', dataIndex: 'pass', width: '8%', scopedSlots: { customRender: 'longText' } },
-  { title: '点数', align:'center', dataIndex: 'point', width: '8%', scopedSlots: { customRender: 'longText' } },
+  { title: '点数', align:'center', dataIndex: 'point', width: '8%'},
   { title: 'QQ', align:'center', dataIndex: 'qq', width: '8%', scopedSlots: { customRender: 'longText' } },
   { title: '最后登录IP', align:'center', dataIndex: 'lastIp', width: '10%', scopedSlots: { customRender: 'longText' } },
   { title: '最后登录时间', align:'center', dataIndex: 'lastTime', width: '8%', scopedSlots: { customRender: 'time' } },
@@ -333,10 +333,6 @@ export default {
   },
   mounted() {
     this.getSoftListEx()
-    setTimeout(()=>{
-      this.getVerList()
-      this.getDataList()
-    },300)
   },
   data() {
     return {
@@ -511,6 +507,8 @@ export default {
           if(resJson.result.length>0){
             this.softId = resJson.result[0].id
             this.queryParam.fromSoftId = resJson.result[0].id
+            this.getVerList()
+            this.getDataList()
           }
         }
         else{
