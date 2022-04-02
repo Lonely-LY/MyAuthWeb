@@ -56,6 +56,7 @@ export default {
   },
   mounted() {
     this.settings = defaultSettings
+    this.settings.slogan = this.settings.slogan.replace("\\r","\r").replace("\\n","\n").replace("\\t","\t")
     document.body.classList.add('userLayout')
   },
   beforeDestroy() {
