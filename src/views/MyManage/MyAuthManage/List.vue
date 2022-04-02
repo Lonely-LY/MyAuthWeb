@@ -8,7 +8,6 @@
         type="primary"
         icon="redo"
         @click="getDataList()"
-        style="margin-left:15px"
       >刷新</a-button>
     </div>
 

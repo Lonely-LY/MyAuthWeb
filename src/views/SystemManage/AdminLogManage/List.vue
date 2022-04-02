@@ -14,7 +14,6 @@
         type="primary"
         icon="redo"
         @click="getDataList()"
-        style="margin-left:15px"
       >刷新</a-button>
     </div>
 
@@ -223,9 +222,7 @@ export default {
     // EditForm
   },
   mounted() {
-    setTimeout(()=>{
-      this.getDataList()
-    },300)
+    this.getDataList()
   },
   data() {
     return {

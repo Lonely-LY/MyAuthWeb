@@ -172,9 +172,6 @@ export default {
   },
   mounted() {
     this.getSoftListEx();
-    setTimeout(()=>{
-      this.getDataList()
-    },300)
   },
   data() {
     return {
@@ -291,6 +288,7 @@ export default {
           if(resJson.result.length>0){
             this.softId = resJson.result[0].id
             // this.queryParam.fromSoftId = resJson.result[0].id
+            this.getDataList()
           }
         }
         else{

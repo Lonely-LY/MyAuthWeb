@@ -127,8 +127,6 @@ export default {
       this.$http.post('/myauth/web/editConfig', this.entity).then(resJson => {
         if (resJson.success) {
           this.$message.success(resJson.msg)
-
-          this.getDataList()
         } else {
           this.$message.error(resJson.msg)
         }

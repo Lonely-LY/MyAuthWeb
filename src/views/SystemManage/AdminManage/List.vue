@@ -22,7 +22,7 @@
       <a-form layout="inline">
         <a-row :gutter="10">
           <a-col
-            :md="4"
+            :md="3"
             :sm="24"
           >
             <a-form-model-item label="条件查询">
@@ -30,6 +30,46 @@
                 v-model="queryParam.id"
                 placeholder="id"
               />
+            </a-form-model-item>
+          </a-col>
+          <a-col
+            :md="2"
+            :sm="24"
+          >
+            <a-form-model-item>
+              <a-select
+                v-model="queryParam.fromSoftId"
+                allowClear
+                showSearch
+                :filterOption="filterOption"
+                placeholder="软件"
+                @change="softChange"
+              >
+                <a-select-option
+                  v-for="item in softListEx"
+                  :key="item.id"
+                >{{item.name}}</a-select-option>
+              </a-select>
+            </a-form-model-item>
+          </a-col>
+          <a-col
+            :md="2"
+            :sm="24"
+          >
+            <a-form-model-item>
+              <a-select
+                v-model="queryParam.role"
+                allowClear
+                showSearch
+                :filterOption="filterOption"
+                placeholder="角色"
+                @change="roleChange"
+              >
+                <a-select-option
+                  v-for="item in roleList"
+                  :key="item.id"
+                >{{item.name}}</a-select-option>
+              </a-select>
             </a-form-model-item>
           </a-col>
           <a-col
@@ -85,46 +125,6 @@
                 v-model="queryParam.lastIp"
                 placeholder="最后登录IP"
               />
-            </a-form-model-item>
-          </a-col>
-          <a-col
-            :md="2"
-            :sm="24"
-          >
-            <a-form-model-item>
-              <a-select
-                v-model="queryParam.fromSoftId"
-                allowClear
-                showSearch
-                :filterOption="filterOption"
-                placeholder="软件"
-                @change="softChange"
-              >
-                <a-select-option
-                  v-for="item in softListEx"
-                  :key="item.id"
-                >{{item.name}}</a-select-option>
-              </a-select>
-            </a-form-model-item>
-          </a-col>
-          <a-col
-            :md="2"
-            :sm="24"
-          >
-            <a-form-model-item>
-              <a-select
-                v-model="queryParam.role"
-                allowClear
-                showSearch
-                :filterOption="filterOption"
-                placeholder="角色"
-                @change="roleChange"
-              >
-                <a-select-option
-                  v-for="item in roleList"
-                  :key="item.id"
-                >{{item.name}}</a-select-option>
-              </a-select>
             </a-form-model-item>
           </a-col>
           <a-col
@@ -282,10 +282,6 @@ export default {
   },
   mounted() {
     this.getSoftListEx()
-    setTimeout(()=>{
-      this.getRoleListEx("",this.queryParam.fromSoftId)
-      setTimeout(()=>{this.getDataList()},200)
-    },300)
   },
   data() {
     return {
@@ -428,7 +424,9 @@ export default {
           this.softListEx = resJson.result
           if(resJson.result.length>0){
             // this.softId = resJson.result[0].id
-            // this.queryParam.fromSoftId = resJson.result[0].id
+            this.queryParam.fromSoftId = resJson.result[0].id
+            this.getRoleListEx("",this.queryParam.fromSoftId)
+            this.getDataList()
           }
         }
         else{
@@ -443,7 +441,7 @@ export default {
           if(resJson.success){
             this.roleList = resJson.result
             if(resJson.result.length>0){
-              this.queryParam.role = resJson.result[0].id
+              // this.queryParam.role = resJson.result[0].id
             }
           }
           else{
