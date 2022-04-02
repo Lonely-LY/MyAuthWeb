@@ -1,7 +1,6 @@
 <template>
   <div>
-
-    <div class="time-line">
+    <div class="data-log">
       <a-spin
         :spinning="spinning"
         tip="获取软件更新中..."
@@ -10,7 +9,11 @@
         <h1 style="text-align:center;">
           {{spinning?"":("软件:"+data.softName)}}
         </h1>
-        <a-timeline>
+        <a-divider orientation="left">
+          <h2>软件更新日志</h2>
+        </a-divider>
+        <a-back-top />
+        <a-timeline class="time-line">
           <a-timeline-item
             v-for="(item, index) in data.updlogList"
             :key="index"
@@ -23,7 +26,14 @@
             <div
               slot="dot"
               class="dots"
-            >😃</div>
+            >
+              <a-icon
+                type="smile"
+                theme="twoTone"
+                spin
+                twoToneColor="#CC0033"
+              />
+            </div>
             <div>
               <h2>Ver:{{item.ver+ " " + getFormatDate(item.upd_time)}}</h2>
               <p
@@ -38,7 +48,6 @@
         </a-timeline>
       </a-spin>
     </div>
-
   </div>
 </template>
 
@@ -125,10 +134,10 @@ export default {
 </script>
 
 <style lang="less">
-.time-line {
-  width: 50%;
+.data-log {
+  width: 600px;
   // height: 50%;
-  overflow: auto;
+  overflow: visible;
   margin: auto;
   margin-top: 25px;
   position: absolute;
@@ -136,8 +145,14 @@ export default {
   left: 0;
   bottom: 0;
   right: 0;
-}
-.dots {
-  margin-top: 10px;
+
+  .time-line {
+    // width: 300px;
+  }
+
+  .dots {
+    margin-top: 10px;
+    font-size: 20px;
+  }
 }
 </style>
