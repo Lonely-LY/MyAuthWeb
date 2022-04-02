@@ -31,13 +31,14 @@
             </div>
             <div>
               <h2>Ver:{{item.ver+ " " + getFormatDate(item.upd_time)}}</h2>
-              <p
+              <div
+                class="tag-view"
                 v-for="(i2,index2) in item.upd_log_list"
                 :key="index2"
               >
                 <a-tag :color="colors[i2.tag-1]">{{i2.tagInfo}}</a-tag>
                 {{i2.log}}
-              </p>
+              </div>
             </div>
           </a-timeline-item>
         </a-timeline>
@@ -151,8 +152,8 @@ export default {
   h2 {
     font-size: 18px;
   }
-  p {
-    height: 10px;
+  .tag-view {
+    line-height: 25px;
   }
 
   .time-line {
@@ -160,7 +161,7 @@ export default {
   }
 
   .dots {
-    margin-top: 10px;
+    margin-top: 8px;
     font-size: 20px;
   }
 }
