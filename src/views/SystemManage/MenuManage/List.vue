@@ -109,9 +109,7 @@ export default {
     EditForm
   },
   mounted() {
-    setTimeout(()=>{
-      this.getDataList()
-    },300)
+    this.getDataList()
   },
   data() {
     return {

@@ -8,7 +8,6 @@
         type="primary"
         icon="redo"
         @click="getDataList()"
-        style="margin-left:15px"
       >刷新</a-button>
       <a-button
         type="primary"
@@ -193,9 +192,7 @@ const columns = [
 
 export default {
   mounted() {
-    setTimeout(()=>{
-      this.getDataList()
-    },300)
+    this.getDataList()
   },
   data() {
     return {

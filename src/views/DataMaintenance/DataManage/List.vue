@@ -14,7 +14,6 @@
         type="primary"
         icon="redo"
         @click="getDataList()"
-        style="margin-left:15px"
       >刷新</a-button>
     </div>
 
@@ -253,10 +252,6 @@ export default {
   },
   mounted() {
     this.getSoftListEx()
-    this.getVerList()
-    setTimeout(()=>{
-      this.getDataList()
-    },300)
   },
   data() {
     return {
@@ -432,6 +427,8 @@ export default {
           if(resJson.result.length>0){
             this.softId = resJson.result[0].id
             this.queryParam.fromSoftId = resJson.result[0].id
+            this.getVerList()
+            this.getDataList()
           }
         }
         else{

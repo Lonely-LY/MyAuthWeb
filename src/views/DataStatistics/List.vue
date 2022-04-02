@@ -9,45 +9,7 @@
           type="primary"
           icon="redo"
           @click="init()"
-          style="margin-left:15px"
         >刷新</a-button>
-      </div>
-
-      <div class="table-page-search-wrapper">
-        <a-form layout="inline">
-          <a-row :gutter="10">
-            <a-col
-              :md="4"
-              :sm="24"
-            >
-              <a-form-item label="查询软件">
-                <a-select
-                  v-model="queryParam.id"
-                  allowClear
-                  showSearch
-                  :filterOption="filterOption"
-                  placeholder="软件"
-                  @change="softChange"
-                >
-                  <a-select-option
-                    v-for="item in softListEx"
-                    :key="item.id"
-                  >{{item.name}}</a-select-option>
-                </a-select>
-              </a-form-item>
-            </a-col>
-
-            <a-col
-              :md="2"
-              :sm="24"
-            >
-              <a-button
-                type="primary"
-                @click="getDataList"
-              >查询</a-button>
-            </a-col>
-          </a-row>
-        </a-form>
       </div>
 
       <a-row :gutter="10">
@@ -55,7 +17,22 @@
           :md="4"
           :sm="24"
         >
-          <a-card title="软件信息">
+          <a-card>
+            <div slot="title">软件信息： <a-select
+                v-model="queryParam.id"
+                allowClear
+                showSearch
+                :filterOption="filterOption"
+                placeholder="软件"
+                @change="softChange"
+                style="width:200px"
+              >
+                <a-select-option
+                  v-for="item in softListEx"
+                  :key="item.id"
+                >{{item.name}}</a-select-option>
+              </a-select>
+            </div>
             <a-form>
               <a-form-item label="软件名">
                 <a-input
@@ -208,6 +185,7 @@
           </a-table>
         </a-col>
       </a-row>
+
     </a-card>
     <div>
       <a-row

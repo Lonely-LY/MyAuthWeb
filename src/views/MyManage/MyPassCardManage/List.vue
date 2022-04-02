@@ -200,9 +200,7 @@ export default {
     AddForm
   },
   mounted() {
-    setTimeout(()=>{
-      this.getDataList()
-    },300)
+    this.getDataList()
   },
   data() {
     return {
