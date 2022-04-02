@@ -91,20 +91,20 @@
           />
         </a-form-model-item>
         <a-form-model-item
-          label="备注"
-          prop="remark"
-        >
-          <a-input
-            v-model="entity.remark"
-            autocomplete="off"
-          />
-        </a-form-model-item>
-        <a-form-model-item
           label="卡密"
           prop="ckey"
         >
           <a-input
             v-model="entity.ckey"
+            autocomplete="off"
+          />
+        </a-form-model-item>
+        <a-form-model-item
+          label="备注"
+          prop="remark"
+        >
+          <a-input
+            v-model="entity.remark"
             autocomplete="off"
           />
         </a-form-model-item>
