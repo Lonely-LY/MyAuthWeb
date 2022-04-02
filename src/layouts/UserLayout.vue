@@ -15,9 +15,7 @@
             <span class="title">{{ settings.projectName }}</span>
           </a>
         </div>
-        <pre class="desc">
-          {{settings.slogan}}
-        </pre>
+        <pre class="desc">{{settings.slogan}}</pre>
       </div>
 
       <route-view></route-view>
