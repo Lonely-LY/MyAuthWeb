@@ -161,7 +161,7 @@ export default {
   }
 
   .dots {
-    margin-top: 8px;
+    margin-top: 6px;
     font-size: 20px;
   }
 }
