@@ -20,7 +20,7 @@
         >
           <a-input-number
             v-model="entity.seconds"
-            :min="0"
+            :min="-1"
           />
         </a-form-model-item>
         <a-form-model-item
