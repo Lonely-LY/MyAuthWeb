@@ -4,7 +4,7 @@
     :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="handleSubmit"
-    @cancel="()=>{this.visible=false}"
+    @cancel="handleSubmit"
   >
     <div slot="title">
       {{title}}
@@ -57,8 +57,9 @@
         >查询</a-button>
       </div>
       <a-card
-        v-if="data.user"
-        title="用户信息"
+        v-if="data.id"
+        title="额外存储信息"
+        style="margin-top:5px;"
       >
         <a-form
           ref="form2"
@@ -86,7 +87,10 @@
             />
           </a-form-item>
           <a-form-item label="状态">
-            <a-select v-model="entity.status">
+            <a-select
+              v-model="data.status"
+              disabled
+            >
               <a-select-option :key="1">正常</a-select-option>
               <a-select-option :key="0">禁用</a-select-option>
             </a-select>
@@ -94,9 +98,10 @@
 
           <a-form-item label="备注">
             <a-textarea
-              v-model="entity.remark"
+              v-model="data.remark"
               autocomplete="off"
               :rows="4"
+              disabled
             />
           </a-form-item>
         </a-form>
@@ -121,7 +126,8 @@ export default {
       softListEx:[],
       rules: {
         type: [{ required: true, message: '必填' }],
-        content	: [{ required: true, message: '必填' }]
+        content	: [{ required: true, message: '必填' }],
+        skey	: [{ required: true, message: '必填' }]
       },
       title:"查询额外存储信息"
     }
@@ -130,11 +136,10 @@ export default {
     moment,
     init() {
       this.visible = true
-      this.entity = {type:1}
+      this.entity = {}
       this.$nextTick(() => {
         this.$refs['form'].clearValidate()
       })
-      this.getSoftListEx()
     },
     openForm() {
       this.init()
@@ -163,6 +168,7 @@ export default {
     },
     handleSubmit() {
       this.visible = false
+      this.data = {}
     },
   }
 }

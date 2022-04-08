@@ -43,14 +43,6 @@ const devRouter = [
         path: '/SystemManage/RoleManage/List',
         title: '角色管理'
       },
-      {
-        path: '/DataMaintenance/Storage/List',
-        title: '额外存储'
-      },
-      {
-        path: '/DataMaintenance/StorageType/List',
-        title: '额外存储类型'
-      },
       // {
       //   path: '/Develop/UploadImg',
       //   title: '图片上传Demo'
