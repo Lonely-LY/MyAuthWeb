@@ -4,7 +4,7 @@
     :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="handleSubmit"
-    @cancel="()=>{this.visible=false}"
+    @cancel="handleSubmit"
   >
     <div slot="title">
       {{title}}
@@ -249,6 +249,7 @@ export default {
     },
     handleSubmit() {
       this.visible = false
+      this.data = {}
     },
     getSoftListEx(){
       this.$http.get('/myauth/web/getSoftListSimple').then(resJson => {
