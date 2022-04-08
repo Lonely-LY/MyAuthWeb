@@ -86,9 +86,9 @@ export default {
         else if(str.includes("删除")) return 5;
         else return 0;
       }
-      let info = (tempstr ? tempstr.length>0 ? tempstr[0]:"":"").replace("【","").replace("】","")
+      let info = (tempstr ? (tempstr.length>0 ? tempstr[0]:""):"").replace("【","").replace("】","")
       let tag = getTag(info)
-      return {tag:tag, tagInfo:info, log:o.replace(tempstr,"")}
+      return {tag:tag, tagInfo:info, log:o.replace(tempstr ? (tempstr.length>0 ? tempstr[0]:""):"","")}
     },
     setLogs(o){
       let tagInfos = this.getLog(o)
@@ -151,6 +151,7 @@ export default {
   }
   h2 {
     font-size: 18px;
+    margin-left: 3px;
   }
   .tag-view {
     line-height: 25px;
