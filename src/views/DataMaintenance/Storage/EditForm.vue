@@ -42,7 +42,6 @@
             showSearch
             :filterOption="filterOption"
             placeholder="额外存储类型"
-            @change="softChange"
           >
             <a-select-option
               v-for="item in storageTypeListEx"
@@ -168,7 +167,8 @@ export default {
       })
     },
     softChange(value){
-      this.getStorageTypeListEx(null,value)
+      if(value)
+        this.getStorageTypeListEx(null,value)
     },
     getSoftListEx(name=""){
       this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {

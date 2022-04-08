@@ -490,8 +490,9 @@ export default {
         }
       })
     },
-    softChange(){
-      this.getDataList()
+    softChange(value){
+      if(value)
+        this.getDataList()
     },
     filterOption(input, option) {
       return (

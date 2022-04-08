@@ -451,8 +451,9 @@ export default {
         })
       } 
     },
-    softChange(){
-      this.getRoleListEx("",this.queryParam.fromSoftId)
+    softChange(value){
+      if(value)
+        this.getRoleListEx("",value)
     },
     roleChange(){
       this.getDataList()

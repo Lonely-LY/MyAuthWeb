@@ -532,14 +532,15 @@ export default {
       })
     },
     softChange(value){
-      let fromSoft = this.softListEx.find((item, index) => {
+      if(value){
+        let fromSoft = this.softListEx.find((item, index) => {
         return item.id == value;
-      })
-      console.info("fromSoft:",fromSoft)
-      if(fromSoft){
-        this.queryParam.fromSoftName = fromSoft.name
+        })
+        if(fromSoft){
+          this.queryParam.fromSoftName = fromSoft.name
+        }
+        this.getDataList()
       }
-      this.getDataList()
     },
     getSoftListEx(name=""){
       this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {

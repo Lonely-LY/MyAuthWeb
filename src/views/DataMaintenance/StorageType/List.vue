@@ -292,7 +292,8 @@ export default {
       })
     },
     softChange(value){
-      this.getDataList()
+      if(value)
+        this.getDataList()
     },
     getSoftListEx(name=""){
       this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {

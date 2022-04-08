@@ -361,8 +361,9 @@ export default {
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
       );
     },
-    softChange(){
-      this.getDataList()
+    softChange(value){
+      if(value)
+        this.getDataList()
     }
   }
 }

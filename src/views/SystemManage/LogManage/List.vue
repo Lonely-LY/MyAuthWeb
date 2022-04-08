@@ -422,17 +422,24 @@ export default {
       })
     },
     softChange(value){
-      this.getVerList()
-      this.getDataList()
-      this.getEventList()
+      if(value){
+        this.getVerList()
+        this.getDataList()
+        this.getEventList()
+      }
     },
     verChange(value){
-      this.getDataList()
+      this.queryParam.fromVerId = value
+      if(value)
+        this.getDataList()
     },
     eventChange(value){
-      this.getDataList()
+      this.queryParam.fromEventId = value
+      if(value)
+        this.getDataList()
     },
     getVerList(){
+      this.queryParam.fromVerId = null
       this.$http.post('/myauth/web/getVersionListEx', { fromSoftId:this.queryParam.fromSoftId }).then(resJson => {
         if(resJson.success){
           this.verList = resJson.result
@@ -464,6 +471,7 @@ export default {
       })
     },
     getEventList(){
+      this.queryParam.fromEventId = null
       this.$http.post('/myauth/web/getEventList', { fromSoftId:this.queryParam.fromSoftId }).then(resJson => {
         if(resJson.success){
           this.eventList = resJson.result

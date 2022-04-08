@@ -171,7 +171,8 @@ export default {
       })
     },
     softChange(value){
-      this.getVerList(value)
+      if(value)
+        this.getVerList(value)
     },
     getVerList(softId){
       this.$http.post('/myauth/web/getVersionListEx', { fromSoftId:softId }).then(resJson => {
