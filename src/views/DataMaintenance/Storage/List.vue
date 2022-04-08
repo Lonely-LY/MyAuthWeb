@@ -45,10 +45,28 @@
             :md="3"
             :sm="24"
           >
+            <a-select
+              v-model="queryParam.fromStorageTypeId"
+              allowClear
+              showSearch
+              :filterOption="filterOption"
+              @change="storageTypeChange"
+              placeholder="所属存储类型"
+            >
+              <a-select-option
+                v-for="item in storageTypeListEx"
+                :key="item.id"
+              >{{item.type}}</a-select-option>
+            </a-select>
+          </a-col>
+          <a-col
+            :md="3"
+            :sm="24"
+          >
             <a-form-model-item>
               <a-input
-                v-model="queryParam.name"
-                placeholder="事件名称"
+                v-model="queryParam.content"
+                placeholder="内容"
               />
             </a-form-model-item>
           </a-col>
@@ -58,11 +76,12 @@
           >
             <a-form-model-item>
               <a-input
-                v-model="queryParam.addTime"
-                placeholder="添加时间戳"
+                v-model="queryParam.number"
+                placeholder="次数"
               />
             </a-form-model-item>
           </a-col>
+
           <a-col
             :md="2"
             :sm="24"
@@ -71,11 +90,22 @@
               <a-select
                 v-model="queryParam.status"
                 allowClear
-                placeholder="状态"
+                placeholder="回复状态"
               >
                 <a-select-option :key="1">正常</a-select-option>
                 <a-select-option :key="0">禁用</a-select-option>
               </a-select>
+            </a-form-model-item>
+          </a-col>
+          <a-col
+            :md="3"
+            :sm="24"
+          >
+            <a-form-model-item>
+              <a-input
+                v-model="queryParam.remark"
+                placeholder="备注"
+              />
             </a-form-model-item>
           </a-col>
 
@@ -167,11 +197,11 @@ import EditForm from './EditForm'
 
 const columns = [
   { title: '所属软件', align:'center', dataIndex: 'fromSoftName', width: '8%' },
-  { title: '事件名称', align:'center', dataIndex: 'name', width: '8%' },
-  { title: '点数变动值', align:'center', dataIndex: 'point', width: '8%' },
-  { title: '秒数变动值', align:'center', dataIndex: 'seconds', width: '8%' },
-  { title: '添加时间', align:'center', dataIndex: 'addTime', width: '15%', scopedSlots: { customRender: 'time' } },
+  { title: '所属存储类型', align:'center', dataIndex: 'fromStorageTypeName', width: '8%' },
+  { title: '内容', align:'center', dataIndex: 'content', width: '8%' },
+  { title: '次数', align:'center', dataIndex: 'number', width: '8%' },
   { title: '状态', align:'center', sorter: true, dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
+  { title: '备注', align:'center', dataIndex: 'remark', width: '15%', scopedSlots: { customRender: 'longText' } },
   { title: '操作', dataIndex: 'action', align:'center', scopedSlots: { customRender: 'action' } }
 ]
 
@@ -201,27 +231,13 @@ export default {
         return str==null? "" : str.length<20 ? str : str.substr(0, length)+"…"
       },
       softListEx:[],
+      storageTypeListEx:[],
 
       softId:"",
-      title:"回复管理",
       behaviorType:1
     }
   },
   methods: {
-    openForm(softId,title){
-      if(!softId){
-        this.$message.error("缺少软件id")
-        return
-      }
-      if(title)
-      {
-        this.title = title
-      }
-      this.visible = true
-      this.softId = softId
-      this.queryParam.fromSoftId = softId
-      this.getDataList()
-    },
     getFormatDate(nS) {    
       if(!nS)return "-"
       if(parseInt(nS)==-1)return "永久"
@@ -247,7 +263,7 @@ export default {
       this.selectedRowKeys = []
       this.loading = true
       this.$http
-        .post('/myauth/web/getEventList', {
+        .post('/myauth/web/getStorageList', {
           pageIndex: this.pagination.current,
           pageSize: this.pagination.pageSize,
           orders:{
@@ -293,7 +309,7 @@ export default {
       })
     },
     submitDelete(id, resolve, reject) {
-      this.$http.post('/myauth/web/delEvent', {id:id}).then(resJson => {
+      this.$http.post('/myauth/web/delStorage', {id:id}).then(resJson => {
         resolve()
 
         if (resJson.success) {
@@ -307,6 +323,7 @@ export default {
     },
     softChange(value){
       this.getDataList()
+      this.getStorageTypeListEx(null,value)
     },
     getSoftListEx(name=""){
       this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
@@ -316,7 +333,24 @@ export default {
             this.softId = resJson.result[0].id
             this.queryParam.fromSoftId = resJson.result[0].id
             this.getDataList()
+            this.getStorageTypeListEx(null,this.queryParam.fromSoftId)
           }
+        }
+        else{
+          this.$message.error(resJson.msg)
+          console.error(resJson)
+        }
+      })
+    },
+    storageTypeChange(value){
+      this.queryParam.fromStorageTypeId = value
+      this.getDataList()
+    },
+    getStorageTypeListEx(type="",fromSoftId){
+      this.queryParam.fromStorageTypeId = ""
+      this.$http.post('/myauth/web/getStorageTypeListEx', { type: type, fromSoftId:fromSoftId }).then(resJson => {
+        if(resJson.success){
+          this.storageTypeListEx = resJson.result
         }
         else{
           this.$message.error(resJson.msg)

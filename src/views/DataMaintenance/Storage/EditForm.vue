@@ -160,7 +160,6 @@ export default {
               this.afterSubmit()
               this.visible = false
 
-              this.getStorageTypeListEx()
             } else {
               this.$message.error(resJson.msg)
             }
@@ -169,7 +168,7 @@ export default {
       })
     },
     softChange(value){
-      this.getStorageTypeListEx()
+      this.getStorageTypeListEx(null,value)
     },
     getSoftListEx(name=""){
       this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
@@ -182,9 +181,8 @@ export default {
         }
       })
     },
-    
-    getStorageTypeListEx(type=""){
-      this.$http.post('/myauth/web/getStorageTypeListEx', { type: type }).then(resJson => {
+    getStorageTypeListEx(type="",fromSoftId){
+      this.$http.post('/myauth/web/getStorageTypeListEx', { type: type, fromSoftId:fromSoftId }).then(resJson => {
         if(resJson.success){
           this.storageTypeListEx = resJson.result
         }
