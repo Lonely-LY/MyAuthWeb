@@ -87,20 +87,27 @@
                 @click="hanldleChangeUser"
               >
                 账号修改
-              </a-button>
+              </a-button><br />
               <a-button
                 type="link"
                 icon="search"
                 @click="hanldleUserSearch"
               >
                 信息查询
-              </a-button>
+              </a-button><br />
               <a-button
                 type="link"
                 icon="user-add"
                 @click="hanldleRegist"
               >
                 用户注册
+              </a-button><br />
+              <a-button
+                type="link"
+                icon="search"
+                @click="hanldleStorage"
+              >
+                查询额外存储信息
               </a-button>
             </div>
             <a-button
@@ -114,6 +121,7 @@
       <change-user ref="editForm"></change-user>
       <regist-user ref="register"></regist-user>
       <user-info-search ref="userSearch"></user-info-search>
+      <storage-search ref="storageSearch"></storage-search>
     </a-spin>
   </div>
 </template>
@@ -123,12 +131,14 @@ import TokenCache from '@/utils/cache/TokenCache'
 import ChangeUser from '@/views/Home/ChangeUser'
 import RegistUser from '@/views/Home/RegistUser'
 import UserInfoSearch from '@/views/Home/UserInfoSearch'
+import StorageSearch from '@/views/Home/StorageSearch'
 
 export default {
   components:{
     ChangeUser,
     RegistUser,
-    UserInfoSearch
+    UserInfoSearch,
+    StorageSearch
   },
   data() {
     return {
@@ -157,6 +167,9 @@ export default {
     },
     hanldleUserSearch() {
       this.$refs.userSearch.openForm()
+    },
+    hanldleStorage(){
+      this.$refs.storageSearch.openForm()
     },
     handleSubmit(e) {
       e.preventDefault()
