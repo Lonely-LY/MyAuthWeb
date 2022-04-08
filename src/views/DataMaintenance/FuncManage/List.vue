@@ -275,8 +275,9 @@ export default {
       this.sorter = { ...sorter }
       this.getDataList()
     },
-    softChange(){
-      this.getDataList()
+    softChange(value){
+      if(value)
+        this.getDataList()
     },
     getDataList() {
       this.selectedRowKeys = []

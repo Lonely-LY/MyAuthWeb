@@ -322,8 +322,10 @@ export default {
       })
     },
     softChange(value){
-      this.getDataList()
-      this.getStorageTypeListEx(null,value)
+      if(value){
+        this.getDataList()
+        this.getStorageTypeListEx(null,value)
+      }
     },
     getSoftListEx(name=""){
       this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
@@ -344,7 +346,8 @@ export default {
     },
     storageTypeChange(value){
       this.queryParam.fromStorageTypeId = value
-      this.getDataList()
+      if(value)
+        this.getDataList()
     },
     getStorageTypeListEx(type="",fromSoftId){
       this.queryParam.fromStorageTypeId = ""
