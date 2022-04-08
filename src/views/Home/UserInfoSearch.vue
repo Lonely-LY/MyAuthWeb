@@ -100,7 +100,7 @@
           </a-form-item>
           <a-form-item label="注册时间">
             <a-date-picker
-              v-model="entity.regTime"
+              v-model="data.regTime"
               show-time
               valueFormat="X"
               placeholder="为空表示永久"
@@ -112,7 +112,7 @@
             label="授权时间"
           >
             <a-date-picker
-              v-model="entity.authTime"
+              v-model="data.authTime"
               show-time
               valueFormat="X"
               placeholder="授权时间"
