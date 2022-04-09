@@ -205,7 +205,7 @@ const columns = [
   { title: '所属软件', align:'center', dataIndex: 'fromSoftName', width: '8%' },
   { title: '所属存储类型', align:'center', dataIndex: 'fromStorageTypeName', width: '8%' },
   { title: '内容', align:'center', dataIndex: 'content', width: '8%' },
-  { title: '次数', align:'center', dataIndex: 'number', width: '8%' },
+  { title: '次数', align:'center', sorter: true, dataIndex: 'number', width: '8%' },
   { title: '状态', align:'center', sorter: true, dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
   { title: '备注', align:'center', dataIndex: 'remark', width: '15%', scopedSlots: { customRender: 'longText' } },
   { title: '操作', dataIndex: 'action', align:'center', scopedSlots: { customRender: 'action' } }
