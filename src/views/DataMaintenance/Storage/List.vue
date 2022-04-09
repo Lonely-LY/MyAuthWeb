@@ -9,12 +9,17 @@
         icon="plus"
         @click="hanldleAdd()"
       >新建</a-button>
-
+      <a-button
+        type="primary"
+        icon="minus"
+        @click="handleDelete(selectedRowKeys)"
+        :disabled="!hasSelected()"
+        :loading="loading"
+      >删除</a-button>
       <a-button
         type="primary"
         icon="redo"
         @click="getDataList()"
-        style="margin-left:15px"
       >刷新</a-button>
     </div>
 
@@ -133,7 +138,8 @@
       :dataSource="data"
       :pagination="pagination"
       :loading="loading"
-      :scroll="{x:2000}"
+      :scroll="{x:1000}"
+      :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }"
       @change="handleTableChange"
       :bordered="true"
       size="small"
@@ -179,7 +185,7 @@
         <template>
           <a @click="handleEdit(record.id)">编辑</a>
           <a-divider type="vertical" />
-          <a @click="handleDelete(record.id)">删除</a>
+          <a @click="handleDelete([record.id])">删除</a>
         </template>
       </span>
     </a-table>
@@ -234,7 +240,10 @@ export default {
       storageTypeListEx:[],
 
       softId:"",
-      behaviorType:1
+      behaviorType:1,
+
+      selectedRowKeys: [],
+      selectedRows:[],
     }
   },
   methods: {
@@ -258,6 +267,13 @@ export default {
       this.filters = { ...filters }
       this.sorter = { ...sorter }
       this.getDataList()
+    },
+    onSelectChange(selectedRowKeys, selectedRows) {
+      this.selectedRowKeys = selectedRowKeys
+      this.selectedRows = selectedRows
+    },
+    hasSelected() {
+      return this.selectedRowKeys.length > 0
     },
     getDataList() {
       this.selectedRowKeys = []
@@ -297,19 +313,24 @@ export default {
       this.behaviorType = 2
       this.$refs.editForm.openForm(id, "编辑额外存储")
     },
-    handleDelete(id) {
+    handleDelete(ids) {
       var thisObj = this
+      //序列拼接ids（,）
+      let idsStr = ""
+      ids.forEach(id => {
+        idsStr += (id + ',')
+      });
       this.$confirm({
         title: '确认删除吗?',
         onOk() {
           return new Promise((resolve, reject) => {
-            thisObj.submitDelete(id, resolve, reject)
+            thisObj.submitDelete(idsStr, resolve, reject)
           }).catch(() => console.log('Oops errors!'))
         }
       })
     },
-    submitDelete(id, resolve, reject) {
-      this.$http.post('/myauth/web/delStorage', {id:id}).then(resJson => {
+    submitDelete(ids, resolve, reject) {
+      this.$http.post('/myauth/web/delStorage', {ids:ids}).then(resJson => {
         resolve()
 
         if (resJson.success) {
