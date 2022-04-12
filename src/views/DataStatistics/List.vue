@@ -261,6 +261,7 @@
 <script>
 // import Chart from './Chart.vue'
 import * as echarts from 'echarts';
+import defaultSettings from '@/config/defaultSettings'
 
 const columns = [
   { title: '软件名', align:'center', dataIndex: 'fromSoftName', width: '8%' },
@@ -281,10 +282,14 @@ export default {
   },
   mounted() {
     this.getSoftListEx()
-    //创建一个定时器，刷新页面，目前定时30s,后续加入配置项
-    this.timer = setInterval(()=>{
-      this.init()
-    }, 30000);
+    //创建一个定时器，刷新页面，配置项可配置
+    var refTime = defaultSettings.boardRefreshTime
+    if(refTime > 0){
+      this.timer = setInterval(()=>{
+        console.info("自动刷新获取数据中，刷新周期(ms)：",refTime)
+        this.init()
+      }, refTime);
+    }
   },
   beforeRouteLeave (to, from, next) {
     // 销毁组件，避免通过vue-router再次进入时，仍是上次的history缓存的状态
