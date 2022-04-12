@@ -31,9 +31,10 @@
           label="查询内容"
           prop="content"
         >
-          <a-input
+          <a-textarea
             v-model="entity.content"
             autocomplete="off"
+            :rows="4"
           />
         </a-form-model-item>
 
