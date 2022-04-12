@@ -280,11 +280,18 @@ export default {
     // Chart
   },
   mounted() {
+    let serverConfigJson = localStorage.getItem('serverConfig')
+    if(serverConfigJson){
+      this.settings = JSON.parse(serverConfigJson)
+    }
     this.getSoftListEx()
-    //创建一个定时器，刷新页面，目前定时30s,后续加入配置项
-    this.timer = setInterval(()=>{
-      this.init()
-    }, 30000);
+    //创建一个定时器，刷新页面，配置项
+    let refTime = this.settings.boardRefreshTime
+    if(refTime && refTime>0){
+      this.timer = setInterval(()=>{
+        this.init()
+      }, refTime);
+    }
   },
   beforeRouteLeave (to, from, next) {
     // 销毁组件，避免通过vue-router再次进入时，仍是上次的history缓存的状态
@@ -336,7 +343,9 @@ export default {
       title:"",
       behaviorType:1,
 
-      userDatNewData:[]
+      userDatNewData:[],
+
+      settings:{}
     }
   },
   methods: {
