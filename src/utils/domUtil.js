@@ -16,4 +16,14 @@ export const setDocumentTitle = function (title) {
   }
 }
 
-export const domTitle = process.env.VUE_APP_ProjectName
+var getLocalSettings = () => {
+  let serverConfigJson = localStorage.getItem('serverConfig')
+  if (serverConfigJson) {
+    return JSON.parse(serverConfigJson)
+  }
+  else {
+    return null
+  }
+}
+
+export const domTitle = localStorage.getItem('serverConfig') ? getLocalSettings().projectName : "MyAuth"

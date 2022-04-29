@@ -28,6 +28,12 @@ Vue.use(AxiosPlugin)
 Vue.use(operatorPlugin)
 import axios from 'axios'
 
+Vue.directive('title', {
+  inserted: function (el, binding) {
+    document.title = el.dataset.title
+  }
+})
+
 function getServerConfig() {
   return new Promise((resolve, reject) => {
     axios.get('./serverConfig.json').then(data => {
@@ -35,7 +41,7 @@ function getServerConfig() {
       resolve();
     }).catch(error => {
       console.log(error);
-      reject()
+      reject(error)
     })
   })
 }
