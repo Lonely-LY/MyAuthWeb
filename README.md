@@ -6,10 +6,11 @@ My框架系列的auth管理前端部分，支持二级目录部署，绑定dist�
 
 预览：https://www.cnblogs.com/daen/p/16019664.html
 
-本分支的部分配置内容使用公开文件，修改public/serverConfig.json文件配置初始值，编译后此文件也会出现在根目录，修改后同样生效，注：务必与.env文件以及src/config/defautSetting.js区别使用，此分支下的部分配置限制为public/serverConfig.json生效，而.env文件中的无效，详见对应文件引用
+若你是开发小白，可以使用custom分支的发行版，修改serverConfig.json文件即可快速配置前端网页
 #### 软件架构
 VUE 3 + Antd vue
 #### 使用前准备
+
 1.  配置好VUE基础环境（包括脚手架与node.js）
 2.  安装yarn
 #### 使用说明
@@ -58,4 +59,3 @@ VUE 3 + Antd vue
 联系邮箱：soloshine.cfh@foxmail.com
 
 联系QQ：1454148438
-

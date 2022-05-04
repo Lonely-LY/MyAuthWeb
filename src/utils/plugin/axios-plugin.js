@@ -1,25 +1,22 @@
 import axios from 'axios'
 import TokenCache from '@/utils/cache/TokenCache'
-import defaultSettings from '@/config/defaultSettings'//内部的配置文件
+import defaultSettings from '@/config/defaultSettings'
 import ProcessHelper from '@/utils/helper/ProcessHelper'
 import moment from 'moment'
-var serverConfig = JSON.parse(localStorage.getItem('serverConfig'))
 var uuid = require('node-uuid')
 var md5 = require("md5")
 
 const rootUrl = () => {
-  if (serverConfig) {
-    if (ProcessHelper.isProduction() || ProcessHelper.isPreview()) {
-      return serverConfig.publishRootUrl
-    } else {
-      return serverConfig.localRootUrl
-    }
+  if (ProcessHelper.isProduction() || ProcessHelper.isPreview()) {
+    return defaultSettings.publishRootUrl
+  } else {
+    return defaultSettings.localRootUrl
   }
 }
 
 export const Axios = axios.create({
   baseURL: rootUrl(),
-  timeout: serverConfig ? serverConfig.apiTimeout : defaultSettings.apiTimeout
+  timeout: defaultSettings.apiTimeout
 })
 
 // 在发送请求之前做某件事
@@ -42,7 +39,6 @@ Axios.interceptors.request.use(config => {
 //返回状态判断(添加响应拦截器)
 Axios.interceptors.response.use(res => {
   // console.info("返回正常:", res)
-  // console.info("serverConfig:", serverConfig)
   if (res.data) {
     //自定义错误处理
     if (res.data.code == 401 || res.data.code == 402 || res.data.code == 403 || res.data.code == 405) {

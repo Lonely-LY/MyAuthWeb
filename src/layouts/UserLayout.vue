@@ -27,11 +27,13 @@
             target="_blank"
           >{{settings.projectName}} 备案号{{settings.internetContentProvider}}</a>
         </div>
+        <!-- <connect-status></connect-status> -->
         <div class="copyright">
           Copyright
           <a-icon type="copyright" /><span> {{settings.copyright}}</span>
         </div>
       </div>
+
     </div>
   </div>
 </template>
@@ -39,6 +41,7 @@
 <script>
 import RouteView from './RouteView'
 import { mixinDevice } from '@/utils/mixin'
+import defaultSettings from '@/config/defaultSettings'
 
 export default {
   name: 'UserLayout',
@@ -46,21 +49,18 @@ export default {
   mixins: [mixinDevice],
   data() {
     return {
-      settings:{slogan:"如果你看到本句话，那说明网站自定义配置未生效，请刷新，直至本句话消失或被替换\r\nMyAuth QQ交流群：1016357430"}
+      settings:""
     }
   },
   mounted() {
-    let serverConfigJson = localStorage.getItem('serverConfig')
-    if(serverConfigJson){
-      this.settings = JSON.parse(serverConfigJson)
-    }
+    this.settings = defaultSettings
+    this.settings.slogan = this.settings.slogan.replace("\\r","\r").replace("\\n","\n").replace("\\t","\t")
     document.body.classList.add('userLayout')
   },
   beforeDestroy() {
     document.body.classList.remove('userLayout')
   },
   methods: {
-    
   }
 }
 </script>

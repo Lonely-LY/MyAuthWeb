@@ -24,6 +24,7 @@
 
 <script>
 // import ConnectStatus from '../tools/ConnectStatus'
+import defaultSettings from '@/config/defaultSettings'
 
 export default {
   name: 'GlobalFooter',
@@ -32,14 +33,11 @@ export default {
   // },
   data () {
     return {
-      settings:{}
+      settings:""
     }
   },
   mounted(){
-    let serverConfigJson = localStorage.getItem('serverConfig')
-    if(serverConfigJson){
-      this.settings = JSON.parse(serverConfigJson)
-    }
+    this.settings = defaultSettings
   }
 }
 </script>
