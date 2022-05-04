@@ -327,7 +327,13 @@ export default {
       this.queryParam.fromVerId = null
       this.$http.post('/myauth/web/getVersionListEx', { fromSoftId:this.queryParam.fromSoftId }).then(resJson => {
         if(resJson.success){
-          this.verList = resJson.result
+          this.verList = resJson.result.sort(function(a, b){
+              var x = a.ver.toLowerCase();
+              var y = b.ver.toLowerCase();
+              if (x < y) {return 1;}
+              if (x > y) {return -1;}
+              return 0;
+          });
           // if(resJson.result.length>0){
           //   this.queryParam.fromVerId = resJson.result[0].id
           // }

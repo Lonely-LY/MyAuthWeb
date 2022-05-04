@@ -177,7 +177,13 @@ export default {
     getVerList(softId){
       this.$http.post('/myauth/web/getVersionListEx', { fromSoftId:softId }).then(resJson => {
         if(resJson.success){
-          this.verList = resJson.result
+          this.verList = resJson.result.sort(function(a, b){
+              var x = a.ver.toLowerCase();
+              var y = b.ver.toLowerCase();
+              if (x < y) {return 1;}
+              if (x > y) {return -1;}
+              return 0;
+          });
           // console.info("获取到版本集合",resJson.result)
         }
         else{
