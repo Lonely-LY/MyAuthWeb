@@ -16,6 +16,7 @@ import './core/use'
 import './permission' // permission control
 import './utils/filter' // global filter
 import operatorPlugin from './utils/plugin/operator-plugin'
+import TimeHelper from '@/utils/helper/TimeHelper'
 
 import moment from 'moment'
 moment.prototype.toJSON = function () { return moment(this).format("YYYY-MM-DD HH:mm:ss") }
@@ -26,6 +27,7 @@ Vue.config.productionTip = false
 // Vue.use(VueAxios)
 Vue.use(AxiosPlugin)
 Vue.use(operatorPlugin)
+Vue.prototype.TimeHelper = TimeHelper
 
 new Vue({
   router,
