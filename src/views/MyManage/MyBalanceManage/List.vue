@@ -69,6 +69,7 @@
                 <a-select-option key="生成卡密">生成卡密</a-select-option>
                 <a-select-option key="添加授权">添加授权</a-select-option>
                 <a-select-option key="使用卡密">使用卡密</a-select-option>
+                <a-select-option key="后台充值">后台充值</a-select-option>
               </a-select>
             </a-form-model-item>
           </a-col>
@@ -81,7 +82,7 @@
               <a-input-number
                 v-model="queryParam.addTime"
                 placeholder="变动时间戳"
-                style="width:150px;"
+                style="width:130px;"
               />
             </a-form-model-item>
           </a-col>
@@ -355,7 +356,7 @@ export default {
         let url = "/myauth/web/depositMoneyLink"
         this.confirmLoading = true
         if(url){
-          this.$http.post(url, this.entity).then(resJson => {
+          this.$http.post(url, this.entityPay).then(resJson => {
             this.confirmLoading = false
 
             if (resJson.success) {

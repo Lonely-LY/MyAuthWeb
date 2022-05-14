@@ -119,11 +119,11 @@
           >
             <a-form-model-item>
               <a-select
-                v-model="queryParam.type"
+                v-model="queryParam.status"
                 allowClear
                 placeholder="支付状态"
               >
-                <a-select-option :key="1">支付状态</a-select-option>
+                <a-select-option :key="1">支付成功</a-select-option>
                 <a-select-option :key="0">未支付</a-select-option>
               </a-select>
             </a-form-model-item>
@@ -249,7 +249,7 @@ const columns = [
   { title: '完成交易时间', align:'center', sorter: true, dataIndex: 'endtime', width: '8%' },
   { title: '商品金额', align:'center', sorter: true, dataIndex: 'money', width: '8%' },
   { title: '支付状态', align:'center', sorter: true, dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
-  { title: '创建订单管理员Id', align:'center', dataIndex: 'fromAdminId', scopedSlots: { customRender: 'longText' } },
+  { title: '创建订单管理员Id', align:'center', dataIndex: 'fromAdminId', width: '8%' },
   { title: '操作', dataIndex: 'action', align:'center',  width: '250px',  scopedSlots: { customRender: 'action' } }
 ]
 

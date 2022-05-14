@@ -15,7 +15,7 @@
         :model="entity"
         v-bind="layout"
       >
-        <a-form-model-item>
+        <a-form-model-item label="支付类型">
           <a-select
             v-model="entity.type"
             allowClear
@@ -50,9 +50,9 @@
             v-model="entity.money"
           />
         </a-form-model-item>
-        <a-form-model-item>
-          <a-select v-model="entity.type">
-            <a-select-option :key="1">支付状态</a-select-option>
+        <a-form-model-item  label="支付状态">
+          <a-select v-model="entity.status">
+            <a-select-option :key="1">支付成功</a-select-option>
             <a-select-option :key="0">未支付</a-select-option>
           </a-select>
         </a-form-model-item>
@@ -97,7 +97,7 @@ export default {
         this.$refs['form'].clearValidate()
       })
       //创建一个定时器，刷新订单状态
-      var refTime = 5000
+      var refTime = 3000
       if(refTime > 0){
         this.timer = setInterval(()=>{
           console.info("自动刷新获取订单数据中，刷新周期(ms)：",refTime)
