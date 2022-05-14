@@ -231,19 +231,7 @@ export default {
   },
   methods: {
     getFormatDate(nS) {
-      if(!nS) return "（未设置）"
-      if(parseInt(nS)==-1)return "永久"
-      let date = new Date(parseInt(nS) * 1000);
-      let formatDate = (now) => {
-        var year = now.getFullYear();
-        var month = now.getMonth() + 1;
-        var date = now.getDate();
-        var hour = now.getHours();
-        var minute = now.getMinutes();
-        var second = now.getSeconds();
-        return year + "-" + month + "-" + date + " " + hour + ":" + minute + ":" + second;
-      }
-      return formatDate(date)
+      return this.TimeHelper.getFormatDate(nS)
     },
     handleTableChange(pagination, filters, sorter) {
       this.pagination = { ...pagination }
