@@ -219,7 +219,7 @@
     </a-modal>
     <pay-form
       ref="payForm"
-      :afterSubmit="getDataList"
+      :afterSubmit="()=>{this.getDataList();this.visiblePay=false}"
     ></pay-form>
   </a-card>
 </template>
