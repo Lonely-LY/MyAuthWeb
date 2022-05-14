@@ -217,7 +217,10 @@
         </a-form-model-item>
       </a-form-model>
     </a-modal>
-    <pay-form ref="payForm"></pay-form>
+    <pay-form
+      ref="payForm"
+      :afterSubmit="getDataList"
+    ></pay-form>
   </a-card>
 </template>
 
@@ -363,10 +366,6 @@ export default {
               this.$message.success("获取订单链接成功，即刻跳转")
               this.visiblePayInfo = true
               let payInfo = resJson.result
-              // let routeUrl = this.$router.resolve({
-              //   path: '/Soft/getUpdateLog',
-              //   query: {skey: skey}
-              // })
               this.$refs.payForm.openForm(payInfo)
               window.open(resJson.msg, '_blank')
               // this.visible = false

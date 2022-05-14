@@ -7,7 +7,7 @@
     @ok="getEpayOrder"
     ok-text="刷新"
     @cancel="()=>{this.visible=false}"
-    :afterClose="closeTimer"
+    :afterClose="afterClose"
   >
     <a-spin :spinning="confirmLoading">
       <a-form-model
@@ -124,8 +124,9 @@ export default {
       this.init()
       this.entity = entity
     },
-    closeTimer(){
+    afterClose(){
       clearInterval(this.timer);
+      this.afterSubmit()
     },
     handleSubmit() {
     },
@@ -136,6 +137,9 @@ export default {
           this.confirmLoading = false
           if(resJson.success){
             this.entity = resJson.result
+            if(resJson.result && resJson.result.status==1){
+              clearInterval(this.timer)
+            }
           }
           else{
             this.$message.error(resJson.msg)
