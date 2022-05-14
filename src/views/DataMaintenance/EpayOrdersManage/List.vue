@@ -194,15 +194,15 @@
         slot-scope="text"
       >
         <a-tag
-          color="#f50"
+          color="#66CC99"
           v-if="text=='alipay'"
         >支付宝</a-tag>
         <a-tag
-          color="#F4A460"
+          color="#66CC99"
           v-else-if="text=='qqpay'"
         >QQ钱包</a-tag>
         <a-tag
-          color="#F4A440"
+          color="#66CC99"
           v-else-if="text=='wxpay'"
         >微信支付</a-tag>
         <a-tag v-else>其他</a-tag>
