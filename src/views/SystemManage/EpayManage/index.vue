@@ -47,7 +47,7 @@
       </a-form-model-item>
       <a-form-model-item
         label="支付成功跳转地址"
-        prop="openApiKey"
+        prop="returnUrl"
       >
         <a-input
           v-model="entity.returnUrl"

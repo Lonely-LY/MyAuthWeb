@@ -255,6 +255,7 @@ const columns = [
 
 export default {
   mounted() {
+    this.getDataList()
   },
   data() {
     return {

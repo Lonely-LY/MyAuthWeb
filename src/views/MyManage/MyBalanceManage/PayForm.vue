@@ -32,10 +32,22 @@
             v-model="entity.outTradeNo"
           />
         </a-form-model-item>
+        <a-form-model-item label="易支付订单号">
+          <a-input
+            :disabled="true"
+            v-model="entity.tradeNo"
+          />
+        </a-form-model-item>
         <a-form-model-item label="创建订单时间">
           <a-input
             :disabled="true"
             v-model="entity.addtime"
+          />
+        </a-form-model-item>
+        <a-form-model-item label="完成订单时间">
+          <a-input
+            :disabled="true"
+            v-model="entity.endtime"
           />
         </a-form-model-item>
         <a-form-model-item label="商品名">
