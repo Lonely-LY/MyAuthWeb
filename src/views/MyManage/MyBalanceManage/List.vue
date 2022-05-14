@@ -200,7 +200,7 @@
         >
           <a-input-number
             :min="0"
-            :step="0.1"
+            :step="0.01"
             v-model="entityPay.money"
           />（人民币￥）
 

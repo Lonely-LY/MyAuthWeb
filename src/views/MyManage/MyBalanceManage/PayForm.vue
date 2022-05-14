@@ -5,7 +5,7 @@
     :visible="visible"
     :confirmLoading="confirmLoading"
     @ok="getEpayOrder"
-    okType="刷新"
+    ok-text="刷新"
     @cancel="()=>{this.visible=false}"
     :afterClose="closeTimer"
   >
@@ -18,7 +18,7 @@
         <a-form-model-item label="支付类型">
           <a-select
             v-model="entity.type"
-            allowClear
+            :disabled="true"
             placeholder="支付类型"
           >
             <a-select-option key="alipay">支付宝</a-select-option>
@@ -50,8 +50,11 @@
             v-model="entity.money"
           />
         </a-form-model-item>
-        <a-form-model-item  label="支付状态">
-          <a-select v-model="entity.status">
+        <a-form-model-item label="支付状态">
+          <a-select
+            v-model="entity.status"
+            :disabled="true"
+          >
             <a-select-option :key="1">支付成功</a-select-option>
             <a-select-option :key="0">未支付</a-select-option>
           </a-select>
@@ -116,8 +119,8 @@ export default {
     },
     getEpayOrder(){
       this.confirmLoading = true
-      if (entity.outTradeNo) {
-        this.$http.post('/myauth/web/getEpayOrder', { outTradeNo:outTradeNo }).then(resJson => {
+      if (this.entity.outTradeNo) {
+        this.$http.post('/myauth/web/getEpayOrder', { outTradeNo:this.entity.outTradeNo }).then(resJson => {
           this.confirmLoading = false
           if(resJson.success){
             this.entity = resJson.result
