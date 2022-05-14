@@ -69,6 +69,7 @@
 </template>
 
 <script>
+import ClipboardHelper from '@/utils/helper/ClipboardHelper'
 export default {
   props: {
     afterSubmit: {
@@ -150,8 +151,9 @@ export default {
             this.confirmLoading = false
 
             if (resJson.success) {
-              this.$message.success(resJson.msg)
+              this.$message.success(resJson.msg+"，新生成的卡密已复制进剪切板，注意覆盖以及使用！！！")
               this.afterSubmit()
+              ClipboardHelper.copyToClipboard(resJson.result.ckeyStr)
               this.visible = false
             } else {
               this.$message.error(resJson.msg)
