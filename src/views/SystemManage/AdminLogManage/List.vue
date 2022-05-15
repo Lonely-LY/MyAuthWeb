@@ -281,7 +281,7 @@ export default {
     handleTableChange(pagination, filters, sorter) {
       this.pagination = { ...pagination }
       this.filters = { ...filters }
-      this.sorter = { ...sorter }
+      this.sorter = { ...sorter.column?sorter:this.sorter }
       this.getDataList()
     },
     getDataList() {
@@ -291,10 +291,10 @@ export default {
         .post('/myauth/web/getAlogList', {
           pageIndex: this.pagination.current,
           pageSize: this.pagination.pageSize,
-          orders:{
+          orders:[{
             column: this.sorter.order ? this.sorter.field || 'id' : null,
             asc: this.sorter.order == "ascend" ? true : this.sorter.order=="descend" ? false : null
-          },
+          }],
           // ...this.filters
           ...this.queryParam
         })
