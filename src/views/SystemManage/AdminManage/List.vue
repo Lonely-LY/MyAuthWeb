@@ -291,7 +291,8 @@ export default {
         showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
       },
       filters: {},
-      sorter: { field: 'id', order: 'descend' },
+      sorter: { field: 'Id', order: 'descend' },
+      sorter0: { field: 'Id', order: 'descend' },
       loading: false,
       columns,
       queryParam: {},
@@ -319,7 +320,7 @@ export default {
     handleTableChange(pagination, filters, sorter) {
       this.pagination = { ...pagination }
       this.filters = { ...filters }
-      this.sorter = { ...sorter.column?sorter:this.sorter }
+      this.sorter = { ...sorter.column?sorter:this.sorter0 }
       this.getDataList()
     },
     getDataList() {
