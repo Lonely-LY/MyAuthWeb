@@ -59,88 +59,89 @@
               </a-select>
             </a-form-model-item>
           </a-col>
-          <a-col
-            :md="3"
-            :sm="24"
-          >
-            <a-tooltip>
-              <span slot="title">
-                yyyy-MM-dd hh:mm:ss时间字符串
-              </span>
+          <div v-if="expansion">
+            <a-col
+              :md="3"
+              :sm="24"
+            >
+              <a-tooltip>
+                <span slot="title">
+                  yyyy-MM-dd hh:mm:ss时间字符串
+                </span>
+                <a-form-model-item>
+                  <a-input
+                    v-model="queryParam.addtime"
+                    placeholder="创建订单时间"
+                  />
+                </a-form-model-item>
+              </a-tooltip>
+            </a-col>
+            <a-col
+              :md="3"
+              :sm="24"
+            >
+              <a-tooltip>
+                <span slot="title">
+                  yyyy-MM-dd hh:mm:ss时间字符串
+                </span>
+                <a-form-model-item>
+                  <a-input
+                    v-model="queryParam.endtime"
+                    placeholder="完成交易时间"
+                  />
+                </a-form-model-item>
+              </a-tooltip>
+            </a-col>
+            <a-col
+              :md="3"
+              :sm="24"
+            >
               <a-form-model-item>
                 <a-input
-                  v-model="queryParam.addtime"
-                  placeholder="创建订单时间"
+                  v-model="queryParam.name"
+                  placeholder="商品名称"
                 />
               </a-form-model-item>
-            </a-tooltip>
-          </a-col>
-          <a-col
-            :md="3"
-            :sm="24"
-          >
-            <a-tooltip>
-              <span slot="title">
-                yyyy-MM-dd hh:mm:ss时间字符串
-              </span>
+            </a-col>
+            <a-col
+              :md="3"
+              :sm="24"
+            >
               <a-form-model-item>
                 <a-input
-                  v-model="queryParam.endtime"
-                  placeholder="完成交易时间"
+                  v-model="queryParam.money"
+                  placeholder="商品金额"
                 />
               </a-form-model-item>
-            </a-tooltip>
-          </a-col>
-          <a-col
-            :md="3"
-            :sm="24"
-          >
-            <a-form-model-item>
-              <a-input
-                v-model="queryParam.name"
-                placeholder="商品名称"
-              />
-            </a-form-model-item>
-          </a-col>
-          <a-col
-            :md="3"
-            :sm="24"
-          >
-            <a-form-model-item>
-              <a-input
-                v-model="queryParam.money"
-                placeholder="商品金额"
-              />
-            </a-form-model-item>
-          </a-col>
-          <a-col
-            :md="3"
-            :sm="24"
-          >
-            <a-form-model-item>
-              <a-select
-                v-model="queryParam.status"
-                allowClear
-                placeholder="支付状态"
-              >
-                <a-select-option :key="1">支付成功</a-select-option>
-                <a-select-option :key="0">未支付</a-select-option>
-              </a-select>
-            </a-form-model-item>
-          </a-col>
+            </a-col>
+            <a-col
+              :md="3"
+              :sm="24"
+            >
+              <a-form-model-item>
+                <a-select
+                  v-model="queryParam.status"
+                  allowClear
+                  placeholder="支付状态"
+                >
+                  <a-select-option :key="1">支付成功</a-select-option>
+                  <a-select-option :key="0">未支付</a-select-option>
+                </a-select>
+              </a-form-model-item>
+            </a-col>
 
-          <a-col
-            :md="3"
-            :sm="24"
-          >
-            <a-form-model-item>
-              <a-input
-                v-model="queryParam.fromAdminId"
-                placeholder="创建订单管理员Id"
-              />
-            </a-form-model-item>
-          </a-col>
-
+            <a-col
+              :md="3"
+              :sm="24"
+            >
+              <a-form-model-item>
+                <a-input
+                  v-model="queryParam.fromAdminId"
+                  placeholder="创建订单管理员Id"
+                />
+              </a-form-model-item>
+            </a-col>
+          </div>
           <a-col
             :md="4"
             :sm="24"
@@ -153,6 +154,14 @@
               style="margin-left: 8px"
               @click="() => (queryParam = {})"
             >重置</a-button>
+            <div
+              style="display:inline;margin-left:15px;"
+              @click="expansionX"
+            >
+              <a>
+                <a-icon :type="iconType" />{{expansion ? "收起" : "展开"}}
+              </a>
+            </div>
           </a-col>
         </a-row>
       </a-form>
@@ -278,6 +287,9 @@ export default {
       softListEx:[],
       storageTypeListEx:[],
 
+      iconType:"down",
+      expansion:false,
+
       softId:"",
       behaviorType:1,
 
@@ -286,6 +298,13 @@ export default {
     }
   },
   methods: {
+    expansionX(){
+      this.expansion = !this.expansion
+      if(this.iconType=='down'){
+        this.iconType='up'
+        }
+      else if(this.iconType=='up')this.iconType='down'
+    },
     getFormatDate(nS) {    
       return this.TimeHelper.getFormatDate(nS)
     },
