@@ -248,7 +248,7 @@ export default {
     handleTableChange(pagination, filters, sorter) {
       this.pagination = { ...pagination }
       this.filters = { ...filters }
-      this.sorter = { ...sorter.column?sorter:this.sorter }
+      this.sorter = { ...sorter.column?sorter:this.sorter0 }
       this.getDataList()
     },
     getDataList() {
