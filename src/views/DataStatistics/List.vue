@@ -317,7 +317,8 @@ export default {
       },
       filters: {},
       filters2: {},
-      sorter: { field: 'id', order: 'descend' },
+      sorter: { field: 'Id', order: 'descend' },
+      sorter0: { field: 'Id', order: 'descend' },
       sorter2: { field: 'id', order: 'descend' },
       loading: false,
       loading2: false,
@@ -368,7 +369,7 @@ export default {
     handleTableChange(pagination, filters, sorter) {
       this.pagination = { ...pagination }
       this.filters = { ...filters }
-      this.sorter = { ...sorter.column?sorter:this.sorter }
+      this.sorter = { ...sorter.column?sorter:this.sorter0 }
       this.getDataRanking()
     },
      handleTableChange2(pagination, filters, sorter) {

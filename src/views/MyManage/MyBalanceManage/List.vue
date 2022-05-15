@@ -206,6 +206,7 @@ export default {
       },
       filters: {},
       sorter: { field: 'Id', order: 'descend' },
+      sorter0: { field: 'Id', order: 'descend' },
       loading: false,
       columns,
       queryParam: {},
@@ -233,7 +234,7 @@ export default {
     handleTableChange(pagination, filters, sorter) {
       this.pagination = { ...pagination }
       this.filters = { ...filters }
-      this.sorter = { ...sorter.column?sorter:this.sorter }
+      this.sorter = { ...sorter.column?sorter:this.sorter0 }
       this.getDataList()
     },
     getDataList() {
