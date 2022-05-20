@@ -69,6 +69,7 @@
       <a-card
         v-if="data.user"
         title="用户信息"
+        style="margin-top:5px"
       >
         <a-form
           ref="form2"
@@ -119,7 +120,10 @@
               disabled
             />
           </a-form-item>
-          <a-form-item label="点数">
+          <a-form-item
+            v-if="entity.type==1"
+            label="点数"
+          >
             <a-input
               v-model="data.point"
               autocomplete="off"
