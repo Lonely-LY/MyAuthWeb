@@ -55,13 +55,16 @@
               ></ChangeQQForm>
             </a-menu-item>
             <a-menu-divider />
-            <a-menu-item key="3">
+            <a-menu-item
+              key="3"
+              v-if="op.user!='admin'"
+            >
               <a href="javascript:;">
                 <a-icon type="money-collect" />
                 <span>余额：{{ op.money }}￥</span>
               </a>
             </a-menu-item>
-            <a-menu-divider />
+            <a-menu-divider v-if="op.user!='admin'" />
 
             <a-menu-item key="2">
               <a href="javascript:;">
