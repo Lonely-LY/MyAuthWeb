@@ -8,7 +8,7 @@
         <div class="header">
           <a href="/">
             <img
-              src="@/assets/logo.svg"
+              src="/logo.png"
               class="logo"
               alt="logo"
             />
