@@ -6,6 +6,20 @@
     >
       <a-button
         type="primary"
+        icon="minus"
+        @click="handleOpenSendMail(selectedRowKeys)"
+        :disabled="!hasSelected()"
+        :loading="loading"
+      >启用通知</a-button>
+      <a-button
+        type="primary"
+        icon="minus"
+        @click="handleTurnOffSend(selectedRowKeys)"
+        :disabled="!hasSelected()"
+        :loading="loading"
+      >关闭通知</a-button>
+      <a-button
+        type="primary"
         icon="redo"
         @click="getDataList()"
       >刷新</a-button>
@@ -112,6 +126,7 @@
       :dataSource="data"
       :pagination="pagination"
       :loading="loading"
+      :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }"
       @change="handleTableChange"
       :bordered="true"
       :scroll="{x:2000}"
@@ -156,6 +171,22 @@
         slot-scope="text, record"
       >
         <template>
+          <a
+            v-if="record.sendSwitch==0"
+            @click="handleOpenSendMail([record.id])"
+          >启用通知</a>
+          <a-divider
+            v-if="record.sendSwitch==0"
+            type="vertical"
+          />
+          <a
+            v-if="record.sendSwitch==1"
+            @click="handleTurnOffSend([record.id])"
+          >关闭通知</a>
+          <a-divider
+            v-if="record.sendSwitch==1"
+            type="vertical"
+          />
           <a @click="handleEdit(record.id)">编辑</a>
           <!-- <a-divider type="vertical" />
           <a @click="handleBehavior(record.id)">奖惩</a>
@@ -252,6 +283,8 @@ export default {
       columns,
       queryParam: {},
       visible: false,
+      selectedRowKeys: [],
+      selectedRows:[],
       rules: {
         sendMail: [{ required: true, message: '必填' }],
         theme: [{ required: true, message: '必填' }],
@@ -313,6 +346,13 @@ export default {
           }
         })
     },
+    onSelectChange(selectedRowKeys, selectedRows) {
+      this.selectedRowKeys = selectedRowKeys
+      this.selectedRows = selectedRows
+    },
+    hasSelected() {
+      return this.selectedRowKeys.length > 0
+    },
     hanldleAdd() {
       this.behaviorType = 1
       // this.$refs.editForm.openForm(null,  "新增邮件配置")
@@ -359,6 +399,64 @@ export default {
             this.$message.error(resJson.msg)
           }
         })
+    },
+    handleOpenSendMail(ids) {
+      var thisObj = this
+      //序列拼接ids（,）
+      let idsStr = ""
+      ids.forEach(id => {
+        idsStr += (id + ',')
+      });
+      this.$confirm({
+        title: '确认启用吗?',
+        onOk() {
+          return new Promise((resolve, reject) => {
+            thisObj.submitOpenSendMail(idsStr, resolve, reject)
+          }).catch(() => console.log('Oops errors!'))
+        }
+      })
+    },
+    submitOpenSendMail(ids, resolve, reject) {
+      this.$http.post('/myauth/web/openSendMail', {ids:ids}).then(resJson => {
+        resolve()
+
+        if (resJson.success) {
+          this.$message.success(resJson.msg)
+
+          this.getDataList()
+        } else {
+          this.$message.error(resJson.msg)
+        }
+      })
+    },
+    handleTurnOffSend(ids) {
+      var thisObj = this
+      //序列拼接ids（,）
+      let idsStr = ""
+      ids.forEach(id => {
+        idsStr += (id + ',')
+      });
+      this.$confirm({
+        title: '确认关闭吗?',
+        onOk() {
+          return new Promise((resolve, reject) => {
+            thisObj.submitTurnOffSend(idsStr, resolve, reject)
+          }).catch(() => console.log('Oops errors!'))
+        }
+      })
+    },
+    submitTurnOffSend(ids, resolve, reject) {
+      this.$http.post('/myauth/web/turnOffSend', {ids:ids}).then(resJson => {
+        resolve()
+
+        if (resJson.success) {
+          this.$message.success(resJson.msg)
+
+          this.getDataList()
+        } else {
+          this.$message.error(resJson.msg)
+        }
+      })
     },
     filterOption(input, option) {
       return (
