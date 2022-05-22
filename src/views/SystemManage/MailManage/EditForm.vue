@@ -55,7 +55,8 @@
           label="发送模板"
           prop="sendTemplates"
         >
-          <a-input
+          <a-textarea
+            :rows="10"
             v-model="entity.sendTemplates"
             autocomplete="off"
           />
@@ -107,12 +108,25 @@ export default {
         this.$refs['form'].clearValidate()
       })
     },
+    formatXML (xml, tab) {
+    var formatted = '', indent = '';
+    tab = tab || '    ';
+    xml.split(/>\s*</).forEach(function (node) {
+        if (node.match(/^\/\w/)) indent = indent.substring(tab.length);
+        formatted += indent + '<' + node + '>\r\n';
+        if (node.match(/^<?\w[^>]*[^\/]$/)) indent += tab;
+    });
+    return formatted.substring(1, formatted.length - 3);
+    },
     openForm(id,  title) {
       this.init()
       if (id) {
         this.$http.post('/myauth/web/getMailSend', { id:id }).then(resJson => {
           if(resJson.success){
             this.entity = resJson.result
+            if(this.entity.sendTemplates){
+              this.entity.sendTemplates = this.formatXML(this.entity.sendTemplates)
+            }
           }
           else{
             this.$message.error(resJson.msg)
