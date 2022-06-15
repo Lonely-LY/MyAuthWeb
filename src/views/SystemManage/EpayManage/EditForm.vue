@@ -61,6 +61,7 @@
               :rows="4"
               v-model="entity.config"
               autocomplete="off"
+              :disabled="true"
             />
             <a-button @click="getConfigList">使用参数编辑器配置</a-button>
           </a-form-model-item>

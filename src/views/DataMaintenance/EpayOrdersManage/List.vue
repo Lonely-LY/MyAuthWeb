@@ -253,7 +253,7 @@ const columns = [
   { title: '易支付订单号', align:'center', dataIndex: 'tradeNo', width: '8%' },
   { title: '商户订单号', align:'center', dataIndex: 'outTradeNo', width: '8%' },
   { title: '商品名称', align:'center', sorter: true, dataIndex: 'name', width: '8%' },
-  { title: '支付类型', align:'center', dataIndex: 'type', width: '8%' , scopedSlots: { customRender: 'type' } },
+  { title: '支付类型', align:'center', dataIndex: 'type', width: '8%' },
   { title: '创建订单时间', align:'center', sorter: true, dataIndex: 'addtime', width: '8%' },
   { title: '完成交易时间', align:'center', sorter: true, dataIndex: 'endtime', width: '8%' },
   { title: '商品金额', align:'center', sorter: true, dataIndex: 'money', width: '8%' },
