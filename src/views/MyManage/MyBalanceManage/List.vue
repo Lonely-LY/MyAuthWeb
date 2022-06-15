@@ -195,6 +195,35 @@
         v-bind="layout"
       >
         <a-form-model-item
+          label="通道"
+          prop="id"
+        >
+          <a-select
+            v-model="entityPay.payId"
+            allowClear
+            showSearch
+            :filterOption="filterOption"
+            placeholder="支付类型"
+            @change="changeType"
+          >
+            <a-select-option
+              v-for="item in payTypeList"
+              :key="item.id"
+            >{{item.content}}</a-select-option>
+          </a-select>
+        </a-form-model-item>
+        <a-form-model-item
+          label="通道名"
+          prop="payDriver"
+        >
+          <a-input
+            :disabled="true"
+            v-model="entityPay.payDriver"
+            autocomplete="off"
+          >
+          </a-input>
+        </a-form-model-item>
+        <a-form-model-item
           label="充值金额"
           prop="money"
         >
@@ -203,17 +232,6 @@
             :step="0.01"
             v-model="entityPay.money"
           />（人民币￥）
-
-        </a-form-model-item>
-        <a-form-model-item
-          label="支付类型"
-          prop="type"
-        >
-          <a-select v-model="entityPay.type">
-            <a-select-option key="alipay">支付宝</a-select-option>
-            <a-select-option key="qqpay">QQ钱包</a-select-option>
-            <a-select-option key="wxpay">微信支付</a-select-option>
-          </a-select>
         </a-form-model-item>
       </a-form-model>
     </a-modal>
@@ -281,6 +299,7 @@ export default {
       },
       confirmLoading:false,
       confirmLoadingPay:false,
+      payTypeList:[]
     }
   },
   methods: {
@@ -348,9 +367,28 @@ export default {
         }
       })
     },
+    changeType(key){
+      this.entityPay.payDriver = this.payTypeList.find(x=>x.id==key)["driver"]
+    },
+    getPayTypeList(){
+      this.loading = true
+      this.$http
+        .get('/myauth/web/getAllPayType')
+        .then(resJson => {
+          this.loading = false
+          if(resJson.success){
+            let result = resJson.result
+            this.payTypeList = result
+          }
+          else{
+            this.$message.error(resJson.msg)
+          }
+        })
+    },
     addPay(){
       this.visiblePay = true
       this.entityPay = {}
+      this.getPayTypeList()
     },
     handlePaySubmit(){
       this.$refs['formPay'].validate(valid => {
@@ -376,6 +414,11 @@ export default {
           })
         }
       })
+    },
+    filterOption(input, option) {
+      return (
+        option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
+      );
     }
   }
 }
