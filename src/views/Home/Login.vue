@@ -90,7 +90,7 @@
               </a-button><br />
               <a-button
                 type="link"
-                icon="search"
+                icon="edit"
                 @click="hanldleUserSearch"
               >
                 信息查询
@@ -108,6 +108,20 @@
                 @click="hanldleStorage"
               >
                 查询额外存储信息
+              </a-button><br />
+              <a-button
+                type="link"
+                icon="edit"
+                @click="hanldleSelfPassCard"
+              >
+                自助使用卡密
+              </a-button><br />
+              <a-button
+                type="link"
+                icon="edit"
+                @click="hanldleSelfUnbind"
+              >
+                自助解绑
               </a-button>
             </div>
             <a-button
@@ -122,6 +136,8 @@
       <regist-user ref="register"></regist-user>
       <user-info-search ref="userSearch"></user-info-search>
       <storage-search ref="storageSearch"></storage-search>
+      <self-pass-card ref="selfPassCard"></self-pass-card>
+      <self-pass-card ref="selfUnbind"></self-pass-card>
     </a-spin>
   </div>
 </template>
@@ -132,13 +148,16 @@ import ChangeUser from '@/views/Home/ChangeUser'
 import RegistUser from '@/views/Home/RegistUser'
 import UserInfoSearch from '@/views/Home/UserInfoSearch'
 import StorageSearch from '@/views/Home/StorageSearch'
-
+import SelfPassCard from '@/views/Home/SelfPassCard'
+import SelfUnbind from '@/views/Home/SelfUnbind'
 export default {
   components:{
     ChangeUser,
     RegistUser,
     UserInfoSearch,
-    StorageSearch
+    StorageSearch,
+    SelfPassCard,
+    SelfUnbind
   },
   data() {
     return {
@@ -170,6 +189,12 @@ export default {
     },
     hanldleStorage(){
       this.$refs.storageSearch.openForm()
+    },
+    hanldleSelfPassCard(){
+      this.$refs.selfPassCard.openForm()
+    },
+    hanldleSelfUnbind(){
+      this.$refs.selfUnbind.openForm()
     },
     handleSubmit(e) {
       e.preventDefault()
