@@ -209,12 +209,13 @@
             <a-select-option
               v-for="item in payTypeList"
               :key="item.id"
-            >{{item.content}}</a-select-option>
+            >{{item.name}}</a-select-option>
           </a-select>
         </a-form-model-item>
         <a-form-model-item
           label="通道名"
           prop="payDriver"
+          hidden="true"
         >
           <a-input
             :disabled="true"
