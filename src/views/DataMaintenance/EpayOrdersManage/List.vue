@@ -28,7 +28,7 @@
             <a-form-model-item label="条件查询">
               <a-input
                 v-model="queryParam.tradeNo"
-                placeholder="易支付订单号"
+                placeholder="支付平台订单号"
               />
             </a-form-model-item>
           </a-col>
@@ -250,7 +250,7 @@
 <script>
 
 const columns = [
-  { title: '易支付订单号', align:'center', dataIndex: 'tradeNo', width: '8%' },
+  { title: '支付平台订单号', align:'center', dataIndex: 'tradeNo', width: '8%' },
   { title: '商户订单号', align:'center', dataIndex: 'outTradeNo', width: '8%' },
   { title: '商品名称', align:'center', sorter: true, dataIndex: 'name', width: '8%' },
   { title: '支付类型', align:'center', dataIndex: 'type', width: '8%' },
