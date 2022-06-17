@@ -13,6 +13,11 @@
         type="primary"
         @click="userAgencyPassCard()"
       >使用代理余额卡密</a-button>
+      <a-button
+        type="primary"
+        icon="plus"
+        @click="addPay()"
+      >充值</a-button>
     </div>
 
     <div class="table-page-search-wrapper">
@@ -64,6 +69,7 @@
                 <a-select-option key="生成卡密">生成卡密</a-select-option>
                 <a-select-option key="添加授权">添加授权</a-select-option>
                 <a-select-option key="使用卡密">使用卡密</a-select-option>
+                <a-select-option key="后台充值">后台充值</a-select-option>
               </a-select>
             </a-form-model-item>
           </a-col>
@@ -76,7 +82,7 @@
               <a-input-number
                 v-model="queryParam.addTime"
                 placeholder="变动时间戳"
-                style="width:150px;"
+                style="width:130px;"
               />
             </a-form-model-item>
           </a-col>
@@ -174,10 +180,70 @@
         </a-form-model-item>
       </a-form-model>
     </a-modal>
+    <a-modal
+      title="充值"
+      width="40%"
+      :visible="visiblePay"
+      :confirmLoading="confirmLoadingPay"
+      @ok="handlePaySubmit"
+      @cancel="()=>{this.visiblePay=false}"
+    >
+      <a-form-model
+        ref="formPay"
+        :model="entityPay"
+        :rules="rulesPay"
+        v-bind="layout"
+      >
+        <a-form-model-item
+          label="通道"
+          prop="id"
+        >
+          <a-select
+            v-model="entityPay.payId"
+            allowClear
+            showSearch
+            :filterOption="filterOption"
+            placeholder="支付类型"
+            @change="changeType"
+          >
+            <a-select-option
+              v-for="item in payTypeList"
+              :key="item.id"
+            >{{item.content}}</a-select-option>
+          </a-select>
+        </a-form-model-item>
+        <a-form-model-item
+          label="通道名"
+          prop="payDriver"
+        >
+          <a-input
+            :disabled="true"
+            v-model="entityPay.payDriver"
+            autocomplete="off"
+          >
+          </a-input>
+        </a-form-model-item>
+        <a-form-model-item
+          label="充值金额"
+          prop="money"
+        >
+          <a-input-number
+            :min="0"
+            :step="0.01"
+            v-model="entityPay.money"
+          />（人民币￥）
+        </a-form-model-item>
+      </a-form-model>
+    </a-modal>
+    <pay-form
+      ref="payForm"
+      :afterSubmit="()=>{this.getDataList();this.visiblePay=false}"
+    ></pay-form>
   </a-card>
 </template>
 
 <script>
+import PayForm from '@/views/MyManage/MyBalanceManage/PayForm'
 const columns = [
   { title: '类型', align:'center', dataIndex: 'type', width: '8%' },
   { title: '变动时间', align:'center', dataIndex: 'addTime', width: '8%', scopedSlots: { customRender: 'time' } },
@@ -188,6 +254,9 @@ const columns = [
 ]
 
 export default {
+  components:{
+    PayForm
+  },
   mounted() {
     this.getDataList()
   },
@@ -208,20 +277,29 @@ export default {
       columns,
       queryParam: {},
       visible: false,
+      visiblePay: false,
 
       getSubStr:(str,length=20)=>{
         return str==null? "" : str.length<20 ? str : str.substr(0, length)+"…"
       },
 
       entity: {},
+      entityPay: {},
+      payInfo:{},
       rules: {
         ckey: [{ required: true, message: '必填' }]
+      },
+      rulesPay: {
+        money: [{ required: true, message: '必填' }],
+        type: [{ required: true, message: '必填' }]
       },
       layout: {
         labelCol: { span: 5 },
         wrapperCol: { span: 18 }
       },
       confirmLoading:false,
+      confirmLoadingPay:false,
+      payTypeList:[]
     }
   },
   methods: {
@@ -288,6 +366,59 @@ export default {
           })
         }
       })
+    },
+    changeType(key){
+      this.entityPay.payDriver = this.payTypeList.find(x=>x.id==key)["driver"]
+    },
+    getPayTypeList(){
+      this.loading = true
+      this.$http
+        .get('/myauth/web/getAllPayType')
+        .then(resJson => {
+          this.loading = false
+          if(resJson.success){
+            let result = resJson.result
+            this.payTypeList = result
+          }
+          else{
+            this.$message.error(resJson.msg)
+          }
+        })
+    },
+    addPay(){
+      this.visiblePay = true
+      this.entityPay = {}
+      this.getPayTypeList()
+    },
+    handlePaySubmit(){
+      this.$refs['formPay'].validate(valid => {
+        if (!valid) {
+          return
+        }
+        let url = "/myauth/web/depositMoneyLink"
+        this.confirmLoading = true
+        if(url){
+          this.$http.post(url, this.entityPay).then(resJson => {
+            this.confirmLoading = false
+
+            if (resJson.success) {
+              this.$message.success("获取订单链接成功，即刻跳转")
+              this.visiblePayInfo = true
+              let payInfo = resJson.result
+              this.$refs.payForm.openForm(payInfo)
+              window.open(resJson.msg, '_blank')
+              // this.visible = false
+            } else {
+              this.$message.error(resJson.msg)
+            }
+          })
+        }
+      })
+    },
+    filterOption(input, option) {
+      return (
+        option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
+      );
     }
   }
 }
