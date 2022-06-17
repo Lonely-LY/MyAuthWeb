@@ -34,10 +34,36 @@
           label="秒数"
           prop="seconds"
         >
-          <a-input-number
-            v-model="entity.seconds"
-            :min="-1"
-          />
+          <a-input-group compact>
+            <a-input-number
+              v-model="entity.seconds"
+              :min="-1"
+            />
+            <div style="margin:5px">快捷选择：</div>
+
+            <a-input-number
+              v-model="timeValue"
+              :min="0"
+            />
+            <a-select
+              allowClear
+              v-model="timeType"
+              style="width:80px"
+            >
+              <a-select-option :key="1">分钟</a-select-option>
+              <a-select-option :key="2">小时</a-select-option>
+              <a-select-option :key="3">天</a-select-option>
+              <a-select-option :key="4">周</a-select-option>
+              <a-select-option :key="5">月(30天)</a-select-option>
+              <a-select-option :key="6">年(365天)</a-select-option>
+              <a-select-option :key="-1">永久</a-select-option>
+            </a-select>
+            <a-button
+              type="primary"
+              style="margin-left:5px"
+              @click="creatTimesapn"
+            >生成</a-button>
+          </a-input-group>
         </a-form-model-item>
         <a-form-model-item
           label="点数"
@@ -98,7 +124,9 @@ export default {
       },
       softListEx:[],
       title:"编辑卡密",
-      softId:null
+      softId:null,
+      timeValue:0,
+      timeType:3
     }
   },
   mounted(){
@@ -180,6 +208,20 @@ export default {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
       );
+    },
+    creatTimesapn(){
+      switch(this.timeType){
+        case -1:this.entity.seconds=-1; break;
+        case 1:this.entity.seconds=this.timeValue*60; break;
+        case 2:this.entity.seconds=this.timeValue*60*60;break;
+        case 3:this.entity.seconds=this.timeValue*60*60*24;break;
+        case 4:this.entity.seconds=this.timeValue*60*60*24*7;break;
+        case 5:this.entity.seconds=this.timeValue*60*60*24*30;break;
+        case 6:this.entity.seconds=this.timeValue*60*60*24*365;break;
+        default:break;
+      }
+      this.entity = {...this.entity}
+      
     }
   }
 }
