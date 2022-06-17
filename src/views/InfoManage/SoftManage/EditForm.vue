@@ -96,7 +96,17 @@
         >
           <a-input-number
             v-model="entity.heartTime"
-            :min="200"
+            :min="180"
+          />
+        </a-form-model-item>
+        <a-form-model-item
+          label="sign有效时间(S)"
+          prop="signTime"
+          extra="客户端与服务端的误差时间允许值"
+        >
+          <a-input-number
+            v-model="entity.signTime"
+            :min="30"
           />
         </a-form-model-item>
       </a-form-model>
@@ -139,6 +149,7 @@ export default {
         bindDeviceCode: [{ required: true, message: '必填' }],
         // multipleLogin: [{ required: true, message: '必填' }],
         heartTime: [{ required: true, message: '必填' }],
+        signTime: [{ required: true, message: '必填' }],
         register: [{ required: true, message: '必填' }],
       },
       title:"编辑软件"
