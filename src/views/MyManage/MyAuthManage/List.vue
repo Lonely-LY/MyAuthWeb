@@ -195,6 +195,21 @@
       </span>
 
       <span
+        slot="online"
+        slot-scope="text"
+      >
+        <a-tag
+          color="#cccccc"
+          v-if="text==0"
+        >离线</a-tag>
+        <a-tag
+          color="#008000"
+          v-else-if="text==1"
+        >在线</a-tag>
+        <a-tag v-else>未知</a-tag>
+      </span>
+      
+      <span
         slot="time"
         slot-scope="text"
       >
@@ -242,6 +257,7 @@ const columns = [
   { title: '登录设备信息', align:'center', dataIndex: 'deviceInfo', width: '10%' },
   { title: '登录设备机器码', align:'center', dataIndex: 'deviceCode', width: '10%' },
   { title: '卡密', align:'center', dataIndex: 'ckey', width: '8%', scopedSlots: { customRender: 'longText' } },
+  { title: '在线状态', align:'center', dataIndex: 'onlineType', width: '8%', scopedSlots: { customRender: 'online' } },
   { title: '备注', align:'center', dataIndex: 'remark', width: '15%', scopedSlots: { customRender: 'longText' } },
 ]
 
