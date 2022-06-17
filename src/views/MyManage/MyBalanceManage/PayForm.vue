@@ -16,15 +16,10 @@
         v-bind="layout"
       >
         <a-form-model-item label="支付类型">
-          <a-select
-            v-model="entity.type"
+          <a-input
             :disabled="true"
-            placeholder="支付类型"
-          >
-            <a-select-option key="alipay">支付宝</a-select-option>
-            <a-select-option key="qqpay">QQ钱包</a-select-option>
-            <a-select-option key="wxpay">微信支付</a-select-option>
-          </a-select>
+            v-model="entity.type"
+          />
         </a-form-model-item>
         <a-form-model-item label="商户订单号">
           <a-input
