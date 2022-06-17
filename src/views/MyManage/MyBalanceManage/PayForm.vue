@@ -32,7 +32,7 @@
             v-model="entity.outTradeNo"
           />
         </a-form-model-item>
-        <a-form-model-item label="易支付订单号">
+        <a-form-model-item label="支付订单号">
           <a-input
             :disabled="true"
             v-model="entity.tradeNo"
