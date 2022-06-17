@@ -137,7 +137,7 @@
       <user-info-search ref="userSearch"></user-info-search>
       <storage-search ref="storageSearch"></storage-search>
       <self-pass-card ref="selfPassCard"></self-pass-card>
-      <self-pass-card ref="selfUnbind"></self-pass-card>
+      <self-Unbind ref="selfUnbind"></self-Unbind>
     </a-spin>
   </div>
 </template>
