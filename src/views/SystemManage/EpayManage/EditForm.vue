@@ -38,7 +38,7 @@
             label="通道排序"
             prop="sort"
           >
-            <a-input
+            <a-input-number
               v-model="entity.sort"
               placeholder="越小越靠前"
               autocomplete="off"
@@ -134,6 +134,7 @@ export default {
         driver: [{ required: true, message: '必填' }],
         sort: [{ required: true, message: '必填' }],
         name: [{ required: true, message: '必填' }],
+        content: [{ required: true, message: '必填' }],
         config: [{ required: true, message: '必填' }],
         enabled: [{ required: true, message: '必填' }],
       },
