@@ -195,6 +195,17 @@
       </span>
 
       <span
+        slot="timeOut"
+        slot-scope="text"
+      >
+        <a-tag
+          color="#C0C0C0"
+          v-if="isExpired(text)"
+        >已到期<br>({{getFormatDate(text)}})</a-tag>
+        <span v-else>{{getFormatDate(text)}}</span>
+      </span>
+
+      <span
         slot="online"
         slot-scope="text"
       >
@@ -250,10 +261,10 @@ const columns = [
   { title: '最后登录IP', align:'center', dataIndex: 'lastIp', width: '10%', scopedSlots: { customRender: 'longText' } },
   { title: '最后登录时间', align:'center', dataIndex: 'lastTime', width: '8%', scopedSlots: { customRender: 'time' } },
   { title: '注册时间', align:'center', dataIndex: 'regTime', width: '8%', scopedSlots: { customRender: 'time' } },
-  { title: '授权到期时间', align:'center', dataIndex: 'authTime', width: '8%', scopedSlots: { customRender: 'time' } },
-  { title: '软件Key', align:'center', dataIndex: 'fromSoftKey', width: '10%', scopedSlots: { customRender: 'longText' } },
-  { title: '软件版本Key', align:'center', dataIndex: 'fromVerKey', width: '10%', scopedSlots: { customRender: 'longText' } },
-  { title: 'Token', align:'center', dataIndex: 'token', width: '10%', scopedSlots: { customRender: 'longText' } },
+  { title: '授权到期时间', align:'center', dataIndex: 'authTime', width: 150, scopedSlots: { customRender: 'timeOut' } },
+  // { title: '软件Key', align:'center', dataIndex: 'fromSoftKey', width: '10%', scopedSlots: { customRender: 'longText' } },
+  // { title: '软件版本Key', align:'center', dataIndex: 'fromVerKey', width: '10%', scopedSlots: { customRender: 'longText' } },
+  // { title: 'Token', align:'center', dataIndex: 'token', width: '10%', scopedSlots: { customRender: 'longText' } },
   { title: '登录设备信息', align:'center', dataIndex: 'deviceInfo', width: '10%' },
   { title: '登录设备机器码', align:'center', dataIndex: 'deviceCode', width: '10%' },
   { title: '卡密', align:'center', dataIndex: 'ckey', width: '8%', scopedSlots: { customRender: 'longText' } },
@@ -294,6 +305,13 @@ export default {
     }
   },
   methods: {
+    isExpired(_authTime){
+      var nowTimestamp = this.$moment().unix()
+      if(_authTime < nowTimestamp){
+        return true
+      }
+      return false
+    },
     expansionX(){
       this.expansion = !this.expansion
       if(this.iconType=='down'){
