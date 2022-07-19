@@ -307,7 +307,7 @@ export default {
   methods: {
     isExpired(_authTime){
       var nowTimestamp = this.$moment().unix()
-      if(_authTime < nowTimestamp){
+      if(_authTime < nowTimestamp && _authTime != -1){
         return true
       }
       return false
