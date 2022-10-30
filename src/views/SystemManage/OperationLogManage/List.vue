@@ -209,6 +209,12 @@ export default {
     getFormatDate(nS) {    
       return this.TimeHelper.getFormatDate(nS)
     },
+    handleTableChange(pagination, filters, sorter) {
+      this.pagination = { ...pagination }
+      this.filters = { ...filters }
+      this.sorter = { ...sorter.column?sorter:this.sorter0 }
+      this.getDataList()
+    },
     getDataList() {
       this.selectedRowKeys = []
       this.loading = true
