@@ -77,7 +77,6 @@
                 <a-select-option key="生成卡密">生成卡密</a-select-option>
                 <a-select-option key="添加授权">添加授权</a-select-option>
                 <a-select-option key="使用卡密">使用卡密</a-select-option>
-                <a-select-option key="后台充值">后台充值</a-select-option>
               </a-select>
             </a-form-model-item>
           </a-col>

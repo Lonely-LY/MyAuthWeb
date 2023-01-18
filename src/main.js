@@ -29,10 +29,37 @@ Vue.config.productionTip = false
 Vue.use(AxiosPlugin)
 Vue.use(operatorPlugin)
 Vue.prototype.TimeHelper = TimeHelper
+import axios from 'axios'
+
+Vue.directive('title', {
+  inserted: function (el, binding) {
+    document.title = el.dataset.title
+  }
+})
+
+function getServerConfig() {
+  return new Promise((resolve, reject) => {
+    axios.get('./serverConfig.json').then(data => {
+      localStorage.setItem('serverConfig', JSON.stringify(data.data))//将数据挂到缓存使用
+      resolve();
+    }).catch(error => {
+      console.log(error);
+      reject(error)
+    })
+  })
+}
+
+async function init() {
+  await getServerConfig();
+}
 
 new Vue({
   router,
   store,
-  created: bootstrap,
-  render: h => h(App)
+  // created: bootstrap,
+  render: h => h(App),
+  created() {
+    init()
+    bootstrap()
+  }
 }).$mount('#app')
