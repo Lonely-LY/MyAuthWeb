@@ -266,8 +266,8 @@
         >离线</a-tag>
         <a-tag
           color="#008000"
-          v-else-if="text==1"
-        >在线</a-tag>
+          v-else-if="text > 0"
+        >在线:{{text}}</a-tag>
         <a-tag v-else>未知</a-tag>
       </span>
       <span

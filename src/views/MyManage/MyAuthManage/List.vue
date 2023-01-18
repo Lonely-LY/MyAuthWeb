@@ -15,10 +15,27 @@
       <a-form layout="inline">
         <a-row :gutter="10">
           <a-col
+            :md="2"
+            :sm="24"
+          >
+            <a-form-model-item>
+              <a-select
+                v-model="queryParam.fromSoftId"
+                allowClear
+                placeholder="软件"
+              >
+              <a-select-option
+                v-for="item in mySoftListEx"
+                :key="item.id"
+              >{{item.name}}</a-select-option>
+              </a-select>
+            </a-form-model-item>
+          </a-col>
+          <a-col
             :md="4"
             :sm="24"
           >
-            <a-form-model-item label="查询条件：">
+            <a-form-model-item>
               <a-input
                 v-model="queryParam.user"
                 placeholder="账号"
@@ -215,8 +232,8 @@
         >离线</a-tag>
         <a-tag
           color="#008000"
-          v-else-if="text==1"
-        >在线</a-tag>
+          v-else-if="text > 0"
+        >在线:{{text}}</a-tag>
         <a-tag v-else>未知</a-tag>
       </span>
       
@@ -275,6 +292,7 @@ const columns = [
 export default {
   mounted() {
     this.getDataList()
+    this.getMySoftListEx()
   },
   data() {
     return {
@@ -290,6 +308,7 @@ export default {
       loading: false,
       columns,
       queryParam: {},
+      mySoftListEx:[],
       visible: false,
 
       getSubStr:(str,length=20)=>{
@@ -357,6 +376,20 @@ export default {
             this.$message.error(resJson.msg)
           }
         })
+    },
+    getMySoftListEx() {
+      this.$http.post('/myauth/web/getMySoftListEx').then(resJson => {
+        if(resJson.success){
+          this.mySoftListEx = resJson.result
+          if(resJson.result.length>0){
+            this.softId = resJson.result[0].id
+          }
+        }
+        else{
+          this.$message.error(resJson.msg)
+          console.error(resJson)
+        }
+      })
     },
   }
 }

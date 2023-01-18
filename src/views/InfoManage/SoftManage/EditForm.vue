@@ -109,6 +109,16 @@
             :min="30"
           />
         </a-form-model-item>
+        <a-form-model-item
+          label="同账号最大在线数"
+          prop="maxOnlineCount"
+          extra="0为不限制"
+        >
+          <a-input-number
+            v-model="entity.maxOnlineCount"
+            :min="0"
+          />
+        </a-form-model-item>
       </a-form-model>
     </a-spin>
   </a-modal>
@@ -151,6 +161,7 @@ export default {
         heartTime: [{ required: true, message: '必填' }],
         signTime: [{ required: true, message: '必填' }],
         register: [{ required: true, message: '必填' }],
+        maxOnlineCount: [{ required: true, message: '必填' }],
       },
       title:"编辑软件"
     }

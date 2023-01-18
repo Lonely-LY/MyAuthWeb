@@ -23,14 +23,14 @@
       <div class="footer">
         <div class="links">
           <a
-            href="https://beian.miit.gov.cn/#/Integrated/index"
+            href="https://beian.miit.gov.cn/"
             target="_blank"
-          >{{settings.projectName}} 备案号{{settings.internetContentProvider}}</a>
+          >{{settings.internetContentProvider}}</a>
         </div>
         <!-- <connect-status></connect-status> -->
         <div class="copyright">
           Copyright
-          <a-icon type="copyright" /><span> {{settings.copyright}}</span>
+          <a-icon type="copyright" /><span> {{settings.copyright}} | {{settings.projectName}}</span>
         </div>
       </div>
 
