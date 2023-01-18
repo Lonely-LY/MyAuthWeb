@@ -37,16 +37,6 @@
         />
       </a-form-model-item>
       <a-form-model-item
-        label="钉钉机器人accessToken"
-        prop="dingbotAccessToken"
-      >
-        <a-input
-          v-model="entity.dingbotAccessToken"
-          autocomplete="off"
-          :disabled="settingFlag"
-        />
-      </a-form-model-item>
-      <a-form-model-item
         label="开放接口key"
         prop="openApiKey"
       >
@@ -55,18 +45,6 @@
           autocomplete="off"
           :disabled="settingFlag"
         />
-      </a-form-model-item>
-      <a-form-model-item
-        label="钉钉机器人通知开关"
-        prop="dingbotMsg"
-      >
-        <a-select
-          v-model="entity.dingbotMsg"
-          :disabled="settingFlag"
-        >
-          <a-select-option :key="1">开启通知</a-select-option>
-          <a-select-option :key="0">关闭通知</a-select-option>
-        </a-select>
       </a-form-model-item>
     </a-form-model>
     <a-button
@@ -95,8 +73,6 @@ export default {
         seoTitle: [{ required: true, message: '必填' }],
         seoKeywords: [{ required: true, message: '必填' }],
         seoDescription: [{ required: true, message: '必填' }],
-        dingbotAccessToken: [{ required: true, message: '必填' }],
-        dingbotMsg: [{ required: true, message: '必填' }],
         openApiKey: [{ required: true, message: '必填' }],
       },
       layout: {

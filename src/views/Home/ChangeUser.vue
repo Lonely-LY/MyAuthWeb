@@ -76,7 +76,7 @@
           />
         </a-form-model-item>
         <a-form-model-item
-          label="新用户名"
+          label="新账号"
           prop="newUser"
         >
           <a-input

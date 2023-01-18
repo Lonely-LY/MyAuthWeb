@@ -26,6 +26,23 @@
       <a-form layout="inline">
         <a-row :gutter="10">
           <a-col
+            :md="2"
+            :sm="24"
+          >
+            <a-form-model-item>
+              <a-select
+                v-model="queryParam.fromSoftId"
+                allowClear
+                placeholder="软件"
+              >
+              <a-select-option
+                v-for="item in mySoftListEx"
+                :key="item.id"
+              >{{item.name}}</a-select-option>
+              </a-select>
+            </a-form-model-item>
+          </a-col>
+          <a-col
             :md="3"
             :sm="24"
           >
@@ -98,13 +115,13 @@
               style="margin-left: 8px"
               @click="() => (queryParam = {})"
             >重置</a-button>
-            <a-button
+            <!-- <a-button
               icon="download"
               type="primary"
               :disabled="!queryParam.fromSoftId"
               style="margin-left: 8px"
               @click="downloadClick"
-            >导出卡密</a-button>
+            >导出卡密</a-button> -->
           </a-col>
         </a-row>
       </a-form>
@@ -201,6 +218,7 @@ export default {
   },
   mounted() {
     this.getDataList()
+    this.getMySoftListEx()
   },
   data() {
     return {
@@ -215,9 +233,10 @@ export default {
       sorter0: { field: 'Id', order: 'descend' },
       loading: false,
       columns,
-      queryParam: {fromSoftId:0},
+      queryParam: {},
       visible: false,
       selectedRowKeys: [],
+      mySoftListEx:[],
       selectedRows:[],
 
       getSubStr:(str,length=20)=>{
@@ -283,6 +302,20 @@ export default {
     hanldleAdd() {
       this.behaviorType = 1
       this.$refs.addForm.openForm("生成卡密")
+    },
+    getMySoftListEx() {
+      this.$http.post('/myauth/web/getMySoftListEx').then(resJson => {
+        if(resJson.success){
+          this.mySoftListEx = resJson.result
+          if(resJson.result.length>0){
+            this.softId = resJson.result[0].id
+          }
+        }
+        else{
+          this.$message.error(resJson.msg)
+          console.error(resJson)
+        }
+      })
     },
     copyCard(selectedRows){
       var cpText = ""

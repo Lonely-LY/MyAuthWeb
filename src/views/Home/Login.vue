@@ -83,10 +83,10 @@
             <div slot="title">
               <a-button
                 type="link"
-                icon="edit"
-                @click="hanldleChangeUser"
+                icon="search"
+                @click="hanldleStorage"
               >
-                账号修改
+                查询额外存储信息
               </a-button><br />
               <a-button
                 type="link"
@@ -97,17 +97,24 @@
               </a-button><br />
               <a-button
                 type="link"
-                icon="user-add"
-                @click="hanldleRegist"
+                icon="edit"
+                @click="hanldleSelfUnbind"
               >
-                用户注册
+                自助解绑
               </a-button><br />
               <a-button
                 type="link"
-                icon="search"
-                @click="hanldleStorage"
+                icon="user-add"
+                @click="hanldleRegist"
               >
-                查询额外存储信息
+                自助账号注册
+              </a-button><br />
+              <a-button
+                type="link"
+                icon="edit"
+                @click="hanldleChangeUser"
+              >
+                自助账号修改
               </a-button><br />
               <a-button
                 type="link"
@@ -115,13 +122,6 @@
                 @click="hanldleSelfPassCard"
               >
                 自助使用卡密
-              </a-button><br />
-              <a-button
-                type="link"
-                icon="edit"
-                @click="hanldleSelfUnbind"
-              >
-                自助解绑
               </a-button>
             </div>
             <a-button

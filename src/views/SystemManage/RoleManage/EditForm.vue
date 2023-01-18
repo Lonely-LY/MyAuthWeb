@@ -30,6 +30,7 @@
         >
           <a-select
             v-model="entity.fromSoftId"
+            mode="multiple"
             allowClear
             showSearch
             :filterOption="filterOption"
@@ -122,6 +123,17 @@ export default {
         this.$http.post('/myauth/web/getRole', { id:id }).then(resJson => {
           if(resJson.success){
             this.entity = resJson.result
+            let fromSoftIdArr = this.entity.fromSoftId
+            this.entity.fromSoftId = fromSoftIdArr.split(',');
+
+            if(this.entity.fromSoftId.length == 1 && this.entity.fromSoftId[0] == "0"){
+              this.entity.fromSoftId = "超级管理员"
+            }else{
+              for(var i = 0; i < this.entity.fromSoftId.length; i++){
+                this.entity.fromSoftId[i] = this.entity.fromSoftId[i] * 1
+              }
+            }
+            
           }
           else{
             this.$message.error(resJson.msg)
@@ -137,9 +149,28 @@ export default {
         if (!valid) {
           return
         }
-        if(!this.entity.fromSoftId){
+        let arr = this.entity.fromSoftId
+        if(!arr || arr == "" || arr == "超级管理员"){
           this.entity.fromSoftId = 0
+        }else{
+          if(arr.length == 1 && arr[0] != "超级管理员"){
+            this.entity.fromSoftId = arr[0]
+          }else{
+            this.entity.fromSoftId = ""
+            for(var i = 0; i < arr.length; i++){
+              if(arr[i] == "超级管理员"){
+                continue
+              }
+              if(i < arr.length - 1){
+                this.entity.fromSoftId = this.entity.fromSoftId + arr[i]
+                this.entity.fromSoftId = this.entity.fromSoftId + ","
+              }else{
+                this.entity.fromSoftId = this.entity.fromSoftId + arr[i]
+              }
+            }
+          }
         }
+
         let url = this.behaviorType==1 ? "/myauth/web/addRole" : this.behaviorType==2 ? "/myauth/web/updRole" : "";
         this.confirmLoading = true
         if(url){

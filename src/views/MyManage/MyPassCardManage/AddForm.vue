@@ -15,6 +15,20 @@
         v-bind="layout"
       >
         <a-form-model-item
+          label="软件"
+          prop="fromSoftId"
+        >
+          <a-select
+            v-model="entity.fromSoftId"
+            @select="softSelect"
+          >
+          <a-select-option
+                v-for="item in mySoftListEx"
+                :key="item.id"
+              >{{item.name}}</a-select-option>
+          </a-select>
+        </a-form-model-item>
+        <a-form-model-item
           label="类型"
           prop="type"
         >
@@ -85,11 +99,15 @@ export default {
       confirmLoading: false,
       entity: {},
       rules: {
+        fromSoftId: [{ required: true, message: '必填' }],
+        type: [{ required: true, message: '必填' }],
         strategyId: [{ required: true, message: '必填' }],
         count: [{ required: true, message: '必填' }],
         // point: [{ required: true, message: '必填' }]
       },
       strategyListEx:[],
+      mySoftListEx:[],
+      fromSoftId:null,
       title:"生成卡密",
       softId:null
     }
@@ -103,7 +121,7 @@ export default {
       this.$nextTick(() => {
         this.$refs['form'].clearValidate()
       })
-      this.select(1)
+      this.getMySoftListEx()
     },
     openForm(title) {
       this.init()
@@ -133,8 +151,8 @@ export default {
         }
       })
     },
-    getStrategyListEx(name="", type=1) {
-      this.$http.post('/myauth/web/getStrategyListEx', { name: name, type: type }).then(resJson => {
+    getStrategyListEx(fromSoftId=null, name="", type=1) {
+      this.$http.post('/myauth/web/getStrategyListEx', {fromSoftId: fromSoftId, name: name, type: type }).then(resJson => {
         if(resJson.success){
           this.strategyListEx = resJson.result
           if(resJson.result.length>0){
@@ -152,9 +170,27 @@ export default {
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
       );
     },
+    getMySoftListEx() {
+      this.$http.post('/myauth/web/getMySoftListEx').then(resJson => {
+        if(resJson.success){
+          this.mySoftListEx = resJson.result
+          if(resJson.result.length>0){
+            this.softId = resJson.result[0].id
+          }
+        }
+        else{
+          this.$message.error(resJson.msg)
+          console.error(resJson)
+        }
+      })
+    },
     select(value){
-      this.getStrategyListEx("",value)
-    }
+      this.getStrategyListEx(this.fromSoftId,"",value)
+    },
+    softSelect(value){
+      this.fromSoftId = value
+      this.getStrategyListEx(value,"",this.entity.type)
+    },
   }
 }
 </script>
