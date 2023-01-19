@@ -4,17 +4,15 @@
     width="200px"
     :collapsible="collapsible"
     v-model="collapsed"
-    :trigger="null"
-  >
-    <logo :title="settings?settings.projectName:'MyAuth'" />
+    :trigger="null">
+    <logo />
     <s-menu
       :collapsed="collapsed"
       :menu="menus"
       :theme="theme"
       :mode="mode"
       @select="onSelect"
-      style="padding: 16px 0px;"
-    ></s-menu>
+      style="padding: 16px 0px;"></s-menu>
   </a-layout-sider>
 
 </template>
@@ -52,17 +50,6 @@ export default {
     menus: {
       type: Array,
       required: true
-    }
-  },
-  data () {
-    return {
-      settings:null
-    }
-  },
-  mounted(){
-    let serverConfigJson = localStorage.getItem('serverConfig')
-    if(serverConfigJson){
-      this.settings = JSON.parse(serverConfigJson)
     }
   },
   methods: {
