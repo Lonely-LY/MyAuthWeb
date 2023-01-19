@@ -37,9 +37,5 @@ export default {
   apiTimeout: parseInt(process.env.VUE_APP_ApiTimeout),//接口超时时间ms
   devPort: parseInt(process.env.VUE_APP_DevPort), //本地开发启动端口
   appId: process.env.VUE_APP_AppId,
-  appSecret: process.env.VUE_APP_AppSecret,
-  internetContentProvider: process.env.VUE_APP_InternetContentProvider,
-  copyright: process.env.VUE_APP_Copyright,
-  slogan: process.env.VUE_APP_Slogan,
-  boardRefreshTime: parseInt(process.env.VUE_APP_BoardRefreshTime),//看板自动刷新时间ms
+  appSecret: process.env.VUE_APP_AppSecret
 }

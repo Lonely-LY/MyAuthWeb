@@ -261,7 +261,6 @@
 <script>
 // import Chart from './Chart.vue'
 import * as echarts from 'echarts';
-import defaultSettings from '@/config/defaultSettings'
 
 const columns = [
   { title: '软件名', align:'center', dataIndex: 'fromSoftName', width: '8%' },
@@ -281,12 +280,15 @@ export default {
     // Chart
   },
   mounted() {
+    let serverConfigJson = localStorage.getItem('serverConfig')
+    if(serverConfigJson){
+      this.settings = JSON.parse(serverConfigJson)
+    }
     this.getSoftListEx()
-    //创建一个定时器，刷新页面，配置项可配置
-    var refTime = defaultSettings.boardRefreshTime
-    if(refTime > 0){
+    //创建一个定时器，刷新页面，配置项
+    let refTime = this.settings.boardRefreshTime
+    if(refTime && refTime>0){
       this.timer = setInterval(()=>{
-        console.info("自动刷新获取数据中，刷新周期(ms)：",refTime)
         this.init()
       }, refTime);
     }
@@ -342,7 +344,9 @@ export default {
       title:"",
       behaviorType:1,
 
-      userDatNewData:[]
+      userDatNewData:[],
+
+      settings:{}
     }
   },
   methods: {
