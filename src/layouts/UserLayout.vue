@@ -29,7 +29,7 @@
         </div>
         <!-- <connect-status></connect-status> -->
         <div class="copyright">
-          Copyright
+          Powered by <a href="https://www.myauthx.cn/" target="_blank" title="Server By Daen,Lonely | Web By Shine">MyAuth</a> | Copyright
           <a-icon type="copyright" /><span> {{settings.copyright}} | {{settings.projectName}}</span>
         </div>
       </div>
