@@ -42,4 +42,5 @@ export default {
   copyright: process.env.VUE_APP_Copyright,
   slogan: process.env.VUE_APP_Slogan,
   boardRefreshTime: parseInt(process.env.VUE_APP_BoardRefreshTime),//看板自动刷新时间ms
+  projectVersion: process.env.VUE_APP_ProjectVersion,
 }
