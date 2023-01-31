@@ -467,7 +467,11 @@ export default {
     },
     getEventList(){
       this.queryParam.fromEventId = null
-      this.$http.post('/myauth/web/getEventList', { fromSoftId:this.queryParam.fromSoftId }).then(resJson => {
+      this.$http.post('/myauth/web/getEventList', { fromSoftId:this.queryParam.fromSoftId, pageIndex:1, pageSize:100, 
+        orders:[{
+            column: 'id',
+            asc: true
+          }], }).then(resJson => {
         if(resJson.success){
           this.eventList = resJson.result
         }

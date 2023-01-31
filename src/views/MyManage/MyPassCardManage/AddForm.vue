@@ -22,10 +22,10 @@
             v-model="entity.fromSoftId"
             @select="softSelect"
           >
-          <a-select-option
-                v-for="item in mySoftListEx"
-                :key="item.id"
-              >{{item.name}}</a-select-option>
+            <a-select-option
+              v-for="item in mySoftListEx"
+              :key="item.id"
+            >{{item.name}}</a-select-option>
           </a-select>
         </a-form-model-item>
         <a-form-model-item
@@ -117,7 +117,7 @@ export default {
   methods: {
     init() {
       this.visible = true
-      this.entity = {}
+      this.entity = {type:1}
       this.$nextTick(() => {
         this.$refs['form'].clearValidate()
       })
@@ -155,6 +155,10 @@ export default {
       this.$http.post('/myauth/web/getStrategyListEx', {fromSoftId: fromSoftId, name: name, type: type }).then(resJson => {
         if(resJson.success){
           this.strategyListEx = resJson.result
+          //删除对象属性以实现最简单的表单清除
+          let {strategyId, ...entity} = this.entity
+          this.entity = entity
+          this.entity.strategyId = this.strategyListEx ? this.strategyListEx[0].id : undefined
           if(resJson.result.length>0){
             this.softId = resJson.result[0].id
           }
