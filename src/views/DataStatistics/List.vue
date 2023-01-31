@@ -398,6 +398,7 @@ export default {
       this.getUserDeviceInfoRanking()
     },
     getSoftStatisData(){
+      this.entity = {}
       this.$http.post('/myauth/web/getSoftStatisData', { id: this.queryParam.id }).then(resJson => {
         if(resJson.success){
           this.entity = resJson.result
@@ -413,6 +414,7 @@ export default {
     },
     getDataRanking(){
       this.selectedRowKeys = []
+      this.data = []
       this.loading = true
       this.$http
         .post('/myauth/web/getDataRanking', {
@@ -443,6 +445,7 @@ export default {
     },
     getUserDeviceInfoRanking(){
       this.selectedRowKeys2 = []
+      this.data2 = []
       this.loading2 = true
       this.$http
         .post('/myauth/web/getUserDeviceInfoRanking', {
