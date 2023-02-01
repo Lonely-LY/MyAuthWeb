@@ -72,7 +72,7 @@
                 <a-select-option
                   v-for="item in eventList"
                   :key="item.id"
-                >{{item.ver}}</a-select-option>
+                >{{item.name}}</a-select-option>
               </a-select>
             </a-form-model-item>
           </a-col>
@@ -473,7 +473,7 @@ export default {
             asc: true
           }], }).then(resJson => {
         if(resJson.success){
-          this.eventList = resJson.result
+          this.eventList = resJson.result.records
         }
         else{
           this.$message.error(resJson.msg)
