@@ -158,7 +158,7 @@ export default {
           //删除对象属性以实现最简单的表单清除
           let {strategyId, ...entity} = this.entity
           this.entity = entity
-          this.entity.strategyId = this.strategyListEx ? this.strategyListEx[0].id : undefined
+          this.entity.strategyId = this.strategyListEx && this.strategyListEx.length ? this.strategyListEx[0].id : undefined
           if(resJson.result.length>0){
             this.softId = resJson.result[0].id
           }
