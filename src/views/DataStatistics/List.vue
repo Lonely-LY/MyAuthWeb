@@ -40,7 +40,7 @@
                   disabled
                 />
               </a-form-item>
-              <a-form-item label="在线用户数">
+              <a-form-item label="在线客户端数">
                 <a-input
                   v-model="entity.onlineCount"
                   disabled
