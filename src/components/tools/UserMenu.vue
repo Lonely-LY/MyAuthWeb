@@ -149,7 +149,7 @@ export default {
       // return OperatorCache.info
       let cache = JSON.parse(localStorage.getItem('userInfo'))
       this.op = cache
-      this.imgSrc = "http://q1.qlogo.cn/g?b=qq&nk="+cache.qq+"&s=640"
+      this.imgSrc = "https://q1.qlogo.cn/g?b=qq&nk="+cache.qq+"&s=640"
     },
     // ...mapActions(['Logout']),
     // ...mapGetters(['nickname', 'avatar']),
@@ -165,7 +165,7 @@ export default {
       this.$http.get('/myauth/web/getMyInfo').then(resJson => {
         if(resJson.success){
           this.op = resJson.result
-          this.imgSrc =  "http://q1.qlogo.cn/g?b=qq&nk="+resJson.result.qq+"&s=640"
+          this.imgSrc =  "https://q1.qlogo.cn/g?b=qq&nk="+resJson.result.qq+"&s=640"
           localStorage.setItem('userInfo', JSON.stringify(resJson.result))
         }
         else{
