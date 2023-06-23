@@ -39,6 +39,7 @@
                 placeholder="所属软件"
                 @change="softChange"
               >
+                <a-select-option :key="0">全局</a-select-option>
                 <a-select-option
                   v-for="item in softListEx"
                   :key="item.id"
@@ -214,6 +215,7 @@ export default {
   },
   mounted() {
     this.getSoftListEx()
+    this.init()
   },
   data() {
     return {
@@ -228,7 +230,7 @@ export default {
       sorter0: { field: 'Id', order: 'descend' },
       loading: false,
       columns,
-      queryParam: {fromSoftId:1},
+      queryParam: {},
       visible: false,
 
       getSubStr:(str,length=20)=>{
@@ -245,6 +247,11 @@ export default {
     }
   },
   methods: {
+    init() {
+      this.visible = true
+      this.queryParam = {}
+      this.getDataList()
+    },
     openForm(softId,title){
       if(!softId){
         this.$message.error("缺少软件id")
@@ -343,18 +350,18 @@ export default {
       })
     },
     softChange(value){
-      if(value)
+      //if(value)
         this.getDataList()
     },
     getSoftListEx(name=""){
       this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
         if(resJson.success){
           this.softListEx = resJson.result
-          if(resJson.result.length>0){
-            this.softId = resJson.result[0].id
-            this.queryParam.fromSoftId = resJson.result[0].id
-            this.getDataList()
-          }
+          // if(resJson.result.length>0){
+          //   this.softId = resJson.result[0].id
+          //   this.queryParam.fromSoftId = resJson.result[0].id
+          //   this.getDataList()
+          // }
         }
         else{
           this.$message.error(resJson.msg)
