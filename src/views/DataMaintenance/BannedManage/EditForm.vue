@@ -27,6 +27,7 @@
             placeholder="所属软件"
             @change="softChange"
           >
+            <a-select-option :key="0">全局</a-select-option>
             <a-select-option
               v-for="item in softListEx"
               :key="item.id"
