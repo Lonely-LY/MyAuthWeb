@@ -12,12 +12,12 @@
                   <a-tooltip placement="topLeft"><template slot="title">
                       {{ getFormatDate(item.lastTime) }}
                     </template>
-                    <div>{{ getSubStr("最后登录时间：" + getFormatDate(item.lastTime), 80) }}</div>
+                    <div>{{ getSubStr("登录时间：" + getFormatDate(item.lastTime), 80) }}</div>
                   </a-tooltip>
                   <a-tooltip placement="topLeft"><template slot="title">
                       {{ item.lastIp }}
                     </template>
-                    <div>{{ getSubStr("最后登录IP：" + item.lastIp, 80) }}</div>
+                    <div>{{ getSubStr("登录IP：" + item.lastIp, 80) }}</div>
                   </a-tooltip>
                   <a-tooltip placement="topLeft"><template slot="title">
                       {{ item.deviceInfo }}
@@ -32,7 +32,7 @@
                   <a-tooltip placement="topLeft"><template slot="title">
                       {{ item.token }}
                     </template>
-                    <div>{{ getSubStr("令牌：" + item.token, 80) }}</div>
+                    <div>{{ getSubStr("token：" + item.token, 80) }}</div>
                   </a-tooltip>
                   <a-divider />
                 </div>
