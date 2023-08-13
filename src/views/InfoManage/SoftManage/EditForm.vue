@@ -93,16 +93,17 @@
         <a-form-model-item
           label="心跳有效时间(S)"
           prop="heartTime"
+          extra="每次登录或心跳后持续在线的时间(不宜太小)"
         >
           <a-input-number
             v-model="entity.heartTime"
-            :min="180"
+            :min="30"
           />
         </a-form-model-item>
         <a-form-model-item
           label="sign有效时间(S)"
           prop="signTime"
-          extra="客户端与服务端的误差时间允许值"
+          extra="客户端与服务端的误差时间允许值(不宜太小)"
         >
           <a-input-number
             v-model="entity.signTime"
@@ -112,7 +113,7 @@
         <a-form-model-item
           label="同账号最大在线数"
           prop="maxOnlineCount"
-          extra="0为不限制"
+          extra="每个账号最多登录几个设备在线(0为不限制)"
         >
           <a-input-number
             v-model="entity.maxOnlineCount"
