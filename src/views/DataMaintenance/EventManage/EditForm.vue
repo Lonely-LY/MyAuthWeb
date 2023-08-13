@@ -63,12 +63,53 @@
             <a-select-option :key="0">禁用</a-select-option>
           </a-select>
         </a-form-model-item>
+        <a-form-model-item
+          label="每日限制次数"
+          prop="dayCount"
+          extra="0为不限制(按用户日志和事件名字来进行限制,SO 请不要随意删除修改这两项)"
+        >
+          <a-input-number v-model="entity.dayCount" />
+        </a-form-model-item>
+        <a-form-model-item
+          label="总共限制次数"
+          prop="allCount"
+          extra="0为不限制(按用户日志和事件名字来进行限制,SO 请不要随意删除修改这两项)"
+        >
+          <a-input-number v-model="entity.allCount" />
+        </a-form-model-item>
+        <a-form-model-item
+          label="允许触发日期"
+          prop="runTime"
+          extra="为空为不限制"
+        >
+          <a-date-picker
+            v-model="startValue"
+            :disabled-date="disabledStartDate"
+            show-time
+            format="YYYY-MM-DD HH:mm:ss"
+            placeholder="Start"
+            @openChange="handleStartOpenChange"
+            @ok="startOnOk"
+          />
+          - 
+          <a-date-picker
+            v-model="endValue"
+            :disabled-date="disabledEndDate"
+            show-time
+            format="YYYY-MM-DD HH:mm:ss"
+            placeholder="End"
+            :open="endOpen"
+            @openChange="handleEndOpenChange"
+            @ok="endOnOk"
+          />
+        </a-form-model-item>
       </a-form-model>
     </a-spin>
   </a-modal>
 </template>
 
 <script>
+import moment from 'moment'
 export default {
   props: {
     afterSubmit: {
@@ -96,10 +137,33 @@ export default {
       },
       softListEx:[],
       title:"编辑回复",
+      startValue: null,
+      endValue: null,
+      endOpen: false,
       softId:null
     }
   },
   mounted(){
+  },
+  watch: {
+    startValue(val) {
+      if(val===null){
+        this.entity.startTime = 0;
+        console.log('startValue', val);
+      }else{
+        this.entity.startTime = val.unix();
+        console.log('startValue', val.unix());
+      }
+    },
+    endValue(val) {
+      if(val===null){
+        this.entity.endTime = 0;
+        console.log('endValue', val);
+      }else{
+        this.entity.endTime = val.unix();
+        console.log('endValue', val.unix());
+      }
+    },
   },
   methods: {
     init() {
@@ -109,6 +173,8 @@ export default {
         this.$refs['form'].clearValidate()
       })
       this.getSoftListEx()
+      this.startValue = null
+      this.endValue = null
     },
     openForm(id,  title) {
       this.init()
@@ -116,6 +182,8 @@ export default {
         this.$http.post('/myauth/web/getEvent', { id:id }).then(resJson => {
           if(resJson.success){
             this.entity = resJson.result
+            this.startValue = this.entity.startTime === null || this.entity.startTime === 0 ? null : moment(this.getFormatDate(this.entity.startTime) , 'YYYY-MM-DD HH:mm:ss')
+            this.endValue = this.entity.endTime === null || this.entity.endTime === 0  ? null : moment(this.getFormatDate(this.entity.endTime) , 'YYYY/MM/DD HH:mm:ss')
           }
           else{
             this.$message.error(resJson.msg)
@@ -166,6 +234,37 @@ export default {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
       );
+    },
+    getFormatDate(nS) {
+      return this.TimeHelper.getFormatDate(nS)
+    },
+    disabledStartDate(startValue) {
+      const endValue = this.endValue;
+      if (!startValue || !endValue) {
+        return false;
+      }
+      return startValue.valueOf() > endValue.valueOf();
+    },
+    disabledEndDate(endValue) {
+      const startValue = this.startValue;
+      if (!endValue || !startValue) {
+        return false;
+      }
+      return startValue.valueOf() >= endValue.valueOf();
+    },
+    handleStartOpenChange(open) {
+      if (!open) {
+        this.endOpen = true;
+      }
+    },
+    handleEndOpenChange(open) {
+      this.endOpen = open;
+    },
+    startOnOk(value) {
+      this.entity.startTime = value.unix();
+    },
+    endOnOk(value) {
+      this.entity.endTime = value.unix();
     }
   }
 }

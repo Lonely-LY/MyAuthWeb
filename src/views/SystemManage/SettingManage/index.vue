@@ -46,6 +46,58 @@
           :disabled="settingFlag"
         />
       </a-form-model-item>
+      <a-form-model-item
+          label="自助注册"
+          prop="selfRegisterStatus"
+      >
+          <a-select 
+            v-model="entity.selfRegisterStatus"
+            autocomplete="off"
+            :disabled="settingFlag"  
+          >
+            <a-select-option :key="1">开启</a-select-option>
+            <a-select-option :key="0">关闭</a-select-option>
+          </a-select>
+        </a-form-model-item>
+        <a-form-model-item
+          label="自助修改账号"
+          prop="selfChangeUserStatus"
+        >
+          <a-select 
+            v-model="entity.selfChangeUserStatus"
+            autocomplete="off"
+            :disabled="settingFlag" 
+          >
+            <a-select-option :key="1">开启</a-select-option>
+            <a-select-option :key="0">关闭</a-select-option>
+          </a-select>
+        </a-form-model-item>
+        <a-form-model-item
+          label="自助使用卡密"
+          prop="selfUseCkeyStatus"
+        >
+          <a-select 
+            v-model="entity.selfUseCkeyStatus"
+            autocomplete="off"
+            :disabled="settingFlag"
+          >
+            <a-select-option :key="1">开启</a-select-option>
+            <a-select-option :key="0">关闭</a-select-option>
+          </a-select>
+        </a-form-model-item>
+        <a-form-model-item
+          label="自助解绑"
+          prop="selfUnbindStatus"
+        >
+          <a-select 
+            v-model="entity.selfUnbindStatus"
+            autocomplete="off"
+            :disabled="settingFlag"
+          >
+            <a-select-option :key="1">开启</a-select-option>
+            <a-select-option :key="0">关闭</a-select-option>
+          </a-select>
+        </a-form-model-item>
     </a-form-model>
     <a-button
       @click="settingFlagChange"
