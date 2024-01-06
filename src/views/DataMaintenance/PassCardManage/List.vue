@@ -537,7 +537,7 @@ export default {
           this.queryParam.letTime : "") +
         (this.queryParam.letUser ? "&letUser=" +
           this.queryParam.letUser : "") +
-        (this.queryParam.status ? "&status=" +
+        (this.queryParam.status || this.queryParam.status == 0 ? "&status=" +
           this.queryParam.status : "") +
         "&token=" +
           TokenCache.getToken()

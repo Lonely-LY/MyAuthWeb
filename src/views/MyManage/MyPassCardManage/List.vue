@@ -115,13 +115,13 @@
               style="margin-left: 8px"
               @click="() => (queryParam = {})"
             >重置</a-button>
-            <!-- <a-button
+            <a-button
               icon="download"
               type="primary"
               :disabled="!queryParam.fromSoftId"
               style="margin-left: 8px"
               @click="downloadClick"
-            >导出卡密</a-button> -->
+            >导出卡密</a-button>
           </a-col>
         </a-row>
       </a-form>
@@ -388,7 +388,7 @@ export default {
           this.queryParam.letTime : "") +
         (this.queryParam.letUser ? "&letUser=" +
           this.queryParam.letUser : "") +
-        (this.queryParam.status ? "&status=" +
+        (this.queryParam.status || this.queryParam.status == 0 ? "&status=" +
           this.queryParam.status : "") +
         "&token=" +
           TokenCache.getToken()
@@ -405,7 +405,7 @@ export default {
       this.$http({url:href, method: 'get',responseType: 'blob'}).then((resJson)=> {
         this.loading = false
         console.info(resJson)
-        this.download(resJson,this.queryParam.fromSoftName+"卡密"+myDate.getTime()+".xlsx")
+        this.download(resJson,"导出卡密"+myDate.getTime()+".xlsx")
       });
       // this.$http({url:'/myauth/web/exportCard', method: 'post',responseType: 'blob',data:this.queryParam }).then((resJson)=> {
       //   this.loading = false
