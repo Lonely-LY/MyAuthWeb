@@ -23,7 +23,7 @@ export const constantRouterMap = [
     path: '/404',
     component: () => import('@/views/exception/404')
   },
-  //更新日志
+  // 更新日志
   {
     path: '/Soft/getUpdateLog/',
     name: 'UpdateLog',

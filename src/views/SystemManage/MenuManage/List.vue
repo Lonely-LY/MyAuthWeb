@@ -52,8 +52,8 @@
         slot-scope="text"
       >
         <span slot="title">
-          {{text}}
-        </span>{{getSubStr(text)}}
+          {{ text }}
+        </span>{{ getSubStr(text) }}
       </a-tooltip>
 
       <a-tooltip
@@ -61,7 +61,7 @@
         slot-scope="text"
       >
         <span slot="title">
-          {{text}}
+          {{ text }}
         </span>
         <a-icon
           v-if="text"
@@ -93,24 +93,24 @@
 import EditForm from './EditForm'
 
 const columns = [
-  { title: '标题', align:'center', align:'left', dataIndex: 'title', width: 40 },
-  { title: '类型', align:'center', dataIndex: 'type', width: '8%', scopedSlots: { customRender: 'type' } },
-  { title: '层级', align:'center', dataIndex: 'level', width: 40 },
-  { title: '排序', align:'center', dataIndex: 'sort', width: 40 },
-  { title: '图标', align:'center', dataIndex: 'icon', width: 40, scopedSlots: { customRender: 'icon' } },
-  { title: '路由', align:'center', dataIndex: 'path', width: 100 },
-  
-  { title: '操作', dataIndex: 'action', align:'center', fixed: 'right', width: 100, scopedSlots: { customRender: 'action' } }
+  { title: '标题', align: 'left', dataIndex: 'title', width: 40 },
+  { title: '类型', align: 'center', dataIndex: 'type', width: '8%', scopedSlots: { customRender: 'type' } },
+  { title: '层级', align: 'center', dataIndex: 'level', width: 40 },
+  { title: '排序', align: 'center', dataIndex: 'sort', width: 40 },
+  { title: '图标', align: 'center', dataIndex: 'icon', width: 40, scopedSlots: { customRender: 'icon' } },
+  { title: '路由', align: 'center', dataIndex: 'path', width: 100 },
+
+  { title: '操作', dataIndex: 'action', align: 'center', fixed: 'right', width: 100, scopedSlots: { customRender: 'action' } }
 ]
 
 export default {
   components: {
     EditForm
   },
-  mounted() {
+  mounted () {
     this.getDataList()
   },
-  data() {
+  data () {
     return {
       data: [],
       pagination: {
@@ -123,26 +123,25 @@ export default {
       sorter0: { field: 'Id', order: 'descend' },
       loading: false,
       columns,
-      queryParam: {fromSoftId:1},
+      queryParam: { fromSoftId: 1 },
       visible: false,
 
-      getSubStr:(str,length=20)=>{
-        return (str==null || str=="")? "-" : str.length<20 ? str : str.substr(0, length)+"…"
+      getSubStr: (str, length = 20) => {
+        return (str == null || str == '') ? '-' : str.length < 20 ? str : str.substr(0, length) + '…'
       },
 
-      softId:"",
-      title:"回复管理",
-      behaviorType:1
+      softId: '',
+      title: '回复管理',
+      behaviorType: 1
     }
   },
   methods: {
-    openForm(softId,title){
-      if(!softId){
-        this.$message.error("缺少软件id")
+    openForm (softId, title) {
+      if (!softId) {
+        this.$message.error('缺少软件id')
         return
       }
-      if(title)
-      {
+      if (title) {
         this.title = title
       }
       this.visible = true
@@ -150,50 +149,49 @@ export default {
       this.queryParam.fromSoftId = softId
       this.getDataList()
     },
-    getFormatDate(nS) {
+    getFormatDate (nS) {
       return this.TimeHelper.getFormatDate(nS)
     },
-    handleTableChange(pagination, filters, sorter) {
+    handleTableChange (pagination, filters, sorter) {
       this.pagination = { ...pagination }
       this.filters = { ...filters }
-      this.sorter = { ...sorter.column?sorter:this.sorter0 }
+      this.sorter = { ...sorter.column ? sorter : this.sorter0 }
       this.getDataList()
     },
-    getDataList() {
+    getDataList () {
       this.loading = true
       this.$http
         .get('/myauth/web/getMenuListAll')
         .then(resJson => {
           this.loading = false
-          if(resJson.success){
+          if (resJson.success) {
             this.data = resJson.result
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
     },
-    hanldleAdd() {
+    hanldleAdd () {
       this.behaviorType = 1
-      this.$refs.editForm.openForm(null,  "新增菜单")
+      this.$refs.editForm.openForm(null, '新增菜单')
     },
-    handleEdit(id) {
+    handleEdit (id) {
       this.behaviorType = 2
-      this.$refs.editForm.openForm(id, "编辑菜单")
+      this.$refs.editForm.openForm(id, '编辑菜单')
     },
-    handleDelete(id) {
-      var thisObj = this
+    handleDelete (id) {
+      const thisObj = this
       this.$confirm({
         title: '确认删除吗?',
-        onOk() {
+        onOk () {
           return new Promise((resolve, reject) => {
             thisObj.submitDelete(id, resolve, reject)
           }).catch(() => console.log('Oops errors!'))
         }
       })
     },
-    submitDelete(id, resolve, reject) {
-      this.$http.post('/myauth/web/delMenu', {id:id}).then(resJson => {
+    submitDelete (id, resolve, reject) {
+      this.$http.post('/myauth/web/delMenu', { id }).then(resJson => {
         resolve()
 
         if (resJson.success) {

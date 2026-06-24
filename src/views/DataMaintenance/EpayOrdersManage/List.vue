@@ -159,7 +159,7 @@
               @click="expansionX"
             >
               <a>
-                <a-icon :type="iconType" />{{expansion ? "收起" : "展开"}}
+                <a-icon :type="iconType" />{{ expansion ? "收起" : "展开" }}
               </a>
             </div>
           </a-col>
@@ -222,15 +222,15 @@
         slot-scope="text"
       >
         <span slot="title">
-          {{text}}
-        </span>{{getSubStr(text)}}
+          {{ text }}
+        </span>{{ getSubStr(text) }}
       </a-tooltip>
 
       <span
         slot="time"
         slot-scope="text"
       >
-        {{getFormatDate(text)}}
+        {{ getFormatDate(text) }}
       </span>
 
       <span
@@ -250,23 +250,23 @@
 <script>
 
 const columns = [
-  { title: '支付平台订单号', align:'center', dataIndex: 'tradeNo', width: '8%' },
-  { title: '商户订单号', align:'center', dataIndex: 'outTradeNo', width: '8%' },
-  { title: '商品名称', align:'center', sorter: true, dataIndex: 'name', width: '8%' },
-  { title: '支付类型', align:'center', dataIndex: 'type', width: '8%' },
-  { title: '创建订单时间', align:'center', sorter: true, dataIndex: 'addtime', width: '8%' },
-  { title: '完成交易时间', align:'center', sorter: true, dataIndex: 'endtime', width: '8%' },
-  { title: '商品金额', align:'center', sorter: true, dataIndex: 'money', width: '8%' },
-  { title: '支付状态', align:'center', sorter: true, dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
-  { title: '创建订单管理员Id', align:'center', dataIndex: 'fromAdminId', width: '8%' },
-  { title: '操作', dataIndex: 'action', align:'center',  width: '250px',  scopedSlots: { customRender: 'action' } }
+  { title: '支付平台订单号', align: 'center', dataIndex: 'tradeNo', width: '8%' },
+  { title: '商户订单号', align: 'center', dataIndex: 'outTradeNo', width: '8%' },
+  { title: '商品名称', align: 'center', sorter: true, dataIndex: 'name', width: '8%' },
+  { title: '支付类型', align: 'center', dataIndex: 'type', width: '8%' },
+  { title: '创建订单时间', align: 'center', sorter: true, dataIndex: 'addtime', width: '8%' },
+  { title: '完成交易时间', align: 'center', sorter: true, dataIndex: 'endtime', width: '8%' },
+  { title: '商品金额', align: 'center', sorter: true, dataIndex: 'money', width: '8%' },
+  { title: '支付状态', align: 'center', sorter: true, dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
+  { title: '创建订单管理员Id', align: 'center', dataIndex: 'fromAdminId', width: '8%' },
+  { title: '操作', dataIndex: 'action', align: 'center', width: '250px', scopedSlots: { customRender: 'action' } }
 ]
 
 export default {
-  mounted() {
+  mounted () {
     this.getDataList()
   },
-  data() {
+  data () {
     return {
       data: [],
       pagination: {
@@ -279,110 +279,107 @@ export default {
       sorter0: { field: 'Id', order: 'descend' },
       loading: false,
       columns,
-      queryParam: {fromSoftId:1},
+      queryParam: { fromSoftId: 1 },
       visible: false,
 
-      getSubStr:(str,length=20)=>{
-        return str==null? "" : str.length<20 ? str : str.substr(0, length)+"…"
+      getSubStr: (str, length = 20) => {
+        return str == null ? '' : str.length < 20 ? str : str.substr(0, length) + '…'
       },
-      softListEx:[],
-      storageTypeListEx:[],
+      softListEx: [],
+      storageTypeListEx: [],
 
-      iconType:"down",
-      expansion:false,
+      iconType: 'down',
+      expansion: false,
 
-      softId:"",
-      behaviorType:1,
+      softId: '',
+      behaviorType: 1,
 
       selectedRowKeys: [],
-      selectedRows:[],
+      selectedRows: []
     }
   },
   methods: {
-    expansionX(){
+    expansionX () {
       this.expansion = !this.expansion
-      if(this.iconType=='down'){
-        this.iconType='up'
-        }
-      else if(this.iconType=='up')this.iconType='down'
+      if (this.iconType == 'down') {
+        this.iconType = 'up'
+        } else if (this.iconType == 'up') this.iconType = 'down'
     },
-    getFormatDate(nS) {    
+    getFormatDate (nS) {
       return this.TimeHelper.getFormatDate(nS)
     },
-    handleTableChange(pagination, filters, sorter) {
+    handleTableChange (pagination, filters, sorter) {
       this.pagination = { ...pagination }
       this.filters = { ...filters }
-      this.sorter = { ...sorter.column?sorter:this.sorter0 }
+      this.sorter = { ...sorter.column ? sorter : this.sorter0 }
       this.getDataList()
     },
-    onSelectChange(selectedRowKeys, selectedRows) {
+    onSelectChange (selectedRowKeys, selectedRows) {
       this.selectedRowKeys = selectedRowKeys
       this.selectedRows = selectedRows
     },
-    hasSelected() {
+    hasSelected () {
       return this.selectedRowKeys.length > 0
     },
-    getDataList() {
+    getDataList () {
       this.selectedRowKeys = []
       this.loading = true
       this.$http
         .post('/myauth/web/getEpayOrdersList', {
           pageIndex: this.pagination.current,
           pageSize: this.pagination.pageSize,
-          orders:[{
+          orders: [{
             column: this.sorter.order ? this.sorter.field || 'id' : null,
-            asc: this.sorter.order == "ascend" ? true : this.sorter.order=="descend" ? false : null
+            asc: this.sorter.order == 'ascend' ? true : this.sorter.order == 'descend' ? false : null
           }],
           // ...this.filters
           ...this.queryParam
         })
         .then(resJson => {
           this.loading = false
-          if(resJson.success){
-            let result = resJson.result
-            if(result.records){
+          if (resJson.success) {
+            const result = resJson.result
+            if (result.records) {
               this.data = result.records
             }
             const pagination = { ...this.pagination }
             pagination.total = result.total
             this.pagination = pagination
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
     },
-    refresh(outTradeNo) {
+    refresh (outTradeNo) {
       if (outTradeNo) {
-        this.$http.post('/myauth/web/getEpayOrder', { outTradeNo:outTradeNo }).then(resJson => {
-          if(resJson.success){
+        this.$http.post('/myauth/web/getEpayOrder', { outTradeNo }).then(resJson => {
+          if (resJson.success) {
             this.entity = resJson.result
             this.getDataList()
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
       }
     },
-    handleDelete(ids) {
-      var thisObj = this
-      //序列拼接ids（,）
-      let idsStr = ""
+    handleDelete (ids) {
+      const thisObj = this
+      // 序列拼接ids（,）
+      let idsStr = ''
       ids.forEach(id => {
         idsStr += (id + ',')
-      });
+      })
       this.$confirm({
         title: '确认删除吗?',
-        onOk() {
+        onOk () {
           return new Promise((resolve, reject) => {
             thisObj.submitDelete(idsStr, resolve, reject)
           }).catch(() => console.log('Oops errors!'))
         }
       })
     },
-    submitDelete(ids, resolve, reject) {
-      this.$http.post('/myauth/web/delEpayOrders', {ids:ids}).then(resJson => {
+    submitDelete (ids, resolve, reject) {
+      this.$http.post('/myauth/web/delEpayOrders', { ids }).then(resJson => {
         resolve()
 
         if (resJson.success) {

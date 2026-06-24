@@ -43,7 +43,7 @@
                 <a-select-option
                   v-for="item in softListEx"
                   :key="item.id"
-                >{{item.name}}</a-select-option>
+                >{{ item.name }}</a-select-option>
               </a-select>
             </a-form-model-item>
           </a-col>
@@ -169,7 +169,7 @@
         slot="updTime"
         slot-scope="text"
       >
-        {{getFormatDate(text)}}
+        {{ getFormatDate(text) }}
       </span>
 
       <a-tooltip
@@ -177,8 +177,8 @@
         slot-scope="text"
       >
         <span slot="title">
-          {{text}}
-        </span>{{getSubStr(text)}}
+          {{ text }}
+        </span>{{ getSubStr(text) }}
       </a-tooltip>
 
       <span
@@ -206,24 +206,24 @@
 import EditForm from './EditForm'
 
 const columns = [
-  { title: '所属软件', align:'center', dataIndex: 'fromSoftName', width: '8%' },
-  { title: '版本号', align:'center', sorter: true, dataIndex: 'ver', width: '8%' },
-  { title: '版本key', align:'center', dataIndex: 'vkey', width: '15%' },
-  { title: '更新时间', align:'center', sorter: true, dataIndex: 'updTime', width: '10%', scopedSlots: { customRender: 'updTime' } },
-  { title: '更新模式', align:'center', sorter: true, dataIndex: 'updType', width: '8%', scopedSlots: { customRender: 'updType' } },
-  { title: '状态', align:'center', sorter: true, dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
-  { title: '更新日志', align:'center', dataIndex: 'updLog', width: '20%', scopedSlots: { customRender: 'longText' } },
-  { title: '操作', dataIndex: 'action', align:'center', scopedSlots: { customRender: 'action' } }
+  { title: '所属软件', align: 'center', dataIndex: 'fromSoftName', width: '8%' },
+  { title: '版本号', align: 'center', sorter: true, dataIndex: 'ver', width: '8%' },
+  { title: '版本key', align: 'center', dataIndex: 'vkey', width: '15%' },
+  { title: '更新时间', align: 'center', sorter: true, dataIndex: 'updTime', width: '10%', scopedSlots: { customRender: 'updTime' } },
+  { title: '更新模式', align: 'center', sorter: true, dataIndex: 'updType', width: '8%', scopedSlots: { customRender: 'updType' } },
+  { title: '状态', align: 'center', sorter: true, dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
+  { title: '更新日志', align: 'center', dataIndex: 'updLog', width: '20%', scopedSlots: { customRender: 'longText' } },
+  { title: '操作', dataIndex: 'action', align: 'center', scopedSlots: { customRender: 'action' } }
 ]
 
 export default {
   components: {
     EditForm
   },
-  mounted() {
+  mounted () {
     this.getSoftListEx()
   },
-  data() {
+  data () {
     return {
       data: [],
       pagination: {
@@ -236,28 +236,27 @@ export default {
       sorter0: { field: 'Id', order: 'descend' },
       loading: false,
       columns,
-      queryParam: {fromSoftId:0},
+      queryParam: { fromSoftId: 0 },
       visible: false,
 
-      getSubStr:(str,length=20)=>{
-        return str==null? "" : str.length<20 ? str : str.substr(0, length)+"…"
+      getSubStr: (str, length = 20) => {
+        return str == null ? '' : str.length < 20 ? str : str.substr(0, length) + '…'
       },
 
-      softListEx:[],
+      softListEx: [],
 
-      softId:0,
-      title:"版本管理",
-      behaviorType:1
+      softId: 0,
+      title: '版本管理',
+      behaviorType: 1
     }
   },
   methods: {
-    openForm(softId,title){
-      if(!softId){
-        this.$message.error("缺少软件id")
+    openForm (softId, title) {
+      if (!softId) {
+        this.$message.error('缺少软件id')
         return
       }
-      if(title)
-      {
+      if (title) {
         this.title = title
       }
       this.visible = true
@@ -265,70 +264,68 @@ export default {
       this.queryParam.fromSoftId = softId
       this.getDataList()
     },
-    getFormatDate(nS) {    
+    getFormatDate (nS) {
       return this.TimeHelper.getFormatDate(nS)
     },
-    handleTableChange(pagination, filters, sorter) {
+    handleTableChange (pagination, filters, sorter) {
       this.pagination = { ...pagination }
       this.filters = { ...filters }
-      this.sorter = { ...sorter.column?sorter:this.sorter0 }
+      this.sorter = { ...sorter.column ? sorter : this.sorter0 }
       this.getDataList()
     },
-    softChange(value){
-      if(value)
-        this.getDataList()
+    softChange (value) {
+      if (value) { this.getDataList() }
     },
-    getDataList() {
+    getDataList () {
       this.selectedRowKeys = []
       this.loading = true
       this.$http
         .post('/myauth/web/getVersionList', {
           pageIndex: this.pagination.current,
           pageSize: this.pagination.pageSize,
-          orders:[{
+          orders: [{
             column: this.sorter.order ? this.sorter.field || 'id' : null,
-            asc: this.sorter.order == "ascend" ? true : this.sorter.order=="descend" ? false : null
+            asc: this.sorter.order == 'ascend' ? true : this.sorter.order == 'descend' ? false : null
           }],
           // ...this.filters
           ...this.queryParam
         })
         .then(resJson => {
           this.loading = false
-          if(resJson.success){
-            let result = resJson.result
-            if(result.records){
+          if (resJson.success) {
+            const result = resJson.result
+            if (result.records) {
               this.data = result.records
             }
             const pagination = { ...this.pagination }
             pagination.total = result.total
             this.pagination = pagination
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
     },
-    hanldleAdd(softId) {
+    hanldleAdd (softId) {
       this.behaviorType = 1
-      this.$refs.editForm.openForm(softId,null,"新增版本")
+      this.$refs.editForm.openForm(softId, null, '新增版本')
     },
-    handleEdit(softId, vkey) {
+    handleEdit (softId, vkey) {
       this.behaviorType = 2
-      this.$refs.editForm.openForm(softId, vkey, "编辑版本")
+      this.$refs.editForm.openForm(softId, vkey, '编辑版本')
     },
-    handleDelete(id) {
-      var thisObj = this
+    handleDelete (id) {
+      const thisObj = this
       this.$confirm({
         title: '确认删除吗?',
-        onOk() {
+        onOk () {
           return new Promise((resolve, reject) => {
             thisObj.submitDelete(id, resolve, reject)
           }).catch(() => console.log('Oops errors!'))
         }
       })
     },
-    submitDelete(id, resolve, reject) {
-      this.$http.post('/myauth/web/delVersion', {id:id}).then(resJson => {
+    submitDelete (id, resolve, reject) {
+      this.$http.post('/myauth/web/delVersion', { id }).then(resJson => {
         resolve()
 
         if (resJson.success) {
@@ -340,26 +337,25 @@ export default {
         }
       })
     },
-    getSoftListEx(name=""){
-      this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
-        if(resJson.success){
+    getSoftListEx (name = '') {
+      this.$http.post('/myauth/web/getSoftListEx', { name }).then(resJson => {
+        if (resJson.success) {
           this.softListEx = resJson.result
-          if(resJson.result.length>0){
+          if (resJson.result.length > 0) {
             this.softId = resJson.result[0].id
             this.queryParam.fromSoftId = resJson.result[0].id
             this.getDataList()
           }
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
     },
-    filterOption(input, option) {
+    filterOption (input, option) {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
-      );
+      )
     }
   }
 }

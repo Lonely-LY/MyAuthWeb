@@ -47,7 +47,7 @@
                 <a-select-option
                   v-for="item in softListEx"
                   :key="item.id"
-                >{{item.name}}</a-select-option>
+                >{{ item.name }}</a-select-option>
               </a-select>
             </a-form-model-item>
           </a-col>
@@ -67,7 +67,7 @@
                 <a-select-option
                   v-for="item in roleList"
                   :key="item.id"
-                >{{item.name}}</a-select-option>
+                >{{ item.name }}</a-select-option>
               </a-select>
             </a-form-model-item>
           </a-col>
@@ -194,15 +194,15 @@
         slot-scope="text"
       >
         <span slot="title">
-          {{text}}
-        </span>{{getSubStr(text)}}
+          {{ text }}
+        </span>{{ getSubStr(text) }}
       </a-tooltip>
 
       <span
         slot="time"
         slot-scope="text"
       >
-        {{getFormatDate(text)}}
+        {{ getFormatDate(text) }}
       </span>
 
       <span
@@ -260,29 +260,29 @@
 import EditForm from './EditForm'
 
 const columns = [
-  { title: 'Id', align:'center', dataIndex: 'id', width: '8%'},
-  { title: '所属软件', align:'center', dataIndex: 'fromSoftName', width: '8%', scopedSlots: { customRender: 'longText' } },
-  { title: '账号', align:'center', dataIndex: 'user', width: '8%' },
-  { title: 'QQ', align:'center', dataIndex: 'qq', width: '8%' },
-  { title: '密码', align:'center', dataIndex: 'pass', width: '8%' },
-  { title: '角色名', align:'center', dataIndex: 'roleName', width: '8%' },
-  { title: '账户余额', align:'center', dataIndex: 'money', width: '8%' },
-  { title: '最后登录IP', align:'center', dataIndex: 'lastIp', width: '8%' },
-  { title: 'Token', align:'center', dataIndex: 'token', width: '8%' },
-  { title: '注册时间', align:'center', dataIndex: 'regTime', width: '8%', scopedSlots: { customRender: 'time' } },
-  { title: '最后登录时间', align:'center', dataIndex: 'lastTime', width: '8%', scopedSlots: { customRender: 'time' } },
-  { title: '状态', align:'center', sorter: true, dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
-  { title: '操作', dataIndex: 'action', align:'center', fixed: 'right', scopedSlots: { customRender: 'action' } }
+  { title: 'Id', align: 'center', dataIndex: 'id', width: '8%' },
+  { title: '所属软件', align: 'center', dataIndex: 'fromSoftName', width: '8%', scopedSlots: { customRender: 'longText' } },
+  { title: '账号', align: 'center', dataIndex: 'user', width: '8%' },
+  { title: 'QQ', align: 'center', dataIndex: 'qq', width: '8%' },
+  { title: '密码', align: 'center', dataIndex: 'pass', width: '8%' },
+  { title: '角色名', align: 'center', dataIndex: 'roleName', width: '8%' },
+  { title: '账户余额', align: 'center', dataIndex: 'money', width: '8%' },
+  { title: '最后登录IP', align: 'center', dataIndex: 'lastIp', width: '8%' },
+  { title: 'Token', align: 'center', dataIndex: 'token', width: '8%' },
+  { title: '注册时间', align: 'center', dataIndex: 'regTime', width: '8%', scopedSlots: { customRender: 'time' } },
+  { title: '最后登录时间', align: 'center', dataIndex: 'lastTime', width: '8%', scopedSlots: { customRender: 'time' } },
+  { title: '状态', align: 'center', sorter: true, dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
+  { title: '操作', dataIndex: 'action', align: 'center', fixed: 'right', scopedSlots: { customRender: 'action' } }
 ]
 
 export default {
   components: {
     EditForm
   },
-  mounted() {
+  mounted () {
     this.getSoftListEx()
   },
-  data() {
+  data () {
     return {
       data: [],
       pagination: {
@@ -298,83 +298,82 @@ export default {
       queryParam: {},
       visible: false,
 
-      getSubStr:(str,length=20)=>{
-        return (str==null || str=="") ? "(无)" : str.length<20 ? str : str.substr(0, length)+"…"
+      getSubStr: (str, length = 20) => {
+        return (str == null || str == '') ? '(无)' : str.length < 20 ? str : str.substr(0, length) + '…'
       },
-      softListEx:[],
-      roleList:[],
-      behaviorType:1,
-      entity:{
-        flag:1
+      softListEx: [],
+      roleList: [],
+      behaviorType: 1,
+      entity: {
+        flag: 1
       },
       layout: {
         labelCol: { span: 5 },
         wrapperCol: { span: 18 }
-      },
+      }
     }
   },
   methods: {
-    getFormatDate(nS) {    
+    getFormatDate (nS) {
       return this.TimeHelper.getFormatDate(nS)
     },
-    handleTableChange(pagination, filters, sorter) {
+    handleTableChange (pagination, filters, sorter) {
       this.pagination = { ...pagination }
       this.filters = { ...filters }
-      this.sorter = { ...sorter.column?sorter:this.sorter0 }
+      this.sorter = { ...sorter.column ? sorter : this.sorter0 }
       this.getDataList()
     },
-    getDataList() {
+    getDataList () {
       this.selectedRowKeys = []
       this.loading = true
       this.$http
         .post('/myauth/web/getAdminList', {
           pageIndex: this.pagination.current,
           pageSize: this.pagination.pageSize,
-          orders:[{
+          orders: [{
             column: this.sorter.order ? this.sorter.field || 'id' : null,
-            asc: this.sorter.order == "ascend" ? true : this.sorter.order=="descend" ? false : null
+            asc: this.sorter.order == 'ascend' ? true : this.sorter.order == 'descend' ? false : null
           }],
           // ...this.filters
           ...this.queryParam
         })
         .then(resJson => {
           this.loading = false
-          if(resJson.success){
-            let result = resJson.result
-            if(result.records){
+          if (resJson.success) {
+            const result = resJson.result
+            if (result.records) {
               this.data = result.records
             }
             const pagination = { ...this.pagination }
             pagination.total = result.total
             this.pagination = pagination
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
     },
-    hanldleAdd() {
+    hanldleAdd () {
       this.behaviorType = 1
-      this.$refs.editForm.openForm(null,  "新增管理员")
+      this.$refs.editForm.openForm(null, '新增管理员')
     },
-    handleEdit(id) {
+    handleEdit (id) {
       this.behaviorType = 2
-      this.$refs.editForm.openForm(id, "编辑管理员")
+      this.$refs.editForm.openForm(id, '编辑管理员')
     },
-    //奖惩行为
-    handleBehavior(id){
-      this.visible = true;
-      this.entity={}
+    // 奖惩行为
+    handleBehavior (id) {
+      this.visible = true
+      this.entity = {}
       this.entity.id = id
     },
-    submitBehavior(){
-      if(this.entity.flag==2){
-        this.entity.money = 0-this.entity.money
+    submitBehavior () {
+      if (this.entity.flag == 2) {
+        this.entity.money = 0 - this.entity.money
       }
       this.$http.post('/myauth/web/chaMoney', this.entity).then(resJson => {
         if (resJson.success) {
           this.$message.success(resJson.msg)
-          this.visible = false;
+          this.visible = false
 
           this.getDataList()
         } else {
@@ -382,19 +381,19 @@ export default {
         }
       })
     },
-    handleDelete(id) {
-      var thisObj = this
+    handleDelete (id) {
+      const thisObj = this
       this.$confirm({
         title: '确认删除吗?',
-        onOk() {
+        onOk () {
           return new Promise((resolve, reject) => {
             thisObj.submitDelete(id, resolve, reject)
           }).catch(() => console.log('Oops errors!'))
         }
       })
     },
-    submitDelete(id, resolve, reject) {
-      this.$http.post('/myauth/web/delAdmin', {id:id}).then(resJson => {
+    submitDelete (id, resolve, reject) {
+      this.$http.post('/myauth/web/delAdmin', { id }).then(resJson => {
         resolve()
 
         if (resJson.success) {
@@ -406,50 +405,47 @@ export default {
         }
       })
     },
-    getSoftListEx(name=""){
-      this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
-        if(resJson.success){
+    getSoftListEx (name = '') {
+      this.$http.post('/myauth/web/getSoftListEx', { name }).then(resJson => {
+        if (resJson.success) {
           this.softListEx = resJson.result
-          if(resJson.result.length>0){
+          if (resJson.result.length > 0) {
             // this.softId = resJson.result[0].id
             this.queryParam.fromSoftId = resJson.result[0].id
-            this.getRoleListEx("",this.queryParam.fromSoftId)
+            this.getRoleListEx('', this.queryParam.fromSoftId)
             this.getDataList()
           }
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
     },
-    getRoleListEx(name="", softId){
-      if(softId){
-        this.$http.post('/myauth/web/getRoleListEx', { name: name, fromSoftId:softId }).then(resJson => {
-          if(resJson.success){
+    getRoleListEx (name = '', softId) {
+      if (softId) {
+        this.$http.post('/myauth/web/getRoleListEx', { name, fromSoftId: softId }).then(resJson => {
+          if (resJson.success) {
             this.roleList = resJson.result
-            if(resJson.result.length>0){
+            if (resJson.result.length > 0) {
               // this.queryParam.role = resJson.result[0].id
             }
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
             console.error(resJson)
           }
         })
-      } 
+      }
     },
-    softChange(value){
-      if(value)
-        this.getRoleListEx("",value)
+    softChange (value) {
+      if (value) { this.getRoleListEx('', value) }
     },
-    roleChange(){
+    roleChange () {
       this.getDataList()
     },
-    filterOption(input, option) {
+    filterOption (input, option) {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
-      );
+      )
     }
   }
 }

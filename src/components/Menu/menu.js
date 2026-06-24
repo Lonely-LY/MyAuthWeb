@@ -152,8 +152,8 @@ export default {
   render () {
     const { mode, theme, menu } = this
     const props = {
-      mode: mode,
-      theme: theme,
+      mode,
+      theme,
       openKeys: this.openKeys
     }
     const on = {
@@ -172,7 +172,7 @@ export default {
     })
     // {...{ props, on: on }}
     return (
-      <Menu vModel={this.selectedKeys} {...{ props, on: on }}>
+      <Menu vModel={this.selectedKeys} {...{ props, on }}>
         {menuTree}
       </Menu>
     )

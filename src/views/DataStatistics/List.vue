@@ -19,19 +19,19 @@
         >
           <a-card>
             <div slot="title">软件信息： <a-select
-                v-model="queryParam.id"
-                allowClear
-                showSearch
-                :filterOption="filterOption"
-                placeholder="软件"
-                @change="softChange"
-                style="width:200px"
-              >
-                <a-select-option
-                  v-for="item in softListEx"
-                  :key="item.id"
-                >{{item.name}}</a-select-option>
-              </a-select>
+              v-model="queryParam.id"
+              allowClear
+              showSearch
+              :filterOption="filterOption"
+              placeholder="软件"
+              @change="softChange"
+              style="width:200px"
+            >
+              <a-select-option
+                v-for="item in softListEx"
+                :key="item.id"
+              >{{ item.name }}</a-select-option>
+            </a-select>
             </div>
             <a-form>
               <a-form-item label="软件名">
@@ -117,15 +117,15 @@
               slot-scope="text"
             >
               <span slot="title">
-                {{text}}
-              </span>{{getSubStr(text)}}
+                {{ text }}
+              </span>{{ getSubStr(text) }}
             </a-tooltip>
 
             <span
               slot="time"
               slot-scope="text"
             >
-              {{getFormatDate(text)}}
+              {{ getFormatDate(text) }}
             </span>
 
           </a-table>
@@ -171,15 +171,15 @@
               slot-scope="text"
             >
               <span slot="title">
-                {{text}}
-              </span>{{getSubStr(text)}}
+                {{ text }}
+              </span>{{ getSubStr(text) }}
             </a-tooltip>
 
             <span
               slot="time"
               slot-scope="text"
             >
-              {{getFormatDate(text)}}
+              {{ getFormatDate(text) }}
             </span>
 
           </a-table>
@@ -260,53 +260,54 @@
 
 <script>
 // import Chart from './Chart.vue'
-import * as echarts from 'echarts';
+import * as echarts from 'echarts'
 
 const columns = [
-  { title: '软件名', align:'center', dataIndex: 'fromSoftName', width: '8%' },
-  { title: '类型', align:'center', dataIndex: 'type', width: '8%' },
-  { title: '内容', align:'center', dataIndex: 'content', width: '8%', scopedSlots: { customRender: 'longText' } },
-  { title: '次数', align:'center', dataIndex: 'count', width: '8%' }
+  { title: '软件名', align: 'center', dataIndex: 'fromSoftName', width: '8%' },
+  { title: '类型', align: 'center', dataIndex: 'type', width: '8%' },
+  { title: '内容', align: 'center', dataIndex: 'content', width: '8%', scopedSlots: { customRender: 'longText' } },
+  { title: '次数', align: 'center', dataIndex: 'count', width: '8%' }
 ]
 
 const columns2 = [
-  { title: '软件名', align:'center', dataIndex: 'fromSoftName', width: '8%' },
-  { title: '设备信息', align:'center', dataIndex: 'deviceInfo', width: '8%' },
-  { title: '数量', align:'center', dataIndex: 'count', width: '8%' }
+  { title: '软件名', align: 'center', dataIndex: 'fromSoftName', width: '8%' },
+  { title: '设备信息', align: 'center', dataIndex: 'deviceInfo', width: '8%' },
+  { title: '数量', align: 'center', dataIndex: 'count', width: '8%' }
 ]
 
 export default {
   components: {
     // Chart
   },
-  mounted() {
-    let serverConfigJson = localStorage.getItem('serverConfig')
-    if(serverConfigJson){
+  mounted () {
+    const serverConfigJson = localStorage.getItem('serverConfig')
+    if (serverConfigJson) {
       this.settings = JSON.parse(serverConfigJson)
     }
     this.getSoftListEx()
-    //创建一个定时器，刷新页面，配置项
-    let refTime = this.settings.boardRefreshTime
-    if(refTime && refTime>0){
-      this.timer = setInterval(()=>{
+    // 创建一个定时器，刷新页面，配置项
+    const refTime = this.settings.boardRefreshTime
+    if (refTime && refTime > 0) {
+      this.timer = setInterval(() => {
+        console.info('自动刷新获取数据中，刷新周期(ms)：', refTime)
         this.init()
-      }, refTime);
+      }, refTime)
     }
   },
   beforeRouteLeave (to, from, next) {
     // 销毁组件，避免通过vue-router再次进入时，仍是上次的history缓存的状态
     this.$destroy(true)
-    clearInterval(this.timer);
+    clearInterval(this.timer)
     next()
   },
-  data() {
+  data () {
     return {
       timer: 0,
       data: [],
       data2: [],
-      entity:{},
-      selectedRowKeys:[],
-      selectedRowKeys2:[],
+      entity: {},
+      selectedRowKeys: [],
+      selectedRowKeys2: [],
       pagination: {
         current: 1,
         pageSize: 10,
@@ -333,86 +334,85 @@ export default {
       queryParam: {},
       visible: false,
 
-      getSubStr:(str,length=20)=>{
-        return str==null? "" : str.length<20 ? str : str.substr(0, length)+"…"
+      getSubStr: (str, length = 20) => {
+        return str == null ? '' : str.length < 20 ? str : str.substr(0, length) + '…'
       },
-      softListEx:[],
-      verList:[],
-      eventList:[],
+      softListEx: [],
+      verList: [],
+      eventList: [],
 
-      softId:"",
-      title:"",
-      behaviorType:1,
+      softId: '',
+      title: '',
+      behaviorType: 1,
 
-      userDatNewData:[],
+      userDatNewData: [],
 
-      settings:{}
+      settings: {}
     }
   },
   methods: {
-    init(){
-      this.pagination={
+    init () {
+      this.pagination = {
         current: 1,
         pageSize: 10,
         showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
-      },
-      this.pagination2={
+      }
+      this.pagination2 = {
         current: 1,
         pageSize: 10,
         showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
-      },
+      }
       this.getUserDatNew()
       this.getUserDistribution()
       this.getCardDistribution()
       this.getBanTypeCount()
       this.getDataList()
     },
-    getFormatDate(nS) {    
+    getFormatDate (nS) {
       return this.TimeHelper.getFormatDate(nS)
     },
-    handleTableChange(pagination, filters, sorter) {
+    handleTableChange (pagination, filters, sorter) {
       this.pagination = { ...pagination }
       this.filters = { ...filters }
-      this.sorter = { ...sorter.column?sorter:this.sorter0 }
+      this.sorter = { ...sorter.column ? sorter : this.sorter0 }
       this.getDataRanking()
     },
-     handleTableChange2(pagination, filters, sorter) {
+     handleTableChange2 (pagination, filters, sorter) {
       this.pagination2 = { ...pagination }
       this.filters2 = { ...filters }
       this.sorter2 = { ...sorter }
       this.getUserDeviceInfoRanking()
     },
-    getDataList() {
-      this.pagination={
+    getDataList () {
+      this.pagination = {
         current: 1,
         pageSize: 10,
         showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
-      },
-      this.pagination2={
+      }
+      this.pagination2 = {
         current: 1,
         pageSize: 10,
         showTotal: (total, range) => `总数:${total} 当前:${range[0]}-${range[1]}`
-      },
+      }
       this.getSoftStatisData()
       this.getDataRanking()
       this.getUserDeviceInfoRanking()
     },
-    getSoftStatisData(){
+    getSoftStatisData () {
       this.entity = {}
       this.$http.post('/myauth/web/getSoftStatisData', { id: this.queryParam.id }).then(resJson => {
-        if(resJson.success){
+        if (resJson.success) {
           this.entity = resJson.result
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
     },
-    setRowKey(o){
-      return {id:Math.random(),...o}
+    setRowKey (o) {
+      return { id: Math.random(), ...o }
     },
-    getDataRanking(){
+    getDataRanking () {
       this.selectedRowKeys = []
       this.data = []
       this.loading = true
@@ -420,30 +420,29 @@ export default {
         .post('/myauth/web/getDataRanking', {
           pageIndex: this.pagination.current,
           pageSize: this.pagination.pageSize,
-          orders:[{
+          orders: [{
             column: this.sorter.order ? this.sorter.field || 'id' : null,
-            asc: this.sorter.order == "ascend" ? true : this.sorter.order=="descend" ? false : null
+            asc: this.sorter.order == 'ascend' ? true : this.sorter.order == 'descend' ? false : null
           }],
           // ...this.filters
           ...this.queryParam
         })
         .then(resJson => {
           this.loading = false
-          if(resJson.success){
-            let result = resJson.result
-            if(result.list && result.list.length){
+          if (resJson.success) {
+            const result = resJson.result
+            if (result.list && result.list.length) {
               this.data = result.list.map(this.setRowKey)
             }
             const pagination = { ...this.pagination }
             pagination.total = result.total
             this.pagination = pagination
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
     },
-    getUserDeviceInfoRanking(){
+    getUserDeviceInfoRanking () {
       this.selectedRowKeys2 = []
       this.data2 = []
       this.loading2 = true
@@ -451,61 +450,56 @@ export default {
         .post('/myauth/web/getUserDeviceInfoRanking', {
           pageIndex: this.pagination2.current,
           pageSize: this.pagination2.pageSize,
-          orders2:{
+          orders2: {
             column: this.sorter.order ? this.sorter.field || 'id' : null,
-            asc: this.sorter.order == "ascend" ? true : this.sorter.order=="descend" ? false : null
+            asc: this.sorter.order == 'ascend' ? true : this.sorter.order == 'descend' ? false : null
           },
           // ...this.filters
           ...this.queryParam
         })
         .then(resJson => {
           this.loading2 = false
-          if(resJson.success){
+          if (resJson.success) {
             let result = []
             result = resJson.result
-             if(result.list && result.list.length){
+             if (result.list && result.list.length) {
               this.data2 = result.list.map(this.setRowKey)
             }
             const pagination = { ...this.pagination2 }
             pagination.total = result.total
             this.pagination2 = pagination
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
     },
-    getSoftListEx(name=""){
-      this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
-        if(resJson.success){
+    getSoftListEx (name = '') {
+      this.$http.post('/myauth/web/getSoftListEx', { name }).then(resJson => {
+        if (resJson.success) {
           this.softListEx = resJson.result
-          if(resJson.result.length>0){
+          if (resJson.result.length > 0) {
             // this.softId = resJson.result[0].id
             this.queryParam.id = resJson.result[0].id
             this.init()
           }
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
     },
-    softChange(value){
-      if(value)
-        this.getDataList()
+    softChange (value) {
+      if (value) { this.getDataList() }
     },
-    filterOption(input, option) {
+    filterOption (input, option) {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
-      );
+      )
     },
-    setLineData(id, data, xField, yField, titleText="未设置标题"){
-      var chartDom = document.getElementById(id);
-      var myChart = echarts.init(chartDom);
-      var option;
-
-      option = {
+    setLineData (id, data, xField, yField, titleText = '未设置标题') {
+      const chartDom = document.getElementById(id)
+      const myChart = echarts.init(chartDom)
+      const option = {
         title: {
           text: titleText,
           // subtext: 'Fake Data',
@@ -518,23 +512,21 @@ export default {
         },
         xAxis: { type: 'category' },
         yAxis: {},
-        series: [{ 
+        series: [{
           type: 'line',
           encode: {
             x: xField,
             y: yField
-          } 
+          }
         }]
-      };
+      }
 
-      option && myChart.setOption(option);
+      option && myChart.setOption(option)
     },
-    setPieData(id, data, itemName, value, titleText="未设置标题"){
-      var chartDom = document.getElementById(id);
-      var myChart = echarts.init(chartDom);
-      var option;
-
-      option = {
+    setPieData (id, data, itemName, value, titleText = '未设置标题') {
+      const chartDom = document.getElementById(id)
+      const myChart = echarts.init(chartDom)
+      const option = {
         title: {
           text: titleText,
           // subtext: 'Fake Data',
@@ -555,21 +547,19 @@ export default {
             type: 'pie',
             radius: '50%',
             encode: {
-              itemName: itemName,
-              value: value
+              itemName,
+              value
             }
           }
         ]
-      };
+      }
 
-      option && myChart.setOption(option);
+      option && myChart.setOption(option)
     },
-    setBarData(id, data, xField, yField, titleText="未设置标题"){
-      var chartDom = document.getElementById(id);
-      var myChart = echarts.init(chartDom);
-      var option;
-
-      option = {
+    setBarData (id, data, xField, yField, titleText = '未设置标题') {
+      const chartDom = document.getElementById(id)
+      const myChart = echarts.init(chartDom)
+      const option = {
         title: {
           text: titleText,
           // subtext: 'Fake Data',
@@ -582,73 +572,69 @@ export default {
         },
         xAxis: { type: 'category' },
         yAxis: {},
-        series: [{ 
+        series: [{
           type: 'bar',
           encode: {
             x: xField,
             y: yField
-          } 
+          }
         }]
-      };
+      }
 
-      option && myChart.setOption(option);
+      myChart.setOption(option)
     },
-    getUserDatNew(){
+    getUserDatNew () {
       this.spinning1 = true
       this.$http.get('/myauth/web/getUserDatNew').then(resJson => {
         this.spinning1 = false
-        if(resJson.success){
-          if(resJson.result.list.length>0){
-            this.setLineData("userDatNew", resJson.result.list, 'date', 'count', '近7天每日新增用户数')
+        if (resJson.success) {
+          if (resJson.result.list.length > 0) {
+            this.setLineData('userDatNew', resJson.result.list, 'date', 'count', '近7天每日新增用户数')
           }
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
         }
       })
     },
-    getUserDistribution(){
+    getUserDistribution () {
       this.spinning2 = true
       this.$http.get('/myauth/web/getUserDistribution').then(resJson => {
         this.spinning2 = false
-        if(resJson.success){
-          if(resJson.result.list.length>0){
-            this.setPieData("userDistribution",resJson.result.list, 'fromSoftName', 'count', '用户分布比例')
+        if (resJson.success) {
+          if (resJson.result.list.length > 0) {
+            this.setPieData('userDistribution', resJson.result.list, 'fromSoftName', 'count', '用户分布比例')
           }
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
         }
       })
     },
-    getCardDistribution(){
+    getCardDistribution () {
       this.spinning3 = true
       this.$http.get('/myauth/web/getCardDistribution').then(resJson => {
         this.spinning3 = false
-        if(resJson.success){
-          if(resJson.result.list.length>0){
-            this.setPieData("cardDistribution",resJson.result.list, 'desc', 'count', '卡密状态比例')
+        if (resJson.success) {
+          if (resJson.result.list.length > 0) {
+            this.setPieData('cardDistribution', resJson.result.list, 'desc', 'count', '卡密状态比例')
           }
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
         }
       })
     },
-    getBanTypeCount(){
+    getBanTypeCount () {
       this.spinning4 = true
       this.$http.get('/myauth/web/getBanTypeCount').then(resJson => {
         this.spinning4 = false
-        if(resJson.success){
-          if(resJson.result.list.length>0){
-            this.setPieData("banTypeCount",resJson.result.list, 'type', 'count', '封禁类型数量')
+        if (resJson.success) {
+          if (resJson.result.list.length > 0) {
+            this.setPieData('banTypeCount', resJson.result.list, 'type', 'count', '封禁类型数量')
           }
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
         }
       })
-    },
+    }
   }
 }
 </script>

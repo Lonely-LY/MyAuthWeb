@@ -1,5 +1,6 @@
 // ie polyfill
-import '@babel/polyfill'
+import 'core-js/stable'
+import 'regenerator-runtime/runtime'
 
 import Vue from 'vue'
 import App from './App.vue'
@@ -20,7 +21,7 @@ import TimeHelper from '@/utils/helper/TimeHelper'
 
 import moment from 'moment'
 Vue.prototype.$moment = moment
-moment.prototype.toJSON = function () { return moment(this).format("YYYY-MM-DD HH:mm:ss") }
+moment.prototype.toJSON = function () { return moment(this).format('YYYY-MM-DD HH:mm:ss') }
 
 Vue.config.productionTip = false
 

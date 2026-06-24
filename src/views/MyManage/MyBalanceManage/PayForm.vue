@@ -78,13 +78,13 @@ export default {
       type: Function,
       default: null
     },
-    /**行为，1新增，2更新 */
-    behaviorType:{
-      type:Number,
+    /** 行为，1新增，2更新 */
+    behaviorType: {
+      type: Number,
       default: 1
     }
   },
-  data() {
+  data () {
     return {
       layout: {
         labelCol: { span: 5 },
@@ -93,50 +93,49 @@ export default {
       visible: false,
       confirmLoading: false,
       entity: {},
-      title:"订单信息",
-      timer: 0,
+      title: '订单信息',
+      timer: 0
     }
   },
-  mounted(){
+  mounted () {
   },
   methods: {
-    init() {
+    init () {
       this.visible = true
       this.entity = {}
       this.$nextTick(() => {
-        this.$refs['form'].clearValidate()
+        this.$refs.form.clearValidate()
       })
-      //创建一个定时器，刷新订单状态
-      var refTime = 3000
-      if(refTime > 0){
-        this.timer = setInterval(()=>{
-          console.info("自动刷新获取订单数据中，刷新周期(ms)：",refTime)
+      // 创建一个定时器，刷新订单状态
+      const refTime = 3000
+      if (refTime > 0) {
+        this.timer = setInterval(() => {
+          console.info('自动刷新获取订单数据中，刷新周期(ms)：', refTime)
           this.getEpayOrder()
-        }, refTime);
+        }, refTime)
       }
     },
-    openForm(entity) {
+    openForm (entity) {
       this.init()
       this.entity = entity
     },
-    afterClose(){
-      clearInterval(this.timer);
+    afterClose () {
+      clearInterval(this.timer)
       this.afterSubmit()
     },
-    handleSubmit() {
+    handleSubmit () {
     },
-    getEpayOrder(){
+    getEpayOrder () {
       this.confirmLoading = true
       if (this.entity.outTradeNo) {
-        this.$http.post('/myauth/web/getEpayOrder', { outTradeNo:this.entity.outTradeNo }).then(resJson => {
+        this.$http.post('/myauth/web/getEpayOrder', { outTradeNo: this.entity.outTradeNo }).then(resJson => {
           this.confirmLoading = false
-          if(resJson.success){
+          if (resJson.success) {
             this.entity = resJson.result
-            if(resJson.result && resJson.result.status==1){
+            if (resJson.result && resJson.result.status == 1) {
               clearInterval(this.timer)
             }
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })

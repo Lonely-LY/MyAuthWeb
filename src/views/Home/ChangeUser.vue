@@ -7,7 +7,7 @@
     @cancel="()=>{this.visible=false}"
   >
     <div slot="title">
-      {{title}}
+      {{ title }}
       <!-- <a-tooltip>
         <div slot="title">
           <pre>填写说明：
@@ -98,7 +98,7 @@
             <a-select-option
               v-for="item in softListEx"
               :key="item.skey"
-            >{{item.name}}</a-select-option>
+            >{{ item.name }}</a-select-option>
           </a-select>
         </a-form-model-item>
       </a-form-model>
@@ -108,7 +108,7 @@
 
 <script>
 export default {
-  data() {
+  data () {
     return {
       layout: {
         labelCol: { span: 5 },
@@ -117,35 +117,35 @@ export default {
       visible: false,
       confirmLoading: false,
       entity: {},
-      softListEx:[],
+      softListEx: [],
       rules: {
         user: [{ required: true, message: '必填' }],
         newUser: [{ required: true, message: '必填' }],
-        skey: [{ required: true, message: '必填' }],
+        skey: [{ required: true, message: '必填' }]
       },
-      title:"修改用户"
+      title: '修改用户'
     }
   },
   methods: {
-    init() {
+    init () {
       this.visible = true
       this.entity = {}
       this.$nextTick(() => {
-        this.$refs['form'].clearValidate()
+        this.$refs.form.clearValidate()
       })
       this.getSoftListEx()
     },
-    openForm() {
+    openForm () {
       this.init()
     },
-    handleSubmit() {
-      this.$refs['form'].validate(valid => {
+    handleSubmit () {
+      this.$refs.form.validate(valid => {
         if (!valid) {
           return
         }
-        let url = "/myauth/web/selfChangeUser";
+        const url = '/myauth/web/selfChangeUser'
         this.confirmLoading = true
-        if(url){
+        if (url) {
           this.$http.post(url, this.entity).then(resJson => {
             this.confirmLoading = false
 
@@ -159,22 +159,21 @@ export default {
         }
       })
     },
-    getSoftListEx(){
+    getSoftListEx () {
       this.$http.get('/myauth/web/getSoftListSimple').then(resJson => {
-        if(resJson.success){
+        if (resJson.success) {
           this.softListEx = resJson.result
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
     },
-    filterOption(input, option) {
+    filterOption (input, option) {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
-      );
-    },
+      )
+    }
   }
 }
 </script>

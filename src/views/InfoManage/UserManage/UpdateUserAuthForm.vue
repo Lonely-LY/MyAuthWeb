@@ -1,5 +1,10 @@
 <template>
-  <a-modal :title="this.title" width="40%" :visible="visible" :confirmLoading="confirmLoading" @ok="handleSubmit"
+  <a-modal
+    :title="this.title"
+    width="40%"
+    :visible="visible"
+    :confirmLoading="confirmLoading"
+    @ok="handleSubmit"
     @cancel="() => { this.visible = false }">
     <a-spin :spinning="confirmLoading">
       <a-form-model ref="form" :model="entity" :rules="rules" v-bind="layout">
@@ -73,7 +78,7 @@ export default {
       default: null
     }
   },
-  data() {
+  data () {
     return {
       layout: {
         labelCol: { span: 8 },
@@ -82,7 +87,7 @@ export default {
       visible: false,
       confirmLoading: false,
       entity: {},
-      title: "批量授权页面",
+      title: '批量授权页面',
       getSubStr: (str, length = 20) => {
         return str == null || str == '' ? '-' : str.length < length ? str : str.substr(0, length) + '…'
       },
@@ -93,55 +98,55 @@ export default {
       softListEx: []
     }
   },
-  mounted() {
-    this.getSoftListEx();
+  mounted () {
+    this.getSoftListEx()
   },
   methods: {
     moment,
-    openForm() {
-      this.entity = {};
-      this.visible = true;
+    openForm () {
+      this.entity = {}
+      this.visible = true
     },
-    getSoftListEx(name = "") {
-      this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
+    getSoftListEx (name = '') {
+      this.$http.post('/myauth/web/getSoftListEx', { name }).then(resJson => {
         if (resJson.success) {
           this.softListEx = resJson.result
-        }
-        else {
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
     },
-    filterOption(input, option) {
+    filterOption (input, option) {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
-      );
+      )
     },
-    handleSubmit() {
+    handleSubmit () {
       const modal = Modal.confirm({
-        okText: "确定", cancelText: "取消", content: "是否进行批量授权操作",
+        okText: '确定',
+cancelText: '取消',
+content: '是否进行批量授权操作',
         onOk: () => {
-          modal.destroy();
+          modal.destroy()
           if (!this.entity.updPoint && !this.entity.updAuthTime) {
-            this.$message.warning("点数变动或时间变动至少选一项");
-            return;
+            this.$message.warning('点数变动或时间变动至少选一项')
+            return
           }
-          this.confirmLoading = true;
+          this.confirmLoading = true
           this.$http.post('/myauth/web/updateUserAuthInfo', this.entity).then(resJson => {
-            this.confirmLoading = false;
+            this.confirmLoading = false
             if (resJson.success) {
               this.$message.success(resJson.msg)
-              this.visible = false;
-            }
-            else {
+              this.visible = false
+            } else {
               this.$message.error(resJson.msg)
               console.error(resJson)
             }
-            this.afterSubmit();
+            this.afterSubmit()
           })
         }
-      });
+      })
     }
   }
 }

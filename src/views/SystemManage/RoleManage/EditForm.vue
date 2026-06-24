@@ -39,7 +39,7 @@
             <a-select-option
               v-for="item in softListEx"
               :key="item.id"
-            >{{item.name}}</a-select-option>
+            >{{ item.name }}</a-select-option>
           </a-select>
         </a-form-model-item>
         <a-form-model-item
@@ -78,13 +78,13 @@ export default {
       type: Function,
       default: null
     },
-    /**行为，1新增，2更新 */
-    behaviorType:{
-      type:Number,
+    /** 行为，1新增，2更新 */
+    behaviorType: {
+      type: Number,
       default: 1
     }
   },
-  data() {
+  data () {
     return {
       layout: {
         labelCol: { span: 5 },
@@ -98,82 +98,80 @@ export default {
         // fromSoftId: [{ required: true, message: '必填' }],
         discount: [{ required: true, message: '必填' }]
       },
-      softListEx:[],
-      title:"编辑菜单",
-      menuTreeData:[],
-      replaceFields:{children:'children', title:'title', key:'id', value: 'id' }
+      softListEx: [],
+      title: '编辑菜单',
+      menuTreeData: [],
+      replaceFields: { children: 'children', title: 'title', key: 'id', value: 'id' }
     }
   },
-  mounted(){
+  mounted () {
   },
   methods: {
     moment,
-    init() {
+    init () {
       this.visible = true
       this.entity = {}
       this.$nextTick(() => {
-        this.$refs['form'].clearValidate()
+        this.$refs.form.clearValidate()
       })
       this.getMenuTreeData()
       this.getSoftListEx()
     },
-    openForm(id, title) {
+    openForm (id, title) {
       this.init()
       if (id) {
-        this.$http.post('/myauth/web/getRole', { id:id }).then(resJson => {
-          if(resJson.success){
+        this.$http.post('/myauth/web/getRole', { id }).then(resJson => {
+          if (resJson.success) {
             this.entity = resJson.result
-            let fromSoftIdArr = this.entity.fromSoftId
-            this.entity.fromSoftId = fromSoftIdArr.split(',');
+            const fromSoftIdArr = this.entity.fromSoftId
+            this.entity.fromSoftId = fromSoftIdArr.split(',')
 
-            if(this.entity.fromSoftId.length == 1 && this.entity.fromSoftId[0] == "0"){
-              this.entity.fromSoftId = "超级管理员"
-            }else{
-              for(var i = 0; i < this.entity.fromSoftId.length; i++){
+            if (this.entity.fromSoftId.length == 1 && this.entity.fromSoftId[0] == '0') {
+              this.entity.fromSoftId = '超级管理员'
+            } else {
+              for (let i = 0; i < this.entity.fromSoftId.length; i++) {
                 this.entity.fromSoftId[i] = this.entity.fromSoftId[i] * 1
               }
             }
-            
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
       }
-      if(title){
+      if (title) {
         this.title = title
       }
     },
-    handleSubmit() {
-      this.$refs['form'].validate(valid => {
+    handleSubmit () {
+      this.$refs.form.validate(valid => {
         if (!valid) {
           return
         }
-        let arr = this.entity.fromSoftId
-        if(!arr || arr == "" || arr == "超级管理员"){
+        const arr = this.entity.fromSoftId
+        if (!arr || arr == '' || arr == '超级管理员') {
           this.entity.fromSoftId = 0
-        }else{
-          if(arr.length == 1 && arr[0] != "超级管理员"){
+        } else {
+          if (arr.length == 1 && arr[0] != '超级管理员') {
             this.entity.fromSoftId = arr[0]
-          }else{
-            this.entity.fromSoftId = ""
-            for(var i = 0; i < arr.length; i++){
-              if(arr[i] == "超级管理员"){
+          } else {
+            this.entity.fromSoftId = ''
+            for (let i = 0; i < arr.length; i++) {
+              if (arr[i] == '超级管理员') {
                 continue
               }
-              if(i < arr.length - 1){
+              if (i < arr.length - 1) {
                 this.entity.fromSoftId = this.entity.fromSoftId + arr[i]
-                this.entity.fromSoftId = this.entity.fromSoftId + ","
-              }else{
+                this.entity.fromSoftId = this.entity.fromSoftId + ','
+              } else {
                 this.entity.fromSoftId = this.entity.fromSoftId + arr[i]
               }
             }
           }
         }
 
-        let url = this.behaviorType==1 ? "/myauth/web/addRole" : this.behaviorType==2 ? "/myauth/web/updRole" : "";
+        const url = this.behaviorType == 1 ? '/myauth/web/addRole' : this.behaviorType == 2 ? '/myauth/web/updRole' : ''
         this.confirmLoading = true
-        if(url){
+        if (url) {
           this.$http.post(url, this.entity).then(resJson => {
             this.confirmLoading = false
 
@@ -188,37 +186,35 @@ export default {
         }
       })
     },
-    getMenuTreeData(){
+    getMenuTreeData () {
       this.$http
         .get('/myauth/web/getMenuListAll')
         .then(resJson => {
           this.loading = false
-          if(resJson.success){
+          if (resJson.success) {
             this.menuTreeData = resJson.result
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
     },
-    getSoftListEx(name=""){
-      this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
-        if(resJson.success){
+    getSoftListEx (name = '') {
+      this.$http.post('/myauth/web/getSoftListEx', { name }).then(resJson => {
+        if (resJson.success) {
           this.softListEx = resJson.result
-          if(resJson.result.length>0){
+          if (resJson.result.length > 0) {
             this.softId = resJson.result[0].id
           }
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
     },
-    filterOption(input, option) {
+    filterOption (input, option) {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
-      );
+      )
     }
   }
 }

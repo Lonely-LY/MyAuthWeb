@@ -30,17 +30,17 @@ export default {
     name: 'ls',
     storage: 'local'
   },
-  projectName: process.env.VUE_APP_ProjectName,//项目名
-  desktopPath: process.env.VUE_APP_DesktopPath,//首页路径
-  publishRootUrl: process.env.VUE_APP_PublishRootUrl,//发布后接口根地址
-  localRootUrl: process.env.VUE_APP_LocalRootUrl,//本地调试接口根地址
-  apiTimeout: parseInt(process.env.VUE_APP_ApiTimeout),//接口超时时间ms
-  devPort: parseInt(process.env.VUE_APP_DevPort), //本地开发启动端口
+  projectName: process.env.VUE_APP_ProjectName, // 项目名
+  desktopPath: process.env.VUE_APP_DesktopPath, // 首页路径
+  publishRootUrl: process.env.VUE_APP_PublishRootUrl, // 发布后接口根地址
+  localRootUrl: process.env.VUE_APP_LocalRootUrl, // 本地调试接口根地址
+  apiTimeout: parseInt(process.env.VUE_APP_ApiTimeout), // 接口超时时间ms
+  devPort: parseInt(process.env.VUE_APP_DevPort), // 本地开发启动端口
   appId: process.env.VUE_APP_AppId,
   appSecret: process.env.VUE_APP_AppSecret,
   internetContentProvider: process.env.VUE_APP_InternetContentProvider,
   copyright: process.env.VUE_APP_Copyright,
   slogan: process.env.VUE_APP_Slogan,
-  boardRefreshTime: parseInt(process.env.VUE_APP_BoardRefreshTime),//看板自动刷新时间ms
-  projectVersion: process.env.VUE_APP_ProjectVersion,
+  boardRefreshTime: parseInt(process.env.VUE_APP_BoardRefreshTime), // 看板自动刷新时间ms
+  projectVersion: process.env.VUE_APP_ProjectVersion
 }

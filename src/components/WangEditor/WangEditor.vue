@@ -19,15 +19,15 @@ export default {
       type: String
     }
   },
-  data() {
+  data () {
     return {
       editor: null,
       editorContent: null,
-      isChange: false //是否为内部触发
+      isChange: false // 是否为内部触发
     }
   },
   watch: {
-    value(val) {
+    value (val) {
       // 仅处理外部触发,解决光标闪烁问题
       if (!this.isChange) {
         this.editor.txt.html(val)
@@ -35,11 +35,11 @@ export default {
       this.isChange = false
     }
   },
-  mounted() {
+  mounted () {
     this.initEditor()
   },
   methods: {
-    initEditor() {
+    initEditor () {
       this.editor = new WEditor(this.$refs.editor)
 
       this.editor.customConfig.uploadImgShowBase64 = true // base 64 存储图片
@@ -49,7 +49,7 @@ export default {
       this.editor.customConfig.uploadImgMaxLength = 1 // 限制一次最多上传 1 张图片
       this.editor.customConfig.uploadImgTimeout = 3 * 60 * 1000 // 设置超时时间
       this.editor.customConfig.uploadImgHooks = {
-        customInsert: function(insertImg, result, editor) {
+        customInsert: function (insertImg, result, editor) {
           insertImg(result.url)
         }
       }

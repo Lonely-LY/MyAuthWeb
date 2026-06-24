@@ -28,7 +28,7 @@
             <a-select-option
               v-for="item in softListEx"
               :key="item.id"
-            >{{item.name}}</a-select-option>
+            >{{ item.name }}</a-select-option>
           </a-select>
         </a-form-model-item>
         <a-form-model-item
@@ -135,20 +135,20 @@
 </template>
 
 <script>
-var uuid = require('node-uuid')
+const uuid = require('node-uuid')
 export default {
   props: {
     afterSubmit: {
       type: Function,
       default: null
     },
-    /**行为，1新增，2更新 */
-    behaviorType:{
-      type:Number,
+    /** 行为，1新增，2更新 */
+    behaviorType: {
+      type: Number,
       default: 1
     }
   },
-  data() {
+  data () {
     return {
       layout: {
         labelCol: { span: 5 },
@@ -162,63 +162,62 @@ export default {
         ver: [{ required: true, message: '必填' }],
         status: [{ required: true, message: '必填' }],
         updLog: [{ required: true, message: '必填' }],
-        updType: [{ required: true, message: '必填' }],
+        updType: [{ required: true, message: '必填' }]
       },
-      fromSoftId:0,
-      softListEx:[],
-      vkey:"",
-      title:"编辑版本",
-      
-      isAddMsg:false
+      fromSoftId: 0,
+      softListEx: [],
+      vkey: '',
+      title: '编辑版本',
+
+      isAddMsg: false
     }
   },
   methods: {
-    init() {
+    init () {
       this.visible = true
       this.entity = {}
       this.$nextTick(() => {
-        this.$refs['form'].clearValidate()
+        this.$refs.form.clearValidate()
       })
       this.getSoftListEx()
       // if(this.behaviorType==1){
       //   this.creatUuid()
       // }
     },
-    openForm(softId, vkey, title) {
+    openForm (softId, vkey, title) {
       this.init()
-      if(softId){
+      if (softId) {
         this.fromSoftId = softId
-        //修改
+        // 修改
         if (vkey) {
           this.vkey = vkey
-          this.$http.post('/myauth/web/getVersion', { vkey:vkey }).then(resJson => {
-            if(resJson.success){
+          this.$http.post('/myauth/web/getVersion', { vkey }).then(resJson => {
+            if (resJson.success) {
               this.entity = resJson.result
-              this.$nextTick(()=>{
+              this.$nextTick(() => {
                 this.entity.fromSoftId = softId
               })
-            }
-            else{
+            } else {
               this.$message.error(resJson.msg)
               console.error(resJson)
             }
           })
         }
       }
-      if(title){
+      if (title) {
         this.title = title
       }
     },
-    handleSubmit() {
-      this.$refs['form'].validate(valid => {
+    handleSubmit () {
+      this.$refs.form.validate(valid => {
         if (!valid) {
           return
         }
-        let url = this.behaviorType==1 ? "/myauth/web/addVersion" : this.behaviorType==2 ? "/myauth/web/updVersion" : "";
-        url = this.isAddMsg ? "/myauth/web/addVersionAndMsg" : url
+        let url = this.behaviorType == 1 ? '/myauth/web/addVersion' : this.behaviorType == 2 ? '/myauth/web/updVersion' : ''
+        url = this.isAddMsg ? '/myauth/web/addVersionAndMsg' : url
         this.isAddMsg = false
         this.confirmLoading = true
-        if(url){
+        if (url) {
           this.$http.post(url, this.entity).then(resJson => {
             this.confirmLoading = false
 
@@ -233,26 +232,25 @@ export default {
         }
       })
     },
-    getSoftListEx(name=""){
-      this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
-        if(resJson.success){
+    getSoftListEx (name = '') {
+      this.$http.post('/myauth/web/getSoftListEx', { name }).then(resJson => {
+        if (resJson.success) {
           this.softListEx = resJson.result
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
     },
-    filterOption(input, option) {
+    filterOption (input, option) {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
-      );
+      )
     },
-    creatUuid(){
-      let uid = uuid.v4()
+    creatUuid () {
+      const uid = uuid.v4()
       this.entity.vkey = uid.toUpperCase()
-      let entity = {...this.entity}
+      const entity = { ...this.entity }
       this.entity = entity
     }
   }

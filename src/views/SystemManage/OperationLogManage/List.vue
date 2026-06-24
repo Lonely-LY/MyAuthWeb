@@ -131,15 +131,15 @@
         slot-scope="text"
       >
         <span slot="title">
-          {{text}}
-        </span>{{getSubStr(text)}}
+          {{ text }}
+        </span>{{ getSubStr(text) }}
       </a-tooltip>
 
       <span
         slot="time"
         slot-scope="text"
       >
-        {{getFormatDate(text)}}
+        {{ getFormatDate(text) }}
       </span>
 
     </a-table>
@@ -151,12 +151,12 @@
 // import EditForm from './EditForm'
 
 const columns = [
-  { title: 'ID', align:'center', dataIndex: 'id', width: '5%' },
-  { title: '操作账号', align:'center', dataIndex: 'operationUser', width: '8%' },
-  { title: '操作UA', align:'center', dataIndex: 'operationUa', width: '8%', scopedSlots: { customRender: 'longText' }},
-  { title: '操作IP', align:'center', dataIndex: 'operationIp', width: '8%' },
-  { title: '操作时间', align:'center', dataIndex: 'operationTime', width: '8%', scopedSlots: { customRender: 'time' }},
-  { title: '操作内容', align:'center', dataIndex: 'operationType', width: '15%'},
+  { title: 'ID', align: 'center', dataIndex: 'id', width: '5%' },
+  { title: '操作账号', align: 'center', dataIndex: 'operationUser', width: '8%' },
+  { title: '操作UA', align: 'center', dataIndex: 'operationUa', width: '8%', scopedSlots: { customRender: 'longText' } },
+  { title: '操作IP', align: 'center', dataIndex: 'operationIp', width: '8%' },
+  { title: '操作时间', align: 'center', dataIndex: 'operationTime', width: '8%', scopedSlots: { customRender: 'time' } },
+  { title: '操作内容', align: 'center', dataIndex: 'operationType', width: '15%' }
 
   // { title: '操作', dataIndex: 'action', align:'center', scopedSlots: { customRender: 'action' } }
 ]
@@ -165,13 +165,13 @@ export default {
   components: {
     // EditForm
   },
-  mounted() {
+  mounted () {
     this.getDataList()
   },
-  data() {
+  data () {
     return {
       data: [],
-      iconType:"down",
+      iconType: 'down',
       expansion: false,
       pagination: {
         current: 1,
@@ -183,68 +183,66 @@ export default {
       sorter0: { field: 'Id', order: 'descend' },
       loading: false,
       columns,
-      queryParam: {fromSoftId:1},
+      queryParam: { fromSoftId: 1 },
       visible: false,
 
-      getSubStr:(str,length=20)=>{
-        return str==null? "" : str.length<20 ? str : str.substr(0, length)+"…"
+      getSubStr: (str, length = 20) => {
+        return str == null ? '' : str.length < 20 ? str : str.substr(0, length) + '…'
       },
-      softListEx:[],
-      verList:[],
-      eventList:[],
+      softListEx: [],
+      verList: [],
+      eventList: [],
 
-      softId:"",
-      title:"",
-      behaviorType:1
+      softId: '',
+      title: '',
+      behaviorType: 1
     }
   },
   methods: {
-     expansionX(){
+     expansionX () {
       this.expansion = !this.expansion
-      if(this.iconType=='down'){
-        this.iconType='up'
-        }
-      else if(this.iconType=='up')this.iconType='down'
+      if (this.iconType == 'down') {
+        this.iconType = 'up'
+        } else if (this.iconType == 'up') this.iconType = 'down'
     },
-    getFormatDate(nS) {    
+    getFormatDate (nS) {
       return this.TimeHelper.getFormatDate(nS)
     },
-    handleTableChange(pagination, filters, sorter) {
+    handleTableChange (pagination, filters, sorter) {
       this.pagination = { ...pagination }
       this.filters = { ...filters }
-      this.sorter = { ...sorter.column?sorter:this.sorter0 }
+      this.sorter = { ...sorter.column ? sorter : this.sorter0 }
       this.getDataList()
     },
-    getDataList() {
+    getDataList () {
       this.selectedRowKeys = []
       this.loading = true
       this.$http
         .post('/myauth/web/getOperationLogList', {
           pageIndex: this.pagination.current,
           pageSize: this.pagination.pageSize,
-          orders:[{
+          orders: [{
             column: this.sorter.order ? this.sorter.field || 'id' : null,
-            asc: this.sorter.order == "ascend" ? true : this.sorter.order=="descend" ? false : null
+            asc: this.sorter.order == 'ascend' ? true : this.sorter.order == 'descend' ? false : null
           }],
           // ...this.filters
           ...this.queryParam
         })
         .then(resJson => {
           this.loading = false
-          if(resJson.success){
-            let result = resJson.result
-            if(result.records){
+          if (resJson.success) {
+            const result = resJson.result
+            if (result.records) {
               this.data = result.records
             }
             const pagination = { ...this.pagination }
             pagination.total = result.total
             this.pagination = pagination
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
-    },
+    }
   }
 }
 </script>

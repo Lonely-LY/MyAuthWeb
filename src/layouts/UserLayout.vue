@@ -15,7 +15,7 @@
             <span class="title">{{ settings.projectName }}</span>
           </a>
         </div>
-        <pre class="desc">{{settings.slogan}}</pre>
+        <pre class="desc">{{ settings.slogan }}</pre>
       </div>
 
       <route-view></route-view>
@@ -25,11 +25,11 @@
           <a
             href="https://beian.miit.gov.cn/"
             target="_blank"
-          >{{settings.internetContentProvider}}</a>
+          >{{ settings.internetContentProvider }}</a>
         </div>
         <div class="copyright">
           Powered by <a href="https://www.myauthx.cn/" target="_blank" title="Server By Daen,Lonely | Web By Shine">MyAuth</a> | Copyright
-          <a-icon type="copyright" /><span> {{settings.copyright}} | {{settings.projectName}}</span>
+          <a-icon type="copyright" /><span> {{ settings.copyright }} | {{ settings.projectName }}</span>
         </div>
       </div>
     </div>
@@ -44,19 +44,19 @@ export default {
   name: 'UserLayout',
   components: { RouteView },
   mixins: [mixinDevice],
-  data() {
+  data () {
     return {
-      settings:{slogan:"如果你看到本句话，那说明网站自定义配置未生效，请刷新，直至本句话消失或被替换\r\nMyAuth QQ交流群：1016357430"}
+      settings: { slogan: '如果你看到本句话，那说明网站自定义配置未生效，请刷新，直至本句话消失或被替换\r\nMyAuth QQ交流群：1016357430' }
     }
   },
-  mounted() {
-    let serverConfigJson = localStorage.getItem('serverConfig')
-    if(serverConfigJson){
+  mounted () {
+    const serverConfigJson = localStorage.getItem('serverConfig')
+    if (serverConfigJson) {
       this.settings = JSON.parse(serverConfigJson)
     }
     document.body.classList.add('userLayout')
   },
-  beforeDestroy() {
+  beforeDestroy () {
     document.body.classList.remove('userLayout')
   },
   methods: {

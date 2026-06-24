@@ -7,7 +7,7 @@
     @cancel="()=>{this.visible=false}"
   >
     <div slot="title">
-      {{title}}
+      {{ title }}
     </div>
     <a-spin :spinning="confirmLoading">
       <a-form-model
@@ -57,7 +57,7 @@
             <a-select-option
               v-for="item in softListEx"
               :key="item.skey"
-            >{{item.name}}</a-select-option>
+            >{{ item.name }}</a-select-option>
           </a-select>
         </a-form-model-item>
       </a-form-model>
@@ -67,7 +67,7 @@
 
 <script>
 export default {
-  data() {
+  data () {
     return {
       layout: {
         labelCol: { span: 5 },
@@ -76,38 +76,38 @@ export default {
       visible: false,
       confirmLoading: false,
       entity: {},
-      softListEx:[],
+      softListEx: [],
       rules: {
         user: [{ required: true, message: '必填' }],
-        skey: [{ required: true, message: '必填' }],
+        skey: [{ required: true, message: '必填' }]
       },
-      title:"自助解绑"
+      title: '自助解绑'
     }
   },
   methods: {
-    init() {
+    init () {
       this.visible = true
       this.entity = {}
       this.$nextTick(() => {
-        this.$refs['form'].clearValidate()
+        this.$refs.form.clearValidate()
       })
       this.getSoftListEx()
     },
-    openForm() {
+    openForm () {
       this.init()
     },
-    handleSubmit() {
-      this.$refs['form'].validate(valid => {
+    handleSubmit () {
+      this.$refs.form.validate(valid => {
         if (!valid) {
           return
         }
-        if(!pass && !skey){
-          this.$message.warning("卡密与密码至少填写一个")
+        if (!this.entity.pass && !this.entity.skey) {
+          this.$message.warning('卡密与密码至少填写一个')
           return
         }
-        let url = "/myauth/web/selfUnbind";
+        const url = '/myauth/web/selfUnbind'
         this.confirmLoading = true
-        if(url){
+        if (url) {
           this.$http.post(url, this.entity).then(resJson => {
             this.confirmLoading = false
 
@@ -121,22 +121,21 @@ export default {
         }
       })
     },
-    getSoftListEx(){
+    getSoftListEx () {
       this.$http.get('/myauth/web/getSoftListSimple').then(resJson => {
-        if(resJson.success){
+        if (resJson.success) {
           this.softListEx = resJson.result
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
     },
-    filterOption(input, option) {
+    filterOption (input, option) {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
-      );
-    },
+      )
+    }
   }
 }
 </script>

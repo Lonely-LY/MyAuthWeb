@@ -30,7 +30,7 @@
             <a-select-option
               v-for="item in softListEx"
               :key="item.id"
-            >{{item.name}}</a-select-option>
+            >{{ item.name }}</a-select-option>
           </a-select>
         </a-form-model-item>
         <a-form-model-item
@@ -91,7 +91,7 @@
             @openChange="handleStartOpenChange"
             @ok="startOnOk"
           />
-          - 
+          -
           <a-date-picker
             v-model="endValue"
             :disabled-date="disabledEndDate"
@@ -116,13 +116,13 @@ export default {
       type: Function,
       default: null
     },
-    /**行为，1新增，2更新 */
-    behaviorType:{
-      type:Number,
+    /** 行为，1新增，2更新 */
+    behaviorType: {
+      type: Number,
       default: 1
     }
   },
-  data() {
+  data () {
     return {
       layout: {
         labelCol: { span: 5 },
@@ -133,75 +133,74 @@ export default {
       entity: {},
       rules: {
         fromSoftId: [{ required: true, message: '必填' }],
-        keywnameord: [{ required: true, message: '必填' }],
+        keywnameord: [{ required: true, message: '必填' }]
       },
-      softListEx:[],
-      title:"编辑回复",
+      softListEx: [],
+      title: '编辑回复',
       startValue: null,
       endValue: null,
       endOpen: false,
-      softId:null
+      softId: null
     }
   },
-  mounted(){
+  mounted () {
   },
   watch: {
-    startValue(val) {
-      if(val===null){
-        this.entity.startTime = 0;
-        console.log('startValue', val);
-      }else{
-        this.entity.startTime = val.unix();
-        console.log('startValue', val.unix());
+    startValue (val) {
+      if (val === null) {
+        this.entity.startTime = 0
+        console.log('startValue', val)
+      } else {
+        this.entity.startTime = val.unix()
+        console.log('startValue', val.unix())
       }
     },
-    endValue(val) {
-      if(val===null){
-        this.entity.endTime = 0;
-        console.log('endValue', val);
-      }else{
-        this.entity.endTime = val.unix();
-        console.log('endValue', val.unix());
+    endValue (val) {
+      if (val === null) {
+        this.entity.endTime = 0
+        console.log('endValue', val)
+      } else {
+        this.entity.endTime = val.unix()
+        console.log('endValue', val.unix())
       }
-    },
+    }
   },
   methods: {
-    init() {
+    init () {
       this.visible = true
       this.entity = {}
       this.$nextTick(() => {
-        this.$refs['form'].clearValidate()
+        this.$refs.form.clearValidate()
       })
       this.getSoftListEx()
       this.startValue = null
       this.endValue = null
     },
-    openForm(id,  title) {
+    openForm (id, title) {
       this.init()
       if (id) {
-        this.$http.post('/myauth/web/getEvent', { id:id }).then(resJson => {
-          if(resJson.success){
+        this.$http.post('/myauth/web/getEvent', { id }).then(resJson => {
+          if (resJson.success) {
             this.entity = resJson.result
-            this.startValue = this.entity.startTime === null || this.entity.startTime === 0 ? null : moment(this.getFormatDate(this.entity.startTime) , 'YYYY-MM-DD HH:mm:ss')
-            this.endValue = this.entity.endTime === null || this.entity.endTime === 0  ? null : moment(this.getFormatDate(this.entity.endTime) , 'YYYY/MM/DD HH:mm:ss')
-          }
-          else{
+            this.startValue = this.entity.startTime === null || this.entity.startTime === 0 ? null : moment(this.getFormatDate(this.entity.startTime), 'YYYY-MM-DD HH:mm:ss')
+            this.endValue = this.entity.endTime === null || this.entity.endTime === 0 ? null : moment(this.getFormatDate(this.entity.endTime), 'YYYY/MM/DD HH:mm:ss')
+          } else {
             this.$message.error(resJson.msg)
           }
         })
       }
-      if(title){
+      if (title) {
         this.title = title
       }
     },
-    handleSubmit() {
-      this.$refs['form'].validate(valid => {
+    handleSubmit () {
+      this.$refs.form.validate(valid => {
         if (!valid) {
           return
         }
-        let url = this.behaviorType==1 ? "/myauth/web/addEvent" : this.behaviorType==2 ? "/myauth/web/updEvent" : "";
+        const url = this.behaviorType == 1 ? '/myauth/web/addEvent' : this.behaviorType == 2 ? '/myauth/web/updEvent' : ''
         this.confirmLoading = true
-        if(url){
+        if (url) {
           this.$http.post(url, this.entity).then(resJson => {
             this.confirmLoading = false
 
@@ -216,55 +215,54 @@ export default {
         }
       })
     },
-    softChange(value){
-      
+    softChange (value) {
+
     },
-    getSoftListEx(name=""){
-      this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
-        if(resJson.success){
+    getSoftListEx (name = '') {
+      this.$http.post('/myauth/web/getSoftListEx', { name }).then(resJson => {
+        if (resJson.success) {
           this.softListEx = resJson.result
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
     },
-    filterOption(input, option) {
+    filterOption (input, option) {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
-      );
+      )
     },
-    getFormatDate(nS) {
+    getFormatDate (nS) {
       return this.TimeHelper.getFormatDate(nS)
     },
-    disabledStartDate(startValue) {
-      const endValue = this.endValue;
+    disabledStartDate (startValue) {
+      const endValue = this.endValue
       if (!startValue || !endValue) {
-        return false;
+        return false
       }
-      return startValue.valueOf() > endValue.valueOf();
+      return startValue.valueOf() > endValue.valueOf()
     },
-    disabledEndDate(endValue) {
-      const startValue = this.startValue;
+    disabledEndDate (endValue) {
+      const startValue = this.startValue
       if (!endValue || !startValue) {
-        return false;
+        return false
       }
-      return startValue.valueOf() >= endValue.valueOf();
+      return startValue.valueOf() >= endValue.valueOf()
     },
-    handleStartOpenChange(open) {
+    handleStartOpenChange (open) {
       if (!open) {
-        this.endOpen = true;
+        this.endOpen = true
       }
     },
-    handleEndOpenChange(open) {
-      this.endOpen = open;
+    handleEndOpenChange (open) {
+      this.endOpen = open
     },
-    startOnOk(value) {
-      this.entity.startTime = value.unix();
+    startOnOk (value) {
+      this.entity.startTime = value.unix()
     },
-    endOnOk(value) {
-      this.entity.endTime = value.unix();
+    endOnOk (value) {
+      this.entity.endTime = value.unix()
     }
   }
 }

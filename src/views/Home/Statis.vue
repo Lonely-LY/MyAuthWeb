@@ -42,7 +42,7 @@ export default {
     ChartCard,
     Trend
   },
-  data() {
+  data () {
     return {
       loading: false
     }

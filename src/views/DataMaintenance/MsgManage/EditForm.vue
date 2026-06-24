@@ -29,7 +29,7 @@
             <a-select-option
               v-for="item in softListEx"
               :key="item.id"
-            >{{item.name}}</a-select-option>
+            >{{ item.name }}</a-select-option>
           </a-select>
         </a-form-model-item>
         <a-form-model-item
@@ -71,7 +71,7 @@
             <a-select-option
               v-for="item in verList"
               :key="item.id"
-            >{{item.ver}}</a-select-option>
+            >{{ item.ver }}</a-select-option>
           </a-select>
         </a-form-model-item>
       </a-form-model>
@@ -86,13 +86,13 @@ export default {
       type: Function,
       default: null
     },
-    /**行为，1新增，2更新 */
-    behaviorType:{
-      type:Number,
+    /** 行为，1新增，2更新 */
+    behaviorType: {
+      type: Number,
       default: 1
     }
   },
-  data() {
+  data () {
     return {
       layout: {
         labelCol: { span: 5 },
@@ -107,55 +107,54 @@ export default {
         msg: [{ required: true, message: '必填' }],
         status: [{ required: true, message: '必填' }]
       },
-      softListEx:[],
-      title:"编辑回复",
-      verList:[],
-      softId:null
+      softListEx: [],
+      title: '编辑回复',
+      verList: [],
+      softId: null
     }
   },
-  mounted(){
+  mounted () {
   },
   methods: {
-    init() {
+    init () {
       this.visible = true
       this.entity = {}
       this.$nextTick(() => {
-        this.$refs['form'].clearValidate()
+        this.$refs.form.clearValidate()
       })
       this.getSoftListEx()
     },
-    openForm(id, softId, title) {
+    openForm (id, softId, title) {
       this.init()
-      if(softId){
+      if (softId) {
         this.softId = softId
         this.getVerList(softId)
-        //修改
+        // 修改
         if (id) {
-          this.$http.post('/myauth/web/getMsg', { id:id }).then(resJson => {
-            if(resJson.success){
+          this.$http.post('/myauth/web/getMsg', { id }).then(resJson => {
+            if (resJson.success) {
               this.entity = resJson.result
-              this.$nextTick(()=>{
+              this.$nextTick(() => {
                 this.entity.fromSoftId = softId
               })
-            }
-            else{
+            } else {
               this.$message.error(resJson.msg)
             }
           })
         }
       }
-      if(title){
+      if (title) {
         this.title = title
       }
     },
-    handleSubmit() {
-      this.$refs['form'].validate(valid => {
+    handleSubmit () {
+      this.$refs.form.validate(valid => {
         if (!valid) {
           return
         }
-        let url = this.behaviorType==1 ? "/myauth/web/addMsg" : this.behaviorType==2 ? "/myauth/web/updMsg" : "";
+        const url = this.behaviorType == 1 ? '/myauth/web/addMsg' : this.behaviorType == 2 ? '/myauth/web/updMsg' : ''
         this.confirmLoading = true
-        if(url){
+        if (url) {
           this.$http.post(url, this.entity).then(resJson => {
             this.confirmLoading = false
 
@@ -170,42 +169,39 @@ export default {
         }
       })
     },
-    softChange(value){
-      if(value)
-        this.getVerList(value)
+    softChange (value) {
+      if (value) { this.getVerList(value) }
     },
-    getVerList(softId){
-      this.$http.post('/myauth/web/getVersionListEx', { fromSoftId:softId }).then(resJson => {
-        if(resJson.success){
-          this.verList = resJson.result.sort(function(a, b){
-              var x = a.ver.toLowerCase();
-              var y = b.ver.toLowerCase();
-              if (x < y) {return 1;}
-              if (x > y) {return -1;}
-              return 0;
-          });
+    getVerList (softId) {
+      this.$http.post('/myauth/web/getVersionListEx', { fromSoftId: softId }).then(resJson => {
+        if (resJson.success) {
+          this.verList = resJson.result.sort(function (a, b) {
+              const x = a.ver.toLowerCase()
+              const y = b.ver.toLowerCase()
+              if (x < y) { return 1 }
+              if (x > y) { return -1 }
+              return 0
+          })
           // console.info("获取到版本集合",resJson.result)
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
         }
       })
     },
-    getSoftListEx(name=""){
-      this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
-        if(resJson.success){
+    getSoftListEx (name = '') {
+      this.$http.post('/myauth/web/getSoftListEx', { name }).then(resJson => {
+        if (resJson.success) {
           this.softListEx = resJson.result
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
     },
-    filterOption(input, option) {
+    filterOption (input, option) {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
-      );
+      )
     }
   }
 }

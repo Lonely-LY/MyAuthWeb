@@ -29,7 +29,7 @@
             <a-select-option
               v-for="item in softListEx"
               :key="item.id"
-            >{{item.name}}</a-select-option>
+            >{{ item.name }}</a-select-option>
           </a-select>
         </a-form-model-item>
         <a-form-model-item
@@ -46,7 +46,7 @@
             <a-select-option
               v-for="item in storageTypeListEx"
               :key="item.id"
-            >{{item.type}}</a-select-option>
+            >{{ item.type }}</a-select-option>
           </a-select>
         </a-form-model-item>
         <a-form-model-item
@@ -90,13 +90,13 @@ export default {
       type: Function,
       default: null
     },
-    /**行为，1新增，2更新 */
-    behaviorType:{
-      type:Number,
+    /** 行为，1新增，2更新 */
+    behaviorType: {
+      type: Number,
       default: 1
     }
   },
-  data() {
+  data () {
     return {
       layout: {
         labelCol: { span: 5 },
@@ -109,49 +109,48 @@ export default {
         fromSoftId: [{ required: true, message: '必填' }],
         fromStorageTypeId: [{ required: true, message: '必填' }],
         content: [{ required: true, message: '必填' }],
-        status: [{ required: true, message: '必填' }],
+        status: [{ required: true, message: '必填' }]
       },
-      softListEx:[],
-      storageTypeListEx:[],
-      title:"编辑额外存储",
-      softId:null
+      softListEx: [],
+      storageTypeListEx: [],
+      title: '编辑额外存储',
+      softId: null
     }
   },
-  mounted(){
+  mounted () {
   },
   methods: {
-    init() {
+    init () {
       this.visible = true
       this.entity = {}
       this.$nextTick(() => {
-        this.$refs['form'].clearValidate()
+        this.$refs.form.clearValidate()
       })
       this.getSoftListEx()
     },
-    openForm(id,  title) {
+    openForm (id, title) {
       this.init()
       if (id) {
-        this.$http.post('/myauth/web/getStorage', { id:id }).then(resJson => {
-          if(resJson.success){
+        this.$http.post('/myauth/web/getStorage', { id }).then(resJson => {
+          if (resJson.success) {
             this.entity = resJson.result
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
       }
-      if(title){
+      if (title) {
         this.title = title
       }
     },
-    handleSubmit() {
-      this.$refs['form'].validate(valid => {
+    handleSubmit () {
+      this.$refs.form.validate(valid => {
         if (!valid) {
           return
         }
-        let url = this.behaviorType==1 ? "/myauth/web/addStorage" : this.behaviorType==2 ? "/myauth/web/updStorage" : "";
+        const url = this.behaviorType == 1 ? '/myauth/web/addStorage' : this.behaviorType == 2 ? '/myauth/web/updStorage' : ''
         this.confirmLoading = true
-        if(url){
+        if (url) {
           this.$http.post(url, this.entity).then(resJson => {
             this.confirmLoading = false
 
@@ -159,7 +158,6 @@ export default {
               this.$message.success(resJson.msg)
               this.afterSubmit()
               this.visible = false
-
             } else {
               this.$message.error(resJson.msg)
             }
@@ -167,36 +165,33 @@ export default {
         }
       })
     },
-    softChange(value){
-      if(value)
-        this.getStorageTypeListEx(null,value)
+    softChange (value) {
+      if (value) { this.getStorageTypeListEx(null, value) }
     },
-    getSoftListEx(name=""){
-      this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
-        if(resJson.success){
+    getSoftListEx (name = '') {
+      this.$http.post('/myauth/web/getSoftListEx', { name }).then(resJson => {
+        if (resJson.success) {
           this.softListEx = resJson.result
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
     },
-    getStorageTypeListEx(type="",fromSoftId){
-      this.$http.post('/myauth/web/getStorageTypeListEx', { type: type, fromSoftId:fromSoftId }).then(resJson => {
-        if(resJson.success){
+    getStorageTypeListEx (type = '', fromSoftId) {
+      this.$http.post('/myauth/web/getStorageTypeListEx', { type, fromSoftId }).then(resJson => {
+        if (resJson.success) {
           this.storageTypeListEx = resJson.result
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
     },
-    filterOption(input, option) {
+    filterOption (input, option) {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
-      );
+      )
     }
   }
 }

@@ -3,7 +3,7 @@ import { Axios } from '@/utils/plugin/axios-plugin'
 import { BasicLayout, PageView } from '@/layouts'
 import ProcessHelper from '@/utils/helper/ProcessHelper'
 import defaultSettings from '@/config/defaultSettings'
-var uuid = require('node-uuid')
+const uuid = require('node-uuid')
 
 let inited = false
 let addRouter = []
@@ -42,7 +42,7 @@ const devRouter = [
       {
         path: '/SystemManage/RoleManage/List',
         title: '角色管理'
-      },
+      }
       // {
       //   path: '/Develop/UploadImg',
       //   title: '图片上传Demo'
@@ -56,13 +56,12 @@ const devRouter = [
       //   title: '富文本Demo'
       // },
       // {
-      //   path: '/Develop/SelectSearch',       
+      //   path: '/Develop/SelectSearch',
       //   title: '下拉搜索Demo'
       // }
     ]
   }
 ]
-
 
 export const initRouter = (to, from, next) => {
   return new Promise((res, rej) => {
@@ -92,10 +91,10 @@ const generatorDynamicRouter = () => {
     // ajax
     getRouterByUser().then(res => {
       // console.log('菜单:', res)
-      let allRouters = []
+      const allRouters = []
 
-      //首页根路由
-      let rootRouter = {
+      // 首页根路由
+      const rootRouter = {
         // 路由地址 动态拼接生成如 /dashboard/workplace
         path: '/',
         redirect: defaultSettings.desktopPath,
@@ -148,27 +147,27 @@ const getRouterByUser = () => {
  */
 const generator = (routerMap, parent) => {
   return routerMap.map(item => {
-    let hasChildren = item.children && item.children.length > 0
+    const hasChildren = item.children && item.children.length > 0
     let component = {}
     if (hasChildren) {
       component = PageView
     } else if (item.path) {
       component = () => import(`@/views${item.path}`)
     }
-    let currentRouter = {
+    const currentRouter = {
       path: '',
       // 路由名称，建议唯一
       name: uuid.v4(),
       // 该路由对应页面的 组件
-      component: component,
+      component,
       // meta: 页面标题, 菜单图标, 页面权限(供指令权限用，可去掉)
       meta: { title: item.title, icon: item.icon || undefined }
     }
 
-    //有子菜单
+    // 有子菜单
     if (hasChildren) {
       currentRouter.path = `/${uuid.v4()}`
-    } else if (item.path) {//页面
+    } else if (item.path) { // 页面
       currentRouter.path = item.path
       currentRouter.path = currentRouter.path.replace('//', '/')
     }

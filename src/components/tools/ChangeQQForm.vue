@@ -24,13 +24,13 @@
 <script>
 
 export default {
-  props:{
-    afterSubmit:{
-      type:Function,
-      default:()=>{}
+  props: {
+    afterSubmit: {
+      type: Function,
+      default: () => {}
     }
   },
-  data() {
+  data () {
     return {
       form: this.$form.createForm(this),
       labelCol: { xs: { span: 24 }, sm: { span: 7 } },
@@ -42,42 +42,41 @@ export default {
     }
   },
   methods: {
-    init() {
+    init () {
       this.entity = {}
       this.visible = true
       this.form.resetFields()
     },
-    open() {
+    open () {
       this.init()
     },
-    handleSubmit() {
+    handleSubmit () {
       this.form.validateFields((errors, values) => {
-        //校验成功
+        // 校验成功
         if (!errors) {
           this.entity = Object.assign(this.entity, this.form.getFieldsValue())
 
           this.confirmLoading = true
-          this.$http.post('/myauth/web/editQQ',{qq:this.entity.newQQ}).then(resJson => {
+          this.$http.post('/myauth/web/editQQ', { qq: this.entity.newQQ }).then(resJson => {
             this.confirmLoading = false
-            if(resJson.success){
-              this.$message.info("成功,"+resJson.msg)
-              let userInfo = JSON.parse(localStorage.getItem('userInfo'))
-              let user = {...userInfo}
+            if (resJson.success) {
+              this.$message.info('成功,' + resJson.msg)
+              const userInfo = JSON.parse(localStorage.getItem('userInfo'))
+              const user = { ...userInfo }
               user.qq = this.entity.newQQ
-              localStorage.setItem('userInfo',  JSON.stringify(user))
+              localStorage.setItem('userInfo', JSON.stringify(user))
               setTimeout(() => {
                 this.handleCancel()
                 this.afterSubmit()
-              }, 500);
-            }
-            else{
-              this.$message.error("失败,"+resJson.msg)
+              }, 500)
+            } else {
+              this.$message.error('失败,' + resJson.msg)
             }
           })
         }
       })
     },
-    handleCancel() {
+    handleCancel () {
       this.visible = false
     }
   }

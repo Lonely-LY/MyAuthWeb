@@ -49,7 +49,7 @@
                 <a-select-option
                   v-for="item in sendTypeList"
                   :key="item.sendType"
-                >{{item.sendType}}</a-select-option>
+                >{{ item.sendType }}</a-select-option>
               </a-select>
             </a-form-model-item>
           </a-col>
@@ -155,15 +155,15 @@
         slot-scope="text"
       >
         <span slot="title">
-          {{text}}
-        </span>{{getSubStr(text)}}
+          {{ text }}
+        </span>{{ getSubStr(text) }}
       </a-tooltip>
 
       <span
         slot="time"
         slot-scope="text"
       >
-        {{getFormatDate(text)}}
+        {{ getFormatDate(text) }}
       </span>
 
       <span
@@ -253,22 +253,22 @@
 import EditForm from './EditForm'
 
 const columns = [
-  { title: '发送类型', align:'center', dataIndex: 'sendType', width: '8%', scopedSlots: { customRender: 'longText' } },
-  { title: '发送开关', align:'center', dataIndex: 'sendSwitch', width: '8%', scopedSlots: { customRender: 'sendSwitch' } },
-  { title: '主题', align:'center', dataIndex: 'sendTheme', width: '15%' },
-  { title: '标题', align:'center', dataIndex: 'sendTitle', width: '15%' },
-  { title: '模板', align:'center', dataIndex: 'sendTemplates', width: '8%' , scopedSlots: { customRender: 'longText' }},
-  { title: '操作', dataIndex: 'action', align:'left', scopedSlots: { customRender: 'action' } }
+  { title: '发送类型', align: 'center', dataIndex: 'sendType', width: '8%', scopedSlots: { customRender: 'longText' } },
+  { title: '发送开关', align: 'center', dataIndex: 'sendSwitch', width: '8%', scopedSlots: { customRender: 'sendSwitch' } },
+  { title: '主题', align: 'center', dataIndex: 'sendTheme', width: '15%' },
+  { title: '标题', align: 'center', dataIndex: 'sendTitle', width: '15%' },
+  { title: '模板', align: 'center', dataIndex: 'sendTemplates', width: '8%', scopedSlots: { customRender: 'longText' } },
+  { title: '操作', dataIndex: 'action', align: 'left', scopedSlots: { customRender: 'action' } }
 ]
 
 export default {
   components: {
     EditForm
   },
-  mounted() {
+  mounted () {
     this.getSendTypeList()
   },
-  data() {
+  data () {
     return {
       data: [],
       pagination: {
@@ -284,140 +284,135 @@ export default {
       queryParam: {},
       visible: false,
       selectedRowKeys: [],
-      selectedRows:[],
+      selectedRows: [],
       rules: {
         sendMail: [{ required: true, message: '必填' }],
         theme: [{ required: true, message: '必填' }],
-        txt: [{ required: true, message: '必填' }],
+        txt: [{ required: true, message: '必填' }]
       },
 
-      getSubStr:(str,length=20)=>{
-        return (str==null || str=="") ? "(无)" : str.length<20 ? str : str.substr(0, length)+"…"
+      getSubStr: (str, length = 20) => {
+        return (str == null || str == '') ? '(无)' : str.length < 20 ? str : str.substr(0, length) + '…'
       },
-      sendTypeList:[],
-      roleList:[],
-      behaviorType:1,
-      entity:{
-        flag:1
+      sendTypeList: [],
+      roleList: [],
+      behaviorType: 1,
+      entity: {
+        flag: 1
       },
       layout: {
         labelCol: { span: 5 },
         wrapperCol: { span: 18 }
-      },
+      }
     }
   },
   methods: {
-    getFormatDate(nS) {    
+    getFormatDate (nS) {
       return this.TimeHelper.getFormatDate(nS)
     },
-    handleTableChange(pagination, filters, sorter) {
+    handleTableChange (pagination, filters, sorter) {
       this.pagination = { ...pagination }
       this.filters = { ...filters }
-      this.sorter = { ...sorter.column?sorter:this.sorter0 }
+      this.sorter = { ...sorter.column ? sorter : this.sorter0 }
       this.getDataList()
     },
-    getDataList() {
+    getDataList () {
       this.selectedRowKeys = []
       this.loading = true
       this.$http
         .post('/myauth/web/getMailSendList', {
           pageIndex: this.pagination.current,
           pageSize: this.pagination.pageSize,
-          orders:[{
+          orders: [{
             column: this.sorter.order ? this.sorter.field || 'id' : null,
-            asc: this.sorter.order == "ascend" ? true : this.sorter.order=="descend" ? false : null
+            asc: this.sorter.order == 'ascend' ? true : this.sorter.order == 'descend' ? false : null
           }],
           // ...this.filters
           ...this.queryParam
         })
         .then(resJson => {
           this.loading = false
-          if(resJson.success){
-            let result = resJson.result
-            if(result.records){
+          if (resJson.success) {
+            const result = resJson.result
+            if (result.records) {
               this.data = result.records
             }
             const pagination = { ...this.pagination }
             pagination.total = result.total
             this.pagination = pagination
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
     },
-    onSelectChange(selectedRowKeys, selectedRows) {
+    onSelectChange (selectedRowKeys, selectedRows) {
       this.selectedRowKeys = selectedRowKeys
       this.selectedRows = selectedRows
     },
-    hasSelected() {
+    hasSelected () {
       return this.selectedRowKeys.length > 0
     },
-    hanldleAdd() {
+    hanldleAdd () {
       this.behaviorType = 1
       // this.$refs.editForm.openForm(null,  "新增邮件配置")
     },
-    handleEdit(id) {
+    handleEdit (id) {
       this.behaviorType = 2
-      this.$refs.editForm.openForm(id, "编辑邮件配置")
+      this.$refs.editForm.openForm(id, '编辑邮件配置')
     },
-    getSendTypeList(){
+    getSendTypeList () {
       this.$http.get('/myauth/web/getSendTypeList').then(resJson => {
-        if(resJson.success){
+        if (resJson.success) {
           this.softListEx = resJson.result
-          if(resJson.result.length>0){
+          if (resJson.result.length > 0) {
             // this.queryParam.sendType = resJson.result[0].sendType
             this.sendTypeList = resJson.result
             this.getDataList()
           }
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
     },
-    sendTypeChange(value){
-      if(value)
-        this.getDataList()
+    sendTypeChange (value) {
+      if (value) { this.getDataList() }
     },
-    hanldleMailTest(){
+    hanldleMailTest () {
       this.entity = {}
       this.visible = true
     },
-    submitSendEmain(){
+    submitSendEmain () {
       this.loading = true
       this.$http
         .post('/myauth/web/sendMailTest', this.entity)
         .then(resJson => {
           this.loading = false
-          if(resJson.success){
-            let result = resJson.result
+          if (resJson.success) {
             this.$message.success(resJson.msg)
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
     },
-    handleOpenSendMail(ids) {
-      var thisObj = this
-      //序列拼接ids（,）
-      let idsStr = ""
+    handleOpenSendMail (ids) {
+      const thisObj = this
+      // 序列拼接ids（,）
+      let idsStr = ''
       ids.forEach(id => {
         idsStr += (id + ',')
-      });
+      })
       this.$confirm({
         title: '确认启用吗?',
-        onOk() {
+        onOk () {
           return new Promise((resolve, reject) => {
             thisObj.submitOpenSendMail(idsStr, resolve, reject)
           }).catch(() => console.log('Oops errors!'))
         }
       })
     },
-    submitOpenSendMail(ids, resolve, reject) {
-      this.$http.post('/myauth/web/openSendMail', {ids:ids}).then(resJson => {
+    submitOpenSendMail (ids, resolve, reject) {
+      this.$http.post('/myauth/web/openSendMail', { ids }).then(resJson => {
         resolve()
 
         if (resJson.success) {
@@ -429,24 +424,24 @@ export default {
         }
       })
     },
-    handleTurnOffSend(ids) {
-      var thisObj = this
-      //序列拼接ids（,）
-      let idsStr = ""
+    handleTurnOffSend (ids) {
+      const thisObj = this
+      // 序列拼接ids（,）
+      let idsStr = ''
       ids.forEach(id => {
         idsStr += (id + ',')
-      });
+      })
       this.$confirm({
         title: '确认关闭吗?',
-        onOk() {
+        onOk () {
           return new Promise((resolve, reject) => {
             thisObj.submitTurnOffSend(idsStr, resolve, reject)
           }).catch(() => console.log('Oops errors!'))
         }
       })
     },
-    submitTurnOffSend(ids, resolve, reject) {
-      this.$http.post('/myauth/web/turnOffSend', {ids:ids}).then(resJson => {
+    submitTurnOffSend (ids, resolve, reject) {
+      this.$http.post('/myauth/web/turnOffSend', { ids }).then(resJson => {
         resolve()
 
         if (resJson.success) {
@@ -458,10 +453,10 @@ export default {
         }
       })
     },
-    filterOption(input, option) {
+    filterOption (input, option) {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
-      );
+      )
     }
   }
 }

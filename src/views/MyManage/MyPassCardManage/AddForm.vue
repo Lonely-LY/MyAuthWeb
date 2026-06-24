@@ -25,7 +25,7 @@
             <a-select-option
               v-for="item in mySoftListEx"
               :key="item.id"
-            >{{item.name}}</a-select-option>
+            >{{ item.name }}</a-select-option>
           </a-select>
         </a-form-model-item>
         <a-form-model-item
@@ -53,7 +53,7 @@
             <a-select-option
               v-for="item in strategyListEx"
               :key="item.id"
-            >{{item.name}}</a-select-option>
+            >{{ item.name }}</a-select-option>
           </a-select>
         </a-form-model-item>
         <a-form-model-item
@@ -83,13 +83,13 @@ export default {
       type: Function,
       default: null
     },
-    /**行为，1新增，2更新 */
-    behaviorType:{
-      type:Number,
+    /** 行为，1新增，2更新 */
+    behaviorType: {
+      type: Number,
       default: 1
     }
   },
-  data() {
+  data () {
     return {
       layout: {
         labelCol: { span: 5 },
@@ -102,41 +102,41 @@ export default {
         fromSoftId: [{ required: true, message: '必填' }],
         type: [{ required: true, message: '必填' }],
         strategyId: [{ required: true, message: '必填' }],
-        count: [{ required: true, message: '必填' }],
+        count: [{ required: true, message: '必填' }]
         // point: [{ required: true, message: '必填' }]
       },
-      strategyListEx:[],
-      mySoftListEx:[],
-      fromSoftId:null,
-      title:"生成卡密",
-      softId:null
+      strategyListEx: [],
+      mySoftListEx: [],
+      fromSoftId: null,
+      title: '生成卡密',
+      softId: null
     }
   },
-  mounted(){
+  mounted () {
   },
   methods: {
-    init() {
+    init () {
       this.visible = true
-      this.entity = {type:1}
+      this.entity = { type: 1 }
       this.$nextTick(() => {
-        this.$refs['form'].clearValidate()
+        this.$refs.form.clearValidate()
       })
       this.getMySoftListEx()
     },
-    openForm(title) {
+    openForm (title) {
       this.init()
-      if(title){
+      if (title) {
         this.title = title
       }
     },
-    handleSubmit() {
-      this.$refs['form'].validate(valid => {
+    handleSubmit () {
+      this.$refs.form.validate(valid => {
         if (!valid) {
           return
         }
-        let url = "/myauth/web/addMyCard"
+        const url = '/myauth/web/addMyCard'
         this.confirmLoading = true
-        if(url){
+        if (url) {
           this.$http.post(url, this.entity).then(resJson => {
             this.confirmLoading = false
 
@@ -151,50 +151,48 @@ export default {
         }
       })
     },
-    getStrategyListEx(fromSoftId=null, name="", type=1) {
-      this.$http.post('/myauth/web/getStrategyListEx', {fromSoftId: fromSoftId, name: name, type: type }).then(resJson => {
-        if(resJson.success){
+    getStrategyListEx (fromSoftId = null, name = '', type = 1) {
+      this.$http.post('/myauth/web/getStrategyListEx', { fromSoftId, name, type }).then(resJson => {
+        if (resJson.success) {
           this.strategyListEx = resJson.result
-          //删除对象属性以实现最简单的表单清除
-          let {strategyId, ...entity} = this.entity
+          // 删除对象属性以实现最简单的表单清除
+          const { strategyId, ...entity } = this.entity
           this.entity = entity
-          //this.entity.strategyId = this.strategyListEx && this.strategyListEx.length ? this.strategyListEx[0].id : undefined
-          if(resJson.result.length>0){
+          // this.entity.strategyId = this.strategyListEx && this.strategyListEx.length ? this.strategyListEx[0].id : undefined
+          if (resJson.result.length > 0) {
             this.softId = resJson.result[0].id
           }
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
     },
-    filterOption(input, option) {
+    filterOption (input, option) {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
-      );
+      )
     },
-    getMySoftListEx() {
+    getMySoftListEx () {
       this.$http.post('/myauth/web/getMySoftListEx').then(resJson => {
-        if(resJson.success){
+        if (resJson.success) {
           this.mySoftListEx = resJson.result
-          if(resJson.result.length>0){
+          if (resJson.result.length > 0) {
             this.softId = resJson.result[0].id
           }
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
     },
-    select(value){
-      this.getStrategyListEx(this.fromSoftId,"",value)
+    select (value) {
+      this.getStrategyListEx(this.fromSoftId, '', value)
     },
-    softSelect(value){
+    softSelect (value) {
       this.fromSoftId = value
-      this.getStrategyListEx(value,"",this.entity.type)
-    },
+      this.getStrategyListEx(value, '', this.entity.type)
+    }
   }
 }
 </script>
