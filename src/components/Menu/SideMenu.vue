@@ -56,12 +56,12 @@ export default {
   },
   data () {
     return {
-      settings:null
+      settings: null
     }
   },
-  mounted(){
-    let serverConfigJson = localStorage.getItem('serverConfig')
-    if(serverConfigJson){
+  mounted () {
+    const serverConfigJson = localStorage.getItem('serverConfig')
+    if (serverConfigJson) {
       this.settings = JSON.parse(serverConfigJson)
     }
   },

@@ -20,6 +20,7 @@ import operatorPlugin from './utils/plugin/operator-plugin'
 import TimeHelper from '@/utils/helper/TimeHelper'
 
 import moment from 'moment'
+import axios from 'axios'
 Vue.prototype.$moment = moment
 moment.prototype.toJSON = function () { return moment(this).format('YYYY-MM-DD HH:mm:ss') }
 
@@ -30,7 +31,6 @@ Vue.config.productionTip = false
 Vue.use(AxiosPlugin)
 Vue.use(operatorPlugin)
 Vue.prototype.TimeHelper = TimeHelper
-import axios from 'axios'
 
 Vue.directive('title', {
   inserted: function (el, binding) {
@@ -38,20 +38,20 @@ Vue.directive('title', {
   }
 })
 
-function getServerConfig() {
+function getServerConfig () {
   return new Promise((resolve, reject) => {
     axios.get('./serverConfig.json').then(data => {
-      localStorage.setItem('serverConfig', JSON.stringify(data.data))//½«Êı¾İ¹Òµ½»º´æÊ¹ÓÃ
-      resolve();
+      localStorage.setItem('serverConfig', JSON.stringify(data.data))// ï¿½ï¿½ï¿½ï¿½ï¿½İ¹Òµï¿½ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½ï¿½
+      resolve()
     }).catch(error => {
-      console.log(error);
+      console.log(error)
       reject(error)
     })
   })
 }
 
-async function init() {
-  await getServerConfig();
+async function init () {
+  await getServerConfig()
 }
 
 new Vue({
@@ -59,7 +59,7 @@ new Vue({
   store,
   // created: bootstrap,
   render: h => h(App),
-  created() {
+  created () {
     init()
     bootstrap()
   }

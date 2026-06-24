@@ -1,6 +1,6 @@
 import axios from 'axios'
 import TokenCache from '@/utils/cache/TokenCache'
-import defaultSettings from '@/config/defaultSettings'//内部的配置文件
+import defaultSettings from '@/config/defaultSettings'// 内部的配置文件
 import ProcessHelper from '@/utils/helper/ProcessHelper'
 
 const serverConfig = JSON.parse(localStorage.getItem('serverConfig'))

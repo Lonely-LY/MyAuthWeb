@@ -60,7 +60,7 @@ export default {
     document.body.classList.remove('userLayout')
   },
   methods: {
-    
+
   }
 }
 </script>
