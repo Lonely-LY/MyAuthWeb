@@ -14,7 +14,9 @@
   "dependencies": {
     "ant-design-vue": "^1.7.8",
     "axios": "^0.19.0",
-    "core-js": "^2.6.5",
+    "buffer": "^6.0.3",
+    "core-js": "^3.31.0",
+    "crypto-browserify": "^3.12.1",
     "echarts": "^5.3.1",
     "enquire.js": "^2.1.6",
     "js-cookie": "^2.2.0",
@@ -25,6 +27,9 @@
     "moment-timezone": "^0.5.28",
     "node-uuid": "^1.4.8",
     "nprogress": "^0.2.0",
+    "regenerator-runtime": "^0.14.0",
+    "stream-browserify": "^3.0.0",
+    "vm-browserify": "^1.1.2",
     "vue": "^2.5.22",
     "vue-clipboard2": "^0.2.1",
     "vue-cropper": "0.4.4",
@@ -39,29 +44,29 @@
   },
   "devDependencies": {
     "@ant-design/colors": "^3.1.0",
-    "@babel/polyfill": "^7.2.5",
+    "@babel/core": "^7.22.0",
+    "@babel/eslint-parser": "^7.22.0",
     "@types/node-uuid": "^0.0.29",
-    "@vue/cli-plugin-babel": "^3.7.0",
-    "@vue/cli-plugin-eslint": "^3.7.0",
-    "@vue/cli-plugin-unit-jest": "^3.7.0",
-    "@vue/cli-service": "^3.7.0",
-    "@vue/eslint-config-standard": "^4.0.0",
+    "@vue/cli-plugin-babel": "^5.0.8",
+    "@vue/cli-plugin-eslint": "^5.0.8",
+    "@vue/cli-plugin-unit-jest": "^5.0.8",
+    "@vue/cli-service": "^5.0.8",
+    "@vue/eslint-config-standard": "^8.0.0",
     "@vue/test-utils": "^1.0.0-beta.20",
-    "babel-core": "7.0.0-bridge.0",
-    "babel-eslint": "^10.0.1",
-    "babel-jest": "^23.6.0",
+    "babel-jest": "^27.5.1",
     "babel-plugin-import": "^1.11.0",
-    "eslint": "^5.8.0",
-    "eslint-plugin-html": "^5.0.0",
-    "eslint-plugin-vue": "^5.0.0",
+    "eslint": "^8.50.0",
+    "eslint-plugin-html": "^7.0.0",
+    "eslint-plugin-vue": "^9.0.0",
+    "file-loader": "^6.2.0",
+    "jest": "^27.5.1",
     "less": "^3.8.1",
-    "less-loader": "^4.1.0",
+    "less-loader": "^11.0.0",
     "opencollective": "^1.0.3",
     "opencollective-postinstall": "^2.0.2",
     "vue-svg-icon-loader": "^2.1.1",
     "vue-template-compiler": "^2.5.22",
-    "webpack-bundle-analyzer": "^3.6.0",
-    "webpack-theme-color-replacer": "^1.2.15"
+    "webpack-bundle-analyzer": "^4.0.0"
   },
   "eslintConfig": {
     "root": true,
@@ -73,7 +78,7 @@
       "@vue/standard"
     ],
     "parserOptions": {
-      "parser": "babel-eslint"
+      "parser": "@babel/eslint-parser"
     },
     "rules": {
       "generator-star-spacing": "off",
@@ -137,5 +142,6 @@
   "collective": {
     "type": "opencollective",
     "url": "https://opencollective.com/ant-design-pro-vue"
-  }
+  },
+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
 }

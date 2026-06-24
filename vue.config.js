@@ -1,6 +1,6 @@
 const path = require('path')
 const webpack = require('webpack')
-const createThemeColorReplacerPlugin = require('./config/plugin.config')
+// const createThemeColorReplacerPlugin = require('./config/plugin.config')
 
 function resolve(dir) {
   return path.join(__dirname, dir)
@@ -10,9 +10,20 @@ function resolve(dir) {
 const vueConfig = {
   publicPath: '',
   configureWebpack: {
+    resolve: {
+      fallback: {
+        crypto: require.resolve('crypto-browserify'),
+        stream: require.resolve('stream-browserify'),
+        buffer: require.resolve('buffer'),
+        vm: require.resolve('vm-browserify')
+      }
+    },
     plugins: [
       // Ignore all locale files of moment.js
-      new webpack.IgnorePlugin(/^\.\/locale$/, /moment$/)
+      new webpack.IgnorePlugin({
+        resourceRegExp: /^\.\/locale$/,
+        contextRegExp: /moment$/
+      })
     ]
   },
 
@@ -40,14 +51,16 @@ const vueConfig = {
   css: {
     loaderOptions: {
       less: {
-        modifyVars: {
-          // less vars，customize ant design theme
+        lessOptions: {
+          modifyVars: {
+            // less vars，customize ant design theme
 
-          // 'primary-color': '#F5222D',
-          // 'link-color': '#F5222D',
-          // 'border-radius-base': '4px'
-        },
-        javascriptEnabled: true
+            // 'primary-color': '#F5222D',
+            // 'link-color': '#F5222D',
+            // 'border-radius-base': '4px'
+          },
+          javascriptEnabled: true
+        }
       }
     }
   },
@@ -65,7 +78,7 @@ const vueConfig = {
 
   // disable source map in production
   productionSourceMap: false,
-  lintOnSave: undefined,
+  lintOnSave: false,
   // babel-loader no-ignore node_modules/*
   transpileDependencies: []
 }
