@@ -151,7 +151,7 @@ import StorageSearch from '@/views/Home/StorageSearch'
 import SelfPassCard from '@/views/Home/SelfPassCard'
 import SelfUnbind from '@/views/Home/SelfUnbind'
 export default {
-  components:{
+  components: {
     ChangeUser,
     RegistUser,
     UserInfoSearch,
@@ -159,50 +159,49 @@ export default {
     SelfPassCard,
     SelfUnbind
   },
-  data() {
+  data () {
     return {
       loading: false,
       customActiveKey: 'tab1',
       form: this.$form.createForm(this)
     }
   },
-  mounted() {
-    var userName = localStorage.getItem('user')
-    var password = localStorage.getItem('pass')
+  mounted () {
+    const userName = localStorage.getItem('user')
+    const password = localStorage.getItem('pass')
     if (userName && password) {
       this.form.setFieldsValue({ userName, password, savePwd: true })
     }
   },
   methods: {
-    handleTabClick(key) {
+    handleTabClick (key) {
       this.customActiveKey = key
       // this.form.resetFields()
     },
-    hanldleChangeUser() {
+    hanldleChangeUser () {
       this.$refs.editForm.openForm()
     },
-    hanldleRegist() {
+    hanldleRegist () {
       this.$refs.register.openForm()
     },
-    hanldleUserSearch() {
+    hanldleUserSearch () {
       this.$refs.userSearch.openForm()
     },
-    hanldleStorage(){
+    hanldleStorage () {
       this.$refs.storageSearch.openForm()
     },
-    hanldleSelfPassCard(){
+    hanldleSelfPassCard () {
       this.$refs.selfPassCard.openForm()
     },
-    hanldleSelfUnbind(){
+    hanldleSelfUnbind () {
       this.$refs.selfUnbind.openForm()
     },
-    handleSubmit(e) {
+    handleSubmit (e) {
       e.preventDefault()
 
       this.form.validateFields((errors, values) => {
-        //校验成功
+        // 校验成功
         if (!errors) {
-          var values = this.form.getFieldsValue()
           this.loading = true
           this.$http.post('/myauth/web/login', values).then(resJson => {
             this.loading = false
@@ -210,10 +209,10 @@ export default {
             if (resJson.success) {
               TokenCache.setToken(resJson.result.token)
               localStorage.setItem('userInfo', JSON.stringify(resJson.result))
-              //保存密码
-              if (values['savePwd']) {
-                localStorage.setItem('user', values['user'])
-                localStorage.setItem('pass', values['pass'])
+              // 保存密码
+              if (values.savePwd) {
+                localStorage.setItem('user', values.user)
+                localStorage.setItem('pass', values.pass)
               } else {
                 localStorage.removeItem('user')
                 localStorage.removeItem('pass')
@@ -221,7 +220,7 @@ export default {
               this.$router.push({ path: '/' })
             } else {
               this.$message.error(resJson.msg)
-              console.info("请求失败",resJson)
+              console.info('请求失败', resJson)
             }
           })
         }

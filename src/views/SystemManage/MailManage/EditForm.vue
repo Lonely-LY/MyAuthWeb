@@ -74,13 +74,13 @@ export default {
       type: Function,
       default: null
     },
-    /**行为，1新增，2更新 */
-    behaviorType:{
-      type:Number,
+    /** 行为，1新增，2更新 */
+    behaviorType: {
+      type: Number,
       default: 1
     }
   },
-  data() {
+  data () {
     return {
       layout: {
         labelCol: { span: 5 },
@@ -90,61 +90,60 @@ export default {
       confirmLoading: false,
       entity: {},
       rules: {
-        sendType: [{ required: true, message: '必填' }],
+        sendType: [{ required: true, message: '必填' }]
       },
-      softListEx:[],
-      roleList:[],
-      title:"",
-      softId:null
+      softListEx: [],
+      roleList: [],
+      title: '',
+      softId: null
     }
   },
-  mounted(){
+  mounted () {
   },
   methods: {
-    init() {
+    init () {
       this.visible = true
       this.entity = {}
       this.$nextTick(() => {
-        this.$refs['form'].clearValidate()
+        this.$refs.form.clearValidate()
       })
     },
     formatXML (xml, tab) {
-    var formatted = '', indent = '';
-    tab = tab || '    ';
+    let formatted = ''; let indent = ''
+    tab = tab || '    '
     xml.split(/>\s*</).forEach(function (node) {
-        if (node.match(/^\/\w/)) indent = indent.substring(tab.length);
-        formatted += indent + '<' + node + '>\r\n';
-        if (node.match(/^<?\w[^>]*[^\/]$/)) indent += tab;
-    });
-    return formatted.substring(1, formatted.length - 3);
+        if (node.match(/^\/\w/)) indent = indent.substring(tab.length)
+        formatted += indent + '<' + node + '>\r\n'
+        if (node.match(/^<?\w[^>]*[^/]$/)) indent += tab
+    })
+    return formatted.substring(1, formatted.length - 3)
     },
-    openForm(id,  title) {
+    openForm (id, title) {
       this.init()
       if (id) {
-        this.$http.post('/myauth/web/getMailSend', { id:id }).then(resJson => {
-          if(resJson.success){
+        this.$http.post('/myauth/web/getMailSend', { id }).then(resJson => {
+          if (resJson.success) {
             this.entity = resJson.result
-            if(this.entity.sendTemplates){
+            if (this.entity.sendTemplates) {
               this.entity.sendTemplates = this.formatXML(this.entity.sendTemplates)
             }
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
       }
-      if(title){
+      if (title) {
         this.title = title
       }
     },
-    handleSubmit() {
-      this.$refs['form'].validate(valid => {
+    handleSubmit () {
+      this.$refs.form.validate(valid => {
         if (!valid) {
           return
         }
-        let url = this.behaviorType==2 ? "/myauth/web/updMailSend" : "";
+        const url = this.behaviorType == 2 ? '/myauth/web/updMailSend' : ''
         this.confirmLoading = true
-        if(url){
+        if (url) {
           this.$http.post(url, this.entity).then(resJson => {
             this.confirmLoading = false
 
@@ -159,10 +158,10 @@ export default {
         }
       })
     },
-    filterOption(input, option) {
+    filterOption (input, option) {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
-      );
+      )
     }
   }
 }

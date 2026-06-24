@@ -29,7 +29,7 @@
             <a-select-option
               v-for="item in softListEx"
               :key="item.id"
-            >{{item.name}}</a-select-option>
+            >{{ item.name }}</a-select-option>
           </a-select>
         </a-form-model-item>
         <a-form-model-item
@@ -121,13 +121,13 @@ export default {
       type: Function,
       default: null
     },
-    /**行为，1新增，2更新 */
-    behaviorType:{
-      type:Number,
+    /** 行为，1新增，2更新 */
+    behaviorType: {
+      type: Number,
       default: 1
     }
   },
-  data() {
+  data () {
     return {
       layout: {
         labelCol: { span: 5 },
@@ -140,61 +140,60 @@ export default {
         fromSoftId: [{ required: true, message: '必填' }],
         user: [{ required: true, message: '必填' }]
       },
-      softListEx:[],
-      title:"编辑用户",
-      verList:[],
-      softId:null
+      softListEx: [],
+      title: '编辑用户',
+      verList: [],
+      softId: null
     }
   },
-  mounted(){
+  mounted () {
   },
   methods: {
     moment,
-    init() {
+    init () {
       this.visible = true
       this.entity = {}
       this.$nextTick(() => {
-        this.$refs['form'].clearValidate()
+        this.$refs.form.clearValidate()
       })
       this.getSoftListEx()
     },
-    openForm(id, softId, title) {
+    openForm (id, softId, title) {
       this.init()
-      if(softId){
+      if (softId) {
         this.softId = softId
         this.getVerList()
-        //修改
+        // 修改
         if (id) {
-          this.$http.post('/myauth/web/getUser', { id:id }).then(resJson => {
-            if(resJson.success){
-              let temp = {...resJson.result}
-              temp.authTime = temp.authTime==-1 ? null : moment.unix(resJson.result.authTime)
+          this.$http.post('/myauth/web/getUser', { id }).then(resJson => {
+            if (resJson.success) {
+              const temp = { ...resJson.result }
+              temp.authTime = temp.authTime == -1 ? null : moment.unix(resJson.result.authTime)
               this.entity = temp
-            }
-            else{
+            } else {
               this.$message.error(resJson.msg)
             }
           })
         }
       }
-      if(title){
+      if (title) {
         this.title = title
       }
     },
-    handleSubmit() {
-      this.$refs['form'].validate(valid => {
+    handleSubmit () {
+      this.$refs.form.validate(valid => {
         if (!valid) {
           return
         }
-        let entityX ={...this.entity}
+        const entityX = { ...this.entity }
         try {
-          entityX.authTime = this.entity.authTime ? this.entity.authTime.unix().toString() : "-1";
+          entityX.authTime = this.entity.authTime ? this.entity.authTime.unix().toString() : '-1'
         } catch (error) {
-          entityX.authTime = this.entity.authTime ? this.entity.authTime : "-1";
+          entityX.authTime = this.entity.authTime ? this.entity.authTime : '-1'
         }
-        let url = this.behaviorType==1 ? "/myauth/web/addUser" : this.behaviorType==2 ? "/myauth/web/updUser" : "";
+        const url = this.behaviorType == 1 ? '/myauth/web/addUser' : this.behaviorType == 2 ? '/myauth/web/updUser' : ''
         this.confirmLoading = true
-        if(url){
+        if (url) {
           this.$http.post(url, entityX).then(resJson => {
             this.confirmLoading = false
 
@@ -209,41 +208,39 @@ export default {
         }
       })
     },
-    softChange(value){
+    softChange (value) {
 
     },
-    getVerList(){
-      this.$http.post('/myauth/web/getVersionListEx', { fromSoftId:this.softId }).then(resJson => {
-        if(resJson.success){
-          this.verList = resJson.result.sort(function(a, b){
-              var x = a.ver.toLowerCase();
-              var y = b.ver.toLowerCase();
-              if (x < y) {return 1;}
-              if (x > y) {return -1;}
-              return 0;
-          });
+    getVerList () {
+      this.$http.post('/myauth/web/getVersionListEx', { fromSoftId: this.softId }).then(resJson => {
+        if (resJson.success) {
+          this.verList = resJson.result.sort(function (a, b) {
+              const x = a.ver.toLowerCase()
+              const y = b.ver.toLowerCase()
+              if (x < y) { return 1 }
+              if (x > y) { return -1 }
+              return 0
+          })
           // console.info("获取到版本集合",resJson.result)
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
         }
       })
     },
-    getSoftListEx(name=""){
-      this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
-        if(resJson.success){
+    getSoftListEx (name = '') {
+      this.$http.post('/myauth/web/getSoftListEx', { name }).then(resJson => {
+        if (resJson.success) {
           this.softListEx = resJson.result
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
     },
-    filterOption(input, option) {
+    filterOption (input, option) {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
-      );
+      )
     }
   }
 }

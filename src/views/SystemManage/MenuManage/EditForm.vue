@@ -97,13 +97,13 @@ export default {
       type: Function,
       default: null
     },
-    /**行为，1新增，2更新 */
-    behaviorType:{
-      type:Number,
+    /** 行为，1新增，2更新 */
+    behaviorType: {
+      type: Number,
       default: 1
     }
   },
-  data() {
+  data () {
     return {
       layout: {
         labelCol: { span: 5 },
@@ -117,60 +117,59 @@ export default {
         level: [{ required: true, message: '必填' }],
         sort: [{ required: true, message: '必填' }],
         type: [{ required: true, message: '必填' }],
-        title: [{ required: true, message: '必填' }],
+        title: [{ required: true, message: '必填' }]
       },
-      softListEx:[],
-      title:"编辑菜单",
-      menuTreeData:[],
-      replaceFields:{children:'children', title:'title', key:'id', value: 'id' }
+      softListEx: [],
+      title: '编辑菜单',
+      menuTreeData: [],
+      replaceFields: { children: 'children', title: 'title', key: 'id', value: 'id' }
     }
   },
-  watch:{
-    'entity.parentId'(now,old){
-      if(now==null){
+  watch: {
+    'entity.parentId' (now, old) {
+      if (now == null) {
         this.entity.level = 1
       }
     },
-    deep:true
+    deep: true
   },
-  mounted(){
+  mounted () {
   },
   methods: {
     moment,
-    init() {
+    init () {
       this.visible = true
-      this.entity = {level:1}
+      this.entity = { level: 1 }
       this.$nextTick(() => {
-        this.$refs['form'].clearValidate()
+        this.$refs.form.clearValidate()
       })
       this.getMenuTreeData()
     },
-    openForm(id, title) {
+    openForm (id, title) {
       this.init()
       if (id) {
-        this.$http.post('/myauth/web/getMenu', { id:id }).then(resJson => {
-          if(resJson.success){
-            let temp = {...resJson.result}
-            temp.authTime = temp.authTime==-1 ? null : moment.unix(resJson.result.authTime)
+        this.$http.post('/myauth/web/getMenu', { id }).then(resJson => {
+          if (resJson.success) {
+            const temp = { ...resJson.result }
+            temp.authTime = temp.authTime == -1 ? null : moment.unix(resJson.result.authTime)
             this.entity = temp
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
       }
-      if(title){
+      if (title) {
         this.title = title
       }
     },
-    handleSubmit() {
-      this.$refs['form'].validate(valid => {
+    handleSubmit () {
+      this.$refs.form.validate(valid => {
         if (!valid) {
           return
         }
-        let url = this.behaviorType==1 ? "/myauth/web/addMenu" : this.behaviorType==2 ? "/myauth/web/updMenu" : "";
+        const url = this.behaviorType == 1 ? '/myauth/web/addMenu' : this.behaviorType == 2 ? '/myauth/web/updMenu' : ''
         this.confirmLoading = true
-        if(url){
+        if (url) {
           this.$http.post(url, this.entity).then(resJson => {
             this.confirmLoading = false
 
@@ -185,21 +184,20 @@ export default {
         }
       })
     },
-    getMenuTreeData(){
+    getMenuTreeData () {
       this.$http
         .get('/myauth/web/getMenuListAll')
         .then(resJson => {
           this.loading = false
-          if(resJson.success){
+          if (resJson.success) {
             this.menuTreeData = resJson.result
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
     },
-    select(value, node, extra){
-      this.entity.level = node.dataRef.level+1
+    select (value, node, extra) {
+      this.entity.level = node.dataRef.level + 1
     }
   }
 }

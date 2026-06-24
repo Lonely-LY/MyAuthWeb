@@ -15,7 +15,7 @@
             <span class="title">{{ settings.projectName }}</span>
           </a>
         </div>
-        <pre class="desc">{{settings.slogan}}</pre>
+        <pre class="desc">{{ settings.slogan }}</pre>
       </div>
 
       <route-view></route-view>
@@ -25,12 +25,12 @@
           <a
             href="https://beian.miit.gov.cn/"
             target="_blank"
-          >{{settings.internetContentProvider}}</a>
+          >{{ settings.internetContentProvider }}</a>
         </div>
         <!-- <connect-status></connect-status> -->
         <div class="copyright">
           Powered by <a href="https://www.myauthx.cn/" target="_blank" title="Server By Daen,Lonely | Web By Shine">MyAuth</a> | Copyright
-          <a-icon type="copyright" /><span> {{settings.copyright}} | {{settings.projectName}}</span>
+          <a-icon type="copyright" /><span> {{ settings.copyright }} | {{ settings.projectName }}</span>
         </div>
       </div>
 
@@ -47,17 +47,17 @@ export default {
   name: 'UserLayout',
   components: { RouteView },
   mixins: [mixinDevice],
-  data() {
+  data () {
     return {
-      settings:""
+      settings: ''
     }
   },
-  mounted() {
+  mounted () {
     this.settings = defaultSettings
-    this.settings.slogan = this.settings.slogan.replace("\\r","\r").replace("\\n","\n").replace("\\t","\t")
+    this.settings.slogan = this.settings.slogan.replace('\\r', '\r').replace('\\n', '\n').replace('\\t', '\t')
     document.body.classList.add('userLayout')
   },
-  beforeDestroy() {
+  beforeDestroy () {
     document.body.classList.remove('userLayout')
   },
   methods: {

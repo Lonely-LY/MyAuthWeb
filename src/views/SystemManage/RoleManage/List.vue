@@ -36,7 +36,7 @@
                 <a-select-option
                   v-for="item in softListEx"
                   :key="item.id"
-                >{{item.name}}</a-select-option>
+                >{{ item.name }}</a-select-option>
               </a-select>
             </a-form-model-item>
           </a-col>
@@ -115,8 +115,8 @@
         slot-scope="text"
       >
         <span slot="title">
-          {{text}}
-        </span>{{getSubStr(text)}}
+          {{ text }}
+        </span>{{ getSubStr(text) }}
       </a-tooltip>
 
       <a-tooltip
@@ -124,7 +124,7 @@
         slot-scope="text"
       >
         <span slot="title">
-          {{text}}
+          {{ text }}
         </span>
         <a-icon
           v-if="text"
@@ -156,26 +156,26 @@
 import EditForm from './EditForm'
 
 const columns = [
-  { title: '角色名称', align:'center', dataIndex: 'name', width: 40 },
-  { title: '所属软件', align:'center', dataIndex: 'fromSoftName', width: 40, scopedSlots: { customRender: 'longText' }  },
-  { title: '折扣(%)', align:'center', dataIndex: 'discount', width: 40 },
-  { title: '拥有菜单权限列表', align:'center', dataIndex: 'meunIds', width: 40, scopedSlots: { customRender: 'longText' } },
+  { title: '角色名称', align: 'center', dataIndex: 'name', width: 40 },
+  { title: '所属软件', align: 'center', dataIndex: 'fromSoftName', width: 40, scopedSlots: { customRender: 'longText' } },
+  { title: '折扣(%)', align: 'center', dataIndex: 'discount', width: 40 },
+  { title: '拥有菜单权限列表', align: 'center', dataIndex: 'meunIds', width: 40, scopedSlots: { customRender: 'longText' } },
   // { title: '拥有菜单权限列表2', align:'center', dataIndex: 'meunList', width: 40, scopedSlots: { customRender: 'longText' } },
-  
-  { title: '操作', dataIndex: 'action', align:'center', fixed: 'right', width: 100, scopedSlots: { customRender: 'action' } }
+
+  { title: '操作', dataIndex: 'action', align: 'center', fixed: 'right', width: 100, scopedSlots: { customRender: 'action' } }
 ]
 
 export default {
   components: {
     EditForm
   },
-  mounted() {
-    this.getSoftListEx();
+  mounted () {
+    this.getSoftListEx()
   },
-  data() {
+  data () {
     return {
       data: [],
-      softListEx:[],
+      softListEx: [],
       pagination: {
         current: 1,
         pageSize: 10,
@@ -189,75 +189,74 @@ export default {
       queryParam: {},
       visible: false,
 
-      getSubStr:(str,length=20)=>{
-        return (str==null || str=="")? "(无)" : str.length<20 ? str : str.substr(0, length)+"…"
+      getSubStr: (str, length = 20) => {
+        return (str == null || str == '') ? '(无)' : str.length < 20 ? str : str.substr(0, length) + '…'
       },
 
-      softId:"",
-      title:"回复管理",
-      behaviorType:1
+      softId: '',
+      title: '回复管理',
+      behaviorType: 1
     }
   },
   methods: {
-    getFormatDate(nS) {
+    getFormatDate (nS) {
       return this.TimeHelper.getFormatDate(nS)
     },
-    handleTableChange(pagination, filters, sorter) {
+    handleTableChange (pagination, filters, sorter) {
       this.pagination = { ...pagination }
       this.filters = { ...filters }
-      this.sorter = { ...sorter.column?sorter:this.sorter0 }
+      this.sorter = { ...sorter.column ? sorter : this.sorter0 }
       this.getDataList()
     },
-    getDataList() {
+    getDataList () {
       this.loading = true
       this.$http
         .post('/myauth/web/getRoleList', {
           pageIndex: this.pagination.current,
           pageSize: this.pagination.pageSize,
-          orders:[{
+          orders: [{
             column: this.sorter.order ? this.sorter.field || 'id' : null,
-            asc: this.sorter.order == "ascend" ? true : this.sorter.order=="descend" ? false : null
+            asc: this.sorter.order == 'ascend' ? true : this.sorter.order == 'descend' ? false : null
           }],
           // ...this.filters
           ...this.queryParam
         })
         .then(resJson => {
           this.loading = false
-          if(resJson.success){
-           let result = resJson.result
-            if(result.records){
+          if (resJson.success) {
+           const result = resJson.result
+            if (result.records) {
               this.data = result.records
             }
             const pagination = { ...this.pagination }
             pagination.total = result.total
             this.pagination = pagination
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
     },
-    hanldleAdd() {
+    hanldleAdd () {
       this.behaviorType = 1
-      this.$refs.editForm.openForm(null,  "新增角色")
+      this.$refs.editForm.openForm(null, '新增角色')
     },
-    handleEdit(id) {
+    handleEdit (id) {
       this.behaviorType = 2
-      this.$refs.editForm.openForm(id, "编辑角色")
+      this.$refs.editForm.openForm(id, '编辑角色')
     },
-    handleDelete(id) {
-      var thisObj = this
+    handleDelete (id) {
+      const thisObj = this
       this.$confirm({
         title: '确认删除吗?',
-        onOk() {
+        onOk () {
           return new Promise((resolve, reject) => {
             thisObj.submitDelete(id, resolve, reject)
           }).catch(() => console.log('Oops errors!'))
         }
       })
     },
-    submitDelete(id, resolve, reject) {
-      this.$http.post('/myauth/web/delRole', {id:id}).then(resJson => {
+    submitDelete (id, resolve, reject) {
+      this.$http.post('/myauth/web/delRole', { id }).then(resJson => {
         resolve()
 
         if (resJson.success) {
@@ -269,30 +268,28 @@ export default {
         }
       })
     },
-    getSoftListEx(name=""){
-      this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
-        if(resJson.success){
+    getSoftListEx (name = '') {
+      this.$http.post('/myauth/web/getSoftListEx', { name }).then(resJson => {
+        if (resJson.success) {
           this.softListEx = resJson.result
-          if(resJson.result.length>0){
+          if (resJson.result.length > 0) {
             this.softId = resJson.result[0].id
             // this.queryParam.fromSoftId = resJson.result[0].id
             this.getDataList()
           }
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
     },
-    filterOption(input, option) {
+    filterOption (input, option) {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
-      );
+      )
     },
-    softChange(value){
-      if(value)
-        this.getDataList()
+    softChange (value) {
+      if (value) { this.getDataList() }
     }
   }
 }

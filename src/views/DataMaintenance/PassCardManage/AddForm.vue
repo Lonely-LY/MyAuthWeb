@@ -27,7 +27,7 @@
             <a-select-option
               v-for="item in softListEx"
               :key="item.id"
-            >{{item.name}}</a-select-option>
+            >{{ item.name }}</a-select-option>
           </a-select>
         </a-form-model-item>
         <a-form-model-item
@@ -102,13 +102,13 @@ export default {
       type: Function,
       default: null
     },
-    /**行为，1新增，2更新 */
-    behaviorType:{
-      type:Number,
+    /** 行为，1新增，2更新 */
+    behaviorType: {
+      type: Number,
       default: 1
     }
   },
-  data() {
+  data () {
     return {
       layout: {
         labelCol: { span: 5 },
@@ -119,67 +119,66 @@ export default {
       entity: {},
       rules: {
         fromSoftId: [{ required: true, message: '必填' }],
-        count: [{ required: true, message: '必填' }],
+        count: [{ required: true, message: '必填' }]
         // point: [{ required: true, message: '必填' }]
       },
-      softListEx:[],
-      title:"编辑卡密",
-      softId:null,
-      timeValue:0,
-      timeType:3
+      softListEx: [],
+      title: '编辑卡密',
+      softId: null,
+      timeValue: 0,
+      timeType: 3
     }
   },
-  mounted(){
+  mounted () {
   },
   methods: {
-    init() {
+    init () {
       this.visible = true
       this.entity = {}
       this.$nextTick(() => {
-        this.$refs['form'].clearValidate()
+        this.$refs.form.clearValidate()
       })
       this.getSoftListEx()
     },
-    openForm(id, softId, title) {
+    openForm (id, softId, title) {
       this.init()
-      if(softId){
+      if (softId) {
         this.softId = softId
-        //修改
+        // 修改
         if (id) {
-          this.$http.post('/myauth/web/getCard', { id:id }).then(resJson => {
-            if(resJson.success){
+          this.$http.post('/myauth/web/getCard', { id }).then(resJson => {
+            if (resJson.success) {
               this.entity = resJson.result
-              this.$nextTick(()=>{
+              this.$nextTick(() => {
                 this.entity.fromSoftId = softId
               })
-            }
-            else{
+            } else {
               this.$message.error(resJson.msg)
             }
           })
         }
       }
-      if(title){
+      if (title) {
         this.title = title
       }
     },
-    handleSubmit() {
-      this.$refs['form'].validate(valid => {
+    handleSubmit () {
+      this.$refs.form.validate(valid => {
         if (!valid) {
           return
         }
-        if(!this.entity.point && !this.entity.seconds){
-          this.$message.error("点数和秒数不可同时为空")
+        if (!this.entity.point && !this.entity.seconds) {
+          this.$message.error('点数和秒数不可同时为空')
           return
         }
-        let url = this.behaviorType==1 ? "/myauth/web/addCard" : this.behaviorType==2 ? "/myauth/web/updCard" : "";
+        const url = this.behaviorType == 1 ? '/myauth/web/addCard' : this.behaviorType == 2 ? '/myauth/web/updCard' : ''
         this.confirmLoading = true
-        if(url){
+        if (url) {
           this.$http.post(url, this.entity).then(resJson => {
             this.confirmLoading = false
 
             if (resJson.success) {
-              this.$message.success(resJson.msg+"，新生成的卡密已复制进剪切板，注意覆盖以及使用！！！")
+              this.$message.success(resJson.msg + '，新生成的卡密已复制进剪切板，注意覆盖以及使用！！！')
               this.afterSubmit()
               ClipboardHelper.copyToClipboard(resJson.result.ckeyStr)
               this.visible = false
@@ -190,38 +189,36 @@ export default {
         }
       })
     },
-    getSoftListEx(name=""){
-      this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
-        if(resJson.success){
+    getSoftListEx (name = '') {
+      this.$http.post('/myauth/web/getSoftListEx', { name }).then(resJson => {
+        if (resJson.success) {
           this.softListEx = resJson.result
-          if(resJson.result.length>0){
+          if (resJson.result.length > 0) {
             this.softId = resJson.result[0].id
           }
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
     },
-    filterOption(input, option) {
+    filterOption (input, option) {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
-      );
+      )
     },
-    creatTimesapn(){
-      switch(this.timeType){
-        case -1:this.entity.seconds=-1; break;
-        case 1:this.entity.seconds=this.timeValue*60; break;
-        case 2:this.entity.seconds=this.timeValue*60*60;break;
-        case 3:this.entity.seconds=this.timeValue*60*60*24;break;
-        case 4:this.entity.seconds=this.timeValue*60*60*24*7;break;
-        case 5:this.entity.seconds=this.timeValue*60*60*24*30;break;
-        case 6:this.entity.seconds=this.timeValue*60*60*24*365;break;
-        default:break;
+    creatTimesapn () {
+      switch (this.timeType) {
+        case -1:this.entity.seconds = -1; break
+        case 1:this.entity.seconds = this.timeValue * 60; break
+        case 2:this.entity.seconds = this.timeValue * 60 * 60; break
+        case 3:this.entity.seconds = this.timeValue * 60 * 60 * 24; break
+        case 4:this.entity.seconds = this.timeValue * 60 * 60 * 24 * 7; break
+        case 5:this.entity.seconds = this.timeValue * 60 * 60 * 24 * 30; break
+        case 6:this.entity.seconds = this.timeValue * 60 * 60 * 24 * 365; break
+        default:break
       }
-      this.entity = {...this.entity}
-      
+      this.entity = { ...this.entity }
     }
   }
 }

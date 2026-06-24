@@ -47,62 +47,62 @@
         />
       </a-form-model-item>
       <a-form-model-item
-          label="自助注册"
-          prop="selfRegisterStatus"
+        label="自助注册"
+        prop="selfRegisterStatus"
       >
-          <a-select 
-            v-model="entity.selfRegisterStatus"
-            autocomplete="off"
-            :disabled="settingFlag"  
-          >
-            <a-select-option :key="1">开启</a-select-option>
-            <a-select-option :key="0">关闭</a-select-option>
-          </a-select>
-        </a-form-model-item>
-        <a-form-model-item
-          label="自助修改账号"
-          prop="selfChangeUserStatus"
+        <a-select
+          v-model="entity.selfRegisterStatus"
+          autocomplete="off"
+          :disabled="settingFlag"
         >
-          <a-select 
-            v-model="entity.selfChangeUserStatus"
-            autocomplete="off"
-            :disabled="settingFlag" 
-          >
-            <a-select-option :key="1">开启</a-select-option>
-            <a-select-option :key="0">关闭</a-select-option>
-          </a-select>
-        </a-form-model-item>
-        <a-form-model-item
-          label="自助使用卡密"
-          prop="selfUseCkeyStatus"
+          <a-select-option :key="1">开启</a-select-option>
+          <a-select-option :key="0">关闭</a-select-option>
+        </a-select>
+      </a-form-model-item>
+      <a-form-model-item
+        label="自助修改账号"
+        prop="selfChangeUserStatus"
+      >
+        <a-select
+          v-model="entity.selfChangeUserStatus"
+          autocomplete="off"
+          :disabled="settingFlag"
         >
-          <a-select 
-            v-model="entity.selfUseCkeyStatus"
-            autocomplete="off"
-            :disabled="settingFlag"
-          >
-            <a-select-option :key="1">开启</a-select-option>
-            <a-select-option :key="0">关闭</a-select-option>
-          </a-select>
-        </a-form-model-item>
-        <a-form-model-item
-          label="自助解绑"
-          prop="selfUnbindStatus"
+          <a-select-option :key="1">开启</a-select-option>
+          <a-select-option :key="0">关闭</a-select-option>
+        </a-select>
+      </a-form-model-item>
+      <a-form-model-item
+        label="自助使用卡密"
+        prop="selfUseCkeyStatus"
+      >
+        <a-select
+          v-model="entity.selfUseCkeyStatus"
+          autocomplete="off"
+          :disabled="settingFlag"
         >
-          <a-select 
-            v-model="entity.selfUnbindStatus"
-            autocomplete="off"
-            :disabled="settingFlag"
-          >
-            <a-select-option :key="1">开启</a-select-option>
-            <a-select-option :key="0">关闭</a-select-option>
-          </a-select>
-        </a-form-model-item>
+          <a-select-option :key="1">开启</a-select-option>
+          <a-select-option :key="0">关闭</a-select-option>
+        </a-select>
+      </a-form-model-item>
+      <a-form-model-item
+        label="自助解绑"
+        prop="selfUnbindStatus"
+      >
+        <a-select
+          v-model="entity.selfUnbindStatus"
+          autocomplete="off"
+          :disabled="settingFlag"
+        >
+          <a-select-option :key="1">开启</a-select-option>
+          <a-select-option :key="0">关闭</a-select-option>
+        </a-select>
+      </a-form-model-item>
     </a-form-model>
     <a-button
       @click="settingFlagChange"
       type="primary"
-    >{{flagText}}</a-button>
+    >{{ flagText }}</a-button>
     <a-button
       style="margin-left:5px;"
       @click="submit"
@@ -115,43 +115,42 @@
 <script>
 
 export default {
-  mounted() {
+  mounted () {
    this.init()
   },
-  data() {
+  data () {
     return {
       entity: {},
       rules: {
         seoTitle: [{ required: true, message: '必填' }],
         seoKeywords: [{ required: true, message: '必填' }],
         seoDescription: [{ required: true, message: '必填' }],
-        openApiKey: [{ required: true, message: '必填' }],
+        openApiKey: [{ required: true, message: '必填' }]
       },
       layout: {
         labelCol: { span: 3 },
         wrapperCol: { span: 20 }
       },
-      settingFlag:true,
-      flagText:"修改设置信息"
+      settingFlag: true,
+      flagText: '修改设置信息'
     }
   },
   methods: {
-    init(){
+    init () {
       this.$http.get('/myauth/web/getConfig').then(resJson => {
-        if(resJson.success){
+        if (resJson.success) {
           this.entity = resJson.result
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
         }
       })
     },
-    settingFlagChange(){
+    settingFlagChange () {
       this.settingFlag = !this.settingFlag
-      if(this.settingFlag) this.flagText = "修改设置信息"
-      else this.flagText = "取消"
+      if (this.settingFlag) this.flagText = '修改设置信息'
+      else this.flagText = '取消'
     },
-    submit() {
+    submit () {
       this.$http.post('/myauth/web/editConfig', this.entity).then(resJson => {
         if (resJson.success) {
           this.$message.success(resJson.msg)
@@ -159,7 +158,7 @@ export default {
           this.$message.error(resJson.msg)
         }
       })
-    },
+    }
   }
 }
 </script>

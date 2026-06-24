@@ -7,7 +7,7 @@
         size="large"
       >
         <h1 style="text-align:center;">
-          {{spinning?"":data.softName}}
+          {{ spinning?"":data.softName }}
         </h1>
         <a-divider orientation="left">
           <h2>软件更新日志</h2>
@@ -30,14 +30,14 @@
               />
             </div>
             <div>
-              <h2>Ver:{{item.ver+ " " + getFormatDate(item.upd_time)}}</h2>
+              <h2>Ver:{{ item.ver+ " " + getFormatDate(item.upd_time) }}</h2>
               <div
                 class="tag-view"
                 v-for="(i2,index2) in item.upd_log_list"
                 :key="index2"
               >
-                <a-tag :color="colors[i2.tag-1]">{{i2.tagInfo}}</a-tag>
-                {{i2.log}}
+                <a-tag :color="colors[i2.tag-1]">{{ i2.tagInfo }}</a-tag>
+                {{ i2.log }}
               </div>
             </div>
           </a-timeline-item>
@@ -49,77 +49,76 @@
 
 <script>
 export default {
-  created(){
+  created () {
     this.getUpdateLog(this.$route.query.skey)
   },
-  data() {
+  data () {
     return {
-      skey:"",
-      data:{softName:"",updlogList:[]},
-      colors:[
-        "#009688",
-        "#FFB800",
-        "#1E9FFF",
-        "#393D49",
-        "#FF5722"
+      skey: '',
+      data: { softName: '', updlogList: [] },
+      colors: [
+        '#009688',
+        '#FFB800',
+        '#1E9FFF',
+        '#393D49',
+        '#FF5722'
       ],
-      spinning:true
+      spinning: true
     }
   },
   methods: {
-    getLog(item){
-      if(!item.upd_log) return []
-      let logs = item.upd_log.split('\n')
-      let fullLogs = logs.map(this.setTagInfo)
+    getLog (item) {
+      if (!item.upd_log) return []
+      const logs = item.upd_log.split('\n')
+      const fullLogs = logs.map(this.setTagInfo)
       return fullLogs
     },
-    setTagInfo(o){
-      let _regex = /(【)(.+?)(】)/g;   // 包含【】 括号
-      let _regex2 = /(?<=【)(.+?)(?=】)/g;   // 不包含【】 括号
-      let tempstr = o.match(_regex)
-      let getTag = (str)=>{
-      //不用switch case是为了防止不规范推送
-        if(str.includes("新增")) return 1;
-        else if(str.includes("修复")) return 2; 
-        else if(str.includes("优化")) return 3;
-        else if(str.includes("其他")) return 4;
-        else if(str.includes("删除")) return 5;
-        else return 0;
+    setTagInfo (o) {
+      const _regex = /(【)(.+?)(】)/g // 包含【】 括号
+      const tempstr = o.match(_regex)
+      const getTag = (str) => {
+      // 不用switch case是为了防止不规范推送
+        if (str.includes('新增')) return 1
+        else if (str.includes('修复')) return 2
+        else if (str.includes('优化')) return 3
+        else if (str.includes('其他')) return 4
+        else if (str.includes('删除')) return 5
+        else return 0
       }
-      let info = (tempstr ? (tempstr.length>0 ? tempstr[0]:""):"").replace("【","").replace("】","")
-      let tag = getTag(info)
-      return {tag:tag, tagInfo:info, log:o.replace(tempstr ? (tempstr.length>0 ? tempstr[0]:""):"","")}
+      const info = (tempstr ? (tempstr.length > 0 ? tempstr[0] : '') : '').replace('【', '').replace('】', '')
+      const tag = getTag(info)
+      return { tag, tagInfo: info, log: o.replace(tempstr ? (tempstr.length > 0 ? tempstr[0] : '') : '', '') }
     },
-    setLogs(o){
-      let tagInfos = this.getLog(o)
+    setLogs (o) {
+      const tagInfos = this.getLog(o)
       // console.info("tagInfos:",tagInfos)
-      return {ver:o.ver, upd_time:o.upd_time,upd_log_list:tagInfos}
+      return { ver: o.ver, upd_time: o.upd_time, upd_log_list: tagInfos }
     },
-    getFormatDate(nS) {    
-      if(!nS)return "-"
-      if(parseInt(nS)==-1)return "永久"
-      let date = new Date(parseInt(nS) * 1000);
-      let formatDate = (now) => {
-        var year = now.getFullYear();
-        var month =  this.dateAddZero((now.getMonth() + 1));
-        var date =  this.dateAddZero(now.getDate());
-        var hour =  this.dateAddZero(now.getHours());
-        var minute =  this.dateAddZero(now.getMinutes());
-        var second = this.dateAddZero(now.getSeconds());
-        return year + "-" + month + "-" + date + " " + hour + ":" + minute + ":" + second;
+    getFormatDate (nS) {
+      if (!nS) return '-'
+      if (parseInt(nS) == -1) return '永久'
+      const date = new Date(parseInt(nS) * 1000)
+      const formatDate = (now) => {
+        const year = now.getFullYear()
+        const month = this.dateAddZero((now.getMonth() + 1))
+        const date = this.dateAddZero(now.getDate())
+        const hour = this.dateAddZero(now.getHours())
+        const minute = this.dateAddZero(now.getMinutes())
+        const second = this.dateAddZero(now.getSeconds())
+        return year + '-' + month + '-' + date + ' ' + hour + ':' + minute + ':' + second
       }
       return formatDate(date)
     },
-    dateAddZero(num){
-      return num<10 ? ('0'+num): num;
+    dateAddZero (num) {
+      return num < 10 ? ('0' + num) : num
     },
-    getUpdateLog(skey){
-      console.info("skey:",skey)
-      let url = '/myauth/web/getUpdateLog?skey='+skey
+    getUpdateLog (skey) {
+      console.info('skey:', skey)
+      const url = '/myauth/web/getUpdateLog?skey=' + skey
       this.$http.get(url).then(resJson => {
         if (resJson.success) {
           resJson.result.updlogList = resJson.result.updlogList.map(this.setLogs)
-          
+
           this.data = resJson.result
           this.spinning = false
         } else {

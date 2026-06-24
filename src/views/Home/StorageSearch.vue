@@ -7,7 +7,7 @@
     @cancel="handleSubmit"
   >
     <div slot="title">
-      {{title}}
+      {{ title }}
     </div>
     <a-spin :spinning="confirmLoading">
       <a-form-model
@@ -114,7 +114,7 @@
 <script>
 import moment from 'moment'
 export default {
-  data() {
+  data () {
     return {
       layout: {
         labelCol: { span: 3 },
@@ -123,37 +123,37 @@ export default {
       visible: false,
       confirmLoading: false,
       entity: {},
-      data:{},
-      softListEx:[],
+      data: {},
+      softListEx: [],
       rules: {
         type: [{ required: true, message: '必填' }],
-        content	: [{ required: true, message: '必填' }],
-        skey	: [{ required: true, message: '必填' }]
+        content: [{ required: true, message: '必填' }],
+        skey: [{ required: true, message: '必填' }]
       },
-      title:"查询额外存储信息"
+      title: '查询额外存储信息'
     }
   },
   methods: {
     moment,
-    init() {
+    init () {
       this.visible = true
       this.entity = {}
       this.$nextTick(() => {
-        this.$refs['form'].clearValidate()
+        this.$refs.form.clearValidate()
       })
     },
-    openForm() {
+    openForm () {
       this.init()
     },
-    searchStorage(){
-      this.$refs['form'].validate(valid => {
+    searchStorage () {
+      this.$refs.form.validate(valid => {
         if (!valid) {
           return
         }
-        let url = "/myauth/web/queryStorage";
-        url += "?type="+this.entity.type + "&content=" + this.entity.content + (this.entity.skey ? ("&skey=" + this.entity.skey) : "")
+        let url = '/myauth/web/queryStorage'
+        url += '?type=' + this.entity.type + '&content=' + this.entity.content + (this.entity.skey ? ('&skey=' + this.entity.skey) : '')
         this.confirmLoading = true
-        if(url){
+        if (url) {
           this.$http.get(url).then(resJson => {
             this.confirmLoading = false
 
@@ -167,10 +167,10 @@ export default {
         }
       })
     },
-    handleSubmit() {
+    handleSubmit () {
       this.visible = false
       this.data = {}
-    },
+    }
   }
 }
 </script>

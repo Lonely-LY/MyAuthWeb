@@ -185,7 +185,7 @@
         slot="addTime"
         slot-scope="text"
       >
-        {{getFormatDate(text)}}
+        {{ getFormatDate(text) }}
       </span>
 
       <span
@@ -296,7 +296,7 @@
 
 <script>
 import EditForm from './EditForm'
-/**若需使用，请修改路径 */
+/** 若需使用，请修改路径 */
 // import VersionsManage from './VersionsManage/List'
 // import MsgManage from './MsgManage/List'
 // import CardPassManage from './CardPassManage/List'
@@ -304,33 +304,33 @@ import EditForm from './EditForm'
 // import { mixin, mixinDevice } from '@/utils/mixin/'
 
 const columns = [
-  { title: '软件名称', align:'center', dataIndex: 'name', width: '8%' },
-  { title: '软件skey', align:'center', dataIndex: 'skey', width: '8%' },
-  { title: '状态', align:'center', sorter: true, dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
-  { title: '类型', align:'center', sorter: true, dataIndex: 'type', width: '8%', scopedSlots: { customRender: 'type' } },
-  { title: '添加时间', align:'center', sorter: true, dataIndex: 'addTime', width: '8%', scopedSlots: { customRender: 'addTime' } },
-  { title: '数据加密秘钥', align:'center', dataIndex: 'genKey', width: '7%' },
-  { title: '数据加密与否', align:'center', sorter: true, dataIndex: 'genStatus', width: '8%', scopedSlots: { customRender: 'yesNo' } },
-  { title: '是否绑定机器码', align:'center', sorter: true, dataIndex: 'bindDeviceCode', width: '7%', scopedSlots: { customRender: 'yesNo' } },
-  { title: '注册情况', align:'center', sorter: true, dataIndex: 'register', width: '7%', scopedSlots: { customRender: 'register' } },
-  { title: '心跳有效时间(s)', align:'center', sorter: true, dataIndex: 'heartTime', width: '7%' },
-  { title: 'sign有效时间(s)', align:'center', sorter: true, dataIndex: 'signTime', width: '7%' },
-  { title: '同账号最大在线数', align:'center', sorter: true, dataIndex: 'maxOnlineCount', width: '8%' },
-  { title: '操作', dataIndex: 'action', align:'center', fixed: 'right', scopedSlots: { customRender: 'action' } }
+  { title: '软件名称', align: 'center', dataIndex: 'name', width: '8%' },
+  { title: '软件skey', align: 'center', dataIndex: 'skey', width: '8%' },
+  { title: '状态', align: 'center', sorter: true, dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
+  { title: '类型', align: 'center', sorter: true, dataIndex: 'type', width: '8%', scopedSlots: { customRender: 'type' } },
+  { title: '添加时间', align: 'center', sorter: true, dataIndex: 'addTime', width: '8%', scopedSlots: { customRender: 'addTime' } },
+  { title: '数据加密秘钥', align: 'center', dataIndex: 'genKey', width: '7%' },
+  { title: '数据加密与否', align: 'center', sorter: true, dataIndex: 'genStatus', width: '8%', scopedSlots: { customRender: 'yesNo' } },
+  { title: '是否绑定机器码', align: 'center', sorter: true, dataIndex: 'bindDeviceCode', width: '7%', scopedSlots: { customRender: 'yesNo' } },
+  { title: '注册情况', align: 'center', sorter: true, dataIndex: 'register', width: '7%', scopedSlots: { customRender: 'register' } },
+  { title: '心跳有效时间(s)', align: 'center', sorter: true, dataIndex: 'heartTime', width: '7%' },
+  { title: 'sign有效时间(s)', align: 'center', sorter: true, dataIndex: 'signTime', width: '7%' },
+  { title: '同账号最大在线数', align: 'center', sorter: true, dataIndex: 'maxOnlineCount', width: '8%' },
+  { title: '操作', dataIndex: 'action', align: 'center', fixed: 'right', scopedSlots: { customRender: 'action' } }
 ]
 
 export default {
   // mixins: [mixin, mixinDevice],
   components: {
-    EditForm,
+    EditForm
     // VersionsManage,
     // MsgManage,
     // CardPassManage
   },
-  mounted() {
+  mounted () {
     this.getDataList()
   },
-  data() {
+  data () {
     return {
       data: [],
       pagination: {
@@ -347,58 +347,57 @@ export default {
       verVisible: false,
       msgVisible: false,
       passCardVisible: false,
-      behaviorType:1
+      behaviorType: 1
     }
   },
   methods: {
-    routeToUpdateLog(skey){
+    routeToUpdateLog (skey) {
       // this.$router.push({name: 'UpdateLog', path: '/Soft/getUpdateLog/', query: {skey: skey}});
-      let routeUrl = this.$router.resolve({
+      const routeUrl = this.$router.resolve({
         path: '/Soft/getUpdateLog',
-        query: {skey: skey}
+        query: { skey }
       })
       window.open(routeUrl.href, '_blank')
     },
-    getFormatDate(nS) {
+    getFormatDate (nS) {
       return this.TimeHelper.getFormatDate(nS)
     },
-    handleTableChange(pagination, filters, sorter) {
+    handleTableChange (pagination, filters, sorter) {
       this.pagination = { ...pagination }
       this.filters = { ...filters }
-      this.sorter = { ...sorter.column?sorter:this.sorter0 }
+      this.sorter = { ...sorter.column ? sorter : this.sorter0 }
       this.getDataList()
     },
-    getDataList() {
+    getDataList () {
       this.selectedRowKeys = []
       this.loading = true
       this.$http
         .post('/myauth/web/getSoftList', {
           pageIndex: this.pagination.current,
           pageSize: this.pagination.pageSize,
-          orders:[{
+          orders: [{
             column: this.sorter.order ? this.sorter.field || 'id' : null,
-            asc: this.sorter.order == "ascend" ? true : this.sorter.order=="descend" ? false : null
+            asc: this.sorter.order == 'ascend' ? true : this.sorter.order == 'descend' ? false : null
           }],
           // ...this.filters
           ...this.queryParam
         })
         .then(resJson => {
           this.loading = false
-          if(resJson.success){
-            let result = resJson.result
-            if(result.records){
+          if (resJson.success) {
+            const result = resJson.result
+            if (result.records) {
               this.data = result.records
             }
             const pagination = { ...this.pagination }
             pagination.total = result.total
             this.pagination = pagination
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
     },
-    hanldleAdd() {
+    hanldleAdd () {
       this.behaviorType = 1
       this.$refs.editForm.openForm()
     },
@@ -420,23 +419,23 @@ export default {
     //     this.$refs.cardPassManage.openForm(softId,"卡密管理-"+name)
     //   }, 200);
     // },
-    handleEdit(id) {
+    handleEdit (id) {
       this.behaviorType = 2
       this.$refs.editForm.openForm(id)
     },
-    handleDelete(id) {
-      var thisObj = this
+    handleDelete (id) {
+      const thisObj = this
       this.$confirm({
         title: '确认删除吗?',
-        onOk() {
+        onOk () {
           return new Promise((resolve, reject) => {
             thisObj.submitDelete(id, resolve, reject)
           }).catch(() => console.log('Oops errors!'))
         }
       })
     },
-    submitDelete(id, resolve, reject) {
-      this.$http.post('/myauth/web/delSoft', {id:id}).then(resJson => {
+    submitDelete (id, resolve, reject) {
+      this.$http.post('/myauth/web/delSoft', { id }).then(resJson => {
         resolve()
 
         if (resJson.success) {

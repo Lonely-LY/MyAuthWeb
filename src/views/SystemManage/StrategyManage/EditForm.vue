@@ -37,7 +37,7 @@
             <a-select-option
               v-for="item in softListEx"
               :key="item.id"
-            >{{item.name}}</a-select-option>
+            >{{ item.name }}</a-select-option>
           </a-select>
         </a-form-model-item>
 
@@ -105,13 +105,13 @@ export default {
       type: Function,
       default: null
     },
-    /**行为，1新增，2更新 */
-    behaviorType:{
-      type:Number,
+    /** 行为，1新增，2更新 */
+    behaviorType: {
+      type: Number,
       default: 1
     }
   },
-  data() {
+  data () {
     return {
       layout: {
         labelCol: { span: 5 },
@@ -127,53 +127,52 @@ export default {
         price: [{ required: true, message: '必填' }],
         sort: [{ required: true, message: '必填' }],
         status: [{ required: true, message: '必填' }],
-        type: [{ required: true, message: '必填' }],
+        type: [{ required: true, message: '必填' }]
       },
-      softListEx:[],
-      title:"编辑策略",
-      menuTreeData:[],
-      replaceFields:{children:'children', title:'title', key:'id', value: 'id' }
+      softListEx: [],
+      title: '编辑策略',
+      menuTreeData: [],
+      replaceFields: { children: 'children', title: 'title', key: 'id', value: 'id' }
     }
   },
-  mounted(){
+  mounted () {
   },
   methods: {
     moment,
-    init() {
+    init () {
       this.visible = true
       this.entity = {}
       this.$nextTick(() => {
-        this.$refs['form'].clearValidate()
+        this.$refs.form.clearValidate()
       })
       this.getMenuTreeData()
       this.getSoftListEx()
     },
-    openForm(id, title) {
+    openForm (id, title) {
       this.init()
       if (id) {
-        this.$http.post('/myauth/web/getStrategy', { id:id }).then(resJson => {
-          if(resJson.success){
-            let temp = {...resJson.result}
-            temp.authTime = temp.authTime==-1 ? null : moment.unix(resJson.result.authTime)
+        this.$http.post('/myauth/web/getStrategy', { id }).then(resJson => {
+          if (resJson.success) {
+            const temp = { ...resJson.result }
+            temp.authTime = temp.authTime == -1 ? null : moment.unix(resJson.result.authTime)
             this.entity = temp
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
       }
-      if(title){
+      if (title) {
         this.title = title
       }
     },
-    handleSubmit() {
-      this.$refs['form'].validate(valid => {
+    handleSubmit () {
+      this.$refs.form.validate(valid => {
         if (!valid) {
           return
         }
-        let url = this.behaviorType==1 ? "/myauth/web/addStrategy" : this.behaviorType==2 ? "/myauth/web/updStrategy" : "";
+        const url = this.behaviorType == 1 ? '/myauth/web/addStrategy' : this.behaviorType == 2 ? '/myauth/web/updStrategy' : ''
         this.confirmLoading = true
-        if(url){
+        if (url) {
           this.$http.post(url, this.entity).then(resJson => {
             this.confirmLoading = false
 
@@ -188,37 +187,35 @@ export default {
         }
       })
     },
-    getMenuTreeData(){
+    getMenuTreeData () {
       this.$http
         .get('/myauth/web/getMenuListAll')
         .then(resJson => {
           this.loading = false
-          if(resJson.success){
+          if (resJson.success) {
             this.menuTreeData = resJson.result
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
     },
-    getSoftListEx(name=""){
-      this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
-        if(resJson.success){
+    getSoftListEx (name = '') {
+      this.$http.post('/myauth/web/getSoftListEx', { name }).then(resJson => {
+        if (resJson.success) {
           this.softListEx = resJson.result
-          if(resJson.result.length>0){
+          if (resJson.result.length > 0) {
             this.softId = resJson.result[0].id
           }
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
     },
-    filterOption(input, option) {
+    filterOption (input, option) {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
-      );
+      )
     }
   }
 }

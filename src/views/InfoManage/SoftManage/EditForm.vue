@@ -132,13 +132,13 @@ export default {
       type: Function,
       default: null
     },
-    /**行为，1新增，2更新 */
-    behaviorType:{
-      type:Number,
+    /** 行为，1新增，2更新 */
+    behaviorType: {
+      type: Number,
       default: 1
     }
   },
-  data() {
+  data () {
     return {
       layout: {
         labelCol: { span: 5 },
@@ -153,8 +153,8 @@ export default {
         type: [{ required: true, message: '必填' }],
         genKey: [
           { required: true, message: '必填' },
-          { len: 16, message: '密钥长度限定为16位'},
-          { pattern: new RegExp("^[A-Za-z0-9]+$"), message: '密钥限定为字母数字混合'},
+          { len: 16, message: '密钥长度限定为16位' },
+          { pattern: /^[A-Za-z0-9]+$/, message: '密钥限定为字母数字混合' }
         ],
         genStatus: [{ required: true, message: '必填' }],
         bindDeviceCode: [{ required: true, message: '必填' }],
@@ -162,41 +162,40 @@ export default {
         heartTime: [{ required: true, message: '必填' }],
         signTime: [{ required: true, message: '必填' }],
         register: [{ required: true, message: '必填' }],
-        maxOnlineCount: [{ required: true, message: '必填' }],
+        maxOnlineCount: [{ required: true, message: '必填' }]
       },
-      title:"编辑软件"
+      title: '编辑软件'
     }
   },
   methods: {
-    init() {
+    init () {
       this.visible = true
       this.entity = {}
       this.$nextTick(() => {
-        this.$refs['form'].clearValidate()
+        this.$refs.form.clearValidate()
       })
     },
-    openForm(id) {
+    openForm (id) {
       this.init()
 
       if (id) {
-        this.$http.post('/myauth/web/getSoft', { id: id }).then(resJson => {
-          if(resJson.success){
+        this.$http.post('/myauth/web/getSoft', { id }).then(resJson => {
+          if (resJson.success) {
             this.entity = resJson.result
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
       }
     },
-    handleSubmit() {
-      this.$refs['form'].validate(valid => {
+    handleSubmit () {
+      this.$refs.form.validate(valid => {
         if (!valid) {
           return
         }
-        let url = this.behaviorType==1 ? "/myauth/web/addSoft" : this.behaviorType==2 ? "/myauth/web/updSoft" : "";
+        const url = this.behaviorType == 1 ? '/myauth/web/addSoft' : this.behaviorType == 2 ? '/myauth/web/updSoft' : ''
         this.confirmLoading = true
-        if(url){
+        if (url) {
           this.$http.post(url, this.entity).then(resJson => {
             this.confirmLoading = false
 
@@ -209,7 +208,6 @@ export default {
             }
           })
         }
-        
       })
     }
   }

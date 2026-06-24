@@ -7,7 +7,7 @@
     @cancel="handleSubmit"
   >
     <div slot="title">
-      {{title}}
+      {{ title }}
     </div>
     <a-spin :spinning="confirmLoading">
       <a-form-model
@@ -54,7 +54,7 @@
             <a-select-option
               v-for="item in softListEx"
               :key="item.skey"
-            >{{item.name}}</a-select-option>
+            >{{ item.name }}</a-select-option>
           </a-select>
         </a-form-model-item>
       </a-form-model>
@@ -191,7 +191,7 @@
 <script>
 import moment from 'moment'
 export default {
-  data() {
+  data () {
     return {
       layout: {
         labelCol: { span: 3 },
@@ -200,48 +200,48 @@ export default {
       visible: false,
       confirmLoading: false,
       entity: {},
-      data:{},
-      softListEx:[],
+      data: {},
+      softListEx: [],
       rules: {
         type: [{ required: true, message: '必填' }],
         user: [{ required: true, message: '必填' }],
-        skey: [{ required: true, message: '必填' }],
+        skey: [{ required: true, message: '必填' }]
       },
-      title:"查询账号信息"
+      title: '查询账号信息'
     }
   },
   methods: {
     moment,
-    init() {
+    init () {
       this.visible = true
-      this.entity = {type:1}
+      this.entity = { type: 1 }
       this.$nextTick(() => {
-        this.$refs['form'].clearValidate()
+        this.$refs.form.clearValidate()
       })
       this.getSoftListEx()
     },
-    openForm() {
+    openForm () {
       this.init()
     },
-    softChange(value){
+    softChange (value) {
       this.data = {}
     },
-    searchUser(){
-      this.$refs['form'].validate(valid => {
+    searchUser () {
+      this.$refs.form.validate(valid => {
         if (!valid) {
           return
         }
-        let url = this.entity.type==1 ? "/myauth/web/queryUserInfo" : this.entity.type==2 ? "/myauth/web/queryAdminInfo" : "";
-        url += "?user="+this.entity.user + "&skey=" + this.entity.skey
+        let url = this.entity.type == 1 ? '/myauth/web/queryUserInfo' : this.entity.type == 2 ? '/myauth/web/queryAdminInfo' : ''
+        url += '?user=' + this.entity.user + '&skey=' + this.entity.skey
         this.confirmLoading = true
-        if(url){
+        if (url) {
           this.$http.get(url).then(resJson => {
             this.confirmLoading = false
 
             if (resJson.success) {
-              let temp = {...resJson.result}
-              temp.regTime = temp.regTime ? (temp.regTime==-1 ? null : moment.unix(resJson.result.regTime)) : null
-              temp.authTime = temp.authTime ? (temp.authTime==-1 ? null : moment.unix(resJson.result.authTime)) : null
+              const temp = { ...resJson.result }
+              temp.regTime = temp.regTime ? (temp.regTime == -1 ? null : moment.unix(resJson.result.regTime)) : null
+              temp.authTime = temp.authTime ? (temp.authTime == -1 ? null : moment.unix(resJson.result.authTime)) : null
               this.data = temp
               this.$message.success(resJson.msg)
             } else {
@@ -251,26 +251,25 @@ export default {
         }
       })
     },
-    handleSubmit() {
+    handleSubmit () {
       this.visible = false
       this.data = {}
     },
-    getSoftListEx(){
+    getSoftListEx () {
       this.$http.get('/myauth/web/getSoftListSimple').then(resJson => {
-        if(resJson.success){
+        if (resJson.success) {
           this.softListEx = resJson.result
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
     },
-    filterOption(input, option) {
+    filterOption (input, option) {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
-      );
-    },
+      )
+    }
   }
 }
 </script>

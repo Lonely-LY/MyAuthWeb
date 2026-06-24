@@ -2,9 +2,6 @@ import axios from 'axios'
 import TokenCache from '@/utils/cache/TokenCache'
 import defaultSettings from '@/config/defaultSettings'
 import ProcessHelper from '@/utils/helper/ProcessHelper'
-import moment from 'moment'
-var uuid = require('node-uuid')
-var md5 = require("md5")
 
 const rootUrl = () => {
   if (ProcessHelper.isProduction() || ProcessHelper.isPreview()) {
@@ -36,16 +33,16 @@ Axios.interceptors.request.use(config => {
   return Promise.reject(erroror)
 })
 
-//返回状态判断(添加响应拦截器)
+// 返回状态判断(添加响应拦截器)
 Axios.interceptors.response.use(res => {
   // console.info("返回正常:", res)
   if (res.data) {
-    //自定义错误处理
+    // 自定义错误处理
     if (res.data.code == 401 || res.data.code == 402 || res.data.code == 403 || res.data.code == 405) {
-      //401未传递token参数
-      //402账号异地登录
-      //403token超过有效期
-      //405账号被禁用
+      // 401未传递token参数
+      // 402账号异地登录
+      // 403token超过有效期
+      // 405账号被禁用
       // this.$message.error(res.data.msg)
       TokenCache.deleteToken()
       localStorage.removeItem('userInfo')
@@ -56,7 +53,7 @@ Axios.interceptors.response.use(res => {
   return res.data
 }, error => {
   if (error && error.response) {
-    console.info("请求返回错误", error)
+    console.info('请求返回错误', error)
     switch (error.response.status) {
       case 400:
         error.message = '请求错误'
@@ -113,7 +110,7 @@ Axios.interceptors.response.use(res => {
 })
 
 export default {
-  install(Vue) {
+  install (Vue) {
     Object.defineProperty(Vue.prototype, '$http', { value: Axios })
     Object.defineProperty(Vue.prototype, '$rootUrl', { value: rootUrl() })
   }

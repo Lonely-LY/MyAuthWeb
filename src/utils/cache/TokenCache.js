@@ -1,13 +1,13 @@
 const tokenKey = 'jwtToken'
 
-let TokenCache = {
-    getToken() {
+const TokenCache = {
+    getToken () {
         return localStorage.getItem(tokenKey)
     },
-    setToken(newToken) {
+    setToken (newToken) {
         localStorage.setItem(tokenKey, newToken)
     },
-    deleteToken() {
+    deleteToken () {
         localStorage.removeItem(tokenKey)
     }
 }

@@ -133,54 +133,52 @@ export default {
     ChangePwdForm,
     ChangeQQForm
   },
-  data(){
-    return{
-      visible:false,
-      op:{},
-      imgSrc:"",
-      loading:false
+  data () {
+    return {
+      visible: false,
+      op: {},
+      imgSrc: '',
+      loading: false
     }
   },
-  mounted(){
+  mounted () {
     this.opCache()
   },
   methods: {
-    opCache() {
+    opCache () {
       // return OperatorCache.info
-      let cache = JSON.parse(localStorage.getItem('userInfo'))
+      const cache = JSON.parse(localStorage.getItem('userInfo'))
       this.op = cache
-      this.imgSrc = "https://q1.qlogo.cn/g?b=qq&nk="+cache.qq+"&s=640"
+      this.imgSrc = 'https://q1.qlogo.cn/g?b=qq&nk=' + cache.qq + '&s=640'
     },
     // ...mapActions(['Logout']),
     // ...mapGetters(['nickname', 'avatar']),
-    //手动触发以控制刷新
-    visibleChange(){
+    // 手动触发以控制刷新
+    visibleChange () {
       this.visible = !this.visible
-      if(this.visible){
+      if (this.visible) {
         this.getMyInfo(this.visible)
       }
     },
-    getMyInfo(visible){
-      if(visible)this.loading = true
+    getMyInfo (visible) {
+      if (visible) this.loading = true
       this.$http.get('/myauth/web/getMyInfo').then(resJson => {
-        if(resJson.success){
+        if (resJson.success) {
           this.op = resJson.result
-          this.imgSrc =  "https://q1.qlogo.cn/g?b=qq&nk="+resJson.result.qq+"&s=640"
+          this.imgSrc = 'https://q1.qlogo.cn/g?b=qq&nk=' + resJson.result.qq + '&s=640'
           localStorage.setItem('userInfo', JSON.stringify(resJson.result))
+        } else {
+          this.$message.error('获取用户信息失败，用户信息可能会出现延迟：' + resJson.msg)
         }
-        else{
-          this.$message.error("获取用户信息失败，用户信息可能会出现延迟："+resJson.msg)
-        }
-        if(visible) this.loading = false
+        if (visible) this.loading = false
       })
     },
-    handleLogout() {
-      const that = this
+    handleLogout () {
       this.visible = false
       this.$confirm({
         title: '提示',
         content: '真的要注销登录吗 ?',
-        onOk() {
+        onOk () {
           TokenCache.deleteToken()
           localStorage.removeItem('userInfo')
 
@@ -188,25 +186,23 @@ export default {
           location.href = '/'
           location.reload()
           // that.$router.push({ path: '/user/login' })
-
         }
       })
     },
-    handleChangePwd() {
+    handleChangePwd () {
       this.visible = false
       this.$refs.changePwd.open()
     },
-    checkToken(){
+    checkToken () {
       this.$http.post('/myauth/web/checkLogin').then(resJson => {
-        if(resJson.success){
+        if (resJson.success) {
           this.$message.success(resJson.msg)
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
         }
       })
     },
-    handleChangeQQ(){
+    handleChangeQQ () {
       this.visible = false
       this.$refs.changeQQ.open()
     }

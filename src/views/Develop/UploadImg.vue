@@ -24,7 +24,7 @@ export default {
   components: {
     CUploadImg
   },
-  data() {
+  data () {
     return {
       form: this.$form.createForm(this),
       labelCol: { xs: { span: 24 }, sm: { span: 7 } },
@@ -36,10 +36,10 @@ export default {
     }
   },
   methods: {
-    getImgUrls() {
+    getImgUrls () {
       console.log(this.entity)
     },
-    setImg() {
+    setImg () {
       this.entity = {
         Img: require('@/assets/logo.png'),
         Imgs: [require('@/assets/logo.png')]

@@ -1,8 +1,8 @@
-//固定列表结构：[{Id:'xxx',ParentId:'xxx'}]
-let TreeHelper = {
-    getParentIds(id, allNodes) {
-        let parents = []
-        let theNode = this.findTheNode(id, allNodes)
+// 固定列表结构：[{Id:'xxx',ParentId:'xxx'}]
+const TreeHelper = {
+    getParentIds (id, allNodes) {
+        const parents = []
+        const theNode = this.findTheNode(id, allNodes)
         if (theNode.ParentId) {
             parents.push(theNode.ParentId)
             parents.push(...this.getParentIds(theNode.ParentId, allNodes))
@@ -10,9 +10,9 @@ let TreeHelper = {
 
         return parents
     },
-    getChildrenIds(id, allNodes) {
-        var childrenIds = []
-        let children = allNodes.filter(item => item.ParentId == id)
+    getChildrenIds (id, allNodes) {
+        const childrenIds = []
+        const children = allNodes.filter(item => item.ParentId == id)
             .map(item => item.Id)
         if (children.length > 0) {
             childrenIds.push(...children)
@@ -22,7 +22,7 @@ let TreeHelper = {
         }
         return childrenIds
     },
-    findTheNode(id, allNodes) {
+    findTheNode (id, allNodes) {
         return allNodes.filter(item => item.Id == id)[0]
     }
 }

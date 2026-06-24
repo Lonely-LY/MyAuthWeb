@@ -115,9 +115,9 @@
 <script>
 
 export default {
-  data(){
-    return{
-      title:"函数测试",
+  data () {
+    return {
+      title: '函数测试',
       layout: {
         labelCol: { span: 5 },
         wrapperCol: { span: 18 }
@@ -128,55 +128,51 @@ export default {
       rules: {
         // fromSoftId: [{ required: true, message: '必填' }],
       },
-      data:{},
-      jsRes:""
+      data: {},
+      jsRes: ''
     }
   },
-  mounted(){
+  mounted () {
   },
-  methods:{
-    runJsTest(){
+  methods: {
+    runJsTest () {
 
     },
-    openForm(id,title){
+    openForm (id, title) {
       this.visible = true
       this.entity = {}
       this.data = {}
-      this.jsRes = ""
-      if(id){
-        this.$http.post('/myauth/web/getJs', { id:id }).then(resJson => {
-          if(resJson.success){
+      this.jsRes = ''
+      if (id) {
+        this.$http.post('/myauth/web/getJs', { id }).then(resJson => {
+          if (resJson.success) {
             this.entity = resJson.result
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
             console.error(resJson)
           }
         })
       }
-      if(title){
+      if (title) {
         this.title = title
       }
     },
-    runJsBackTest(){
-      if(this.entity.id){
-        this.$http.post('/myauth/web/runJs', { id:this.entity.id,data:{...this.data} }).then(resJson => {
-          if(resJson.success){
-            this.jsRes = resJson.result.ret;
-          }
-          else{
+    runJsBackTest () {
+      if (this.entity.id) {
+        this.$http.post('/myauth/web/runJs', { id: this.entity.id, data: { ...this.data } }).then(resJson => {
+          if (resJson.success) {
+            this.jsRes = resJson.result.ret
+          } else {
             this.$message.error(resJson.msg)
             console.error(resJson)
           }
         })
-      }
-      else{
-        //调用后端方法传递funcstr和params进行解析
-        this.$http.post('/myauth/web/testJs', { jsFun:this.entity.jsFun, jsContent:this.entity.jsContent, data:{...this.data} }).then(resJson => {
-          if(resJson.success){
-            this.jsRes = resJson.result.ret;
-          }
-          else{
+      } else {
+        // 调用后端方法传递funcstr和params进行解析
+        this.$http.post('/myauth/web/testJs', { jsFun: this.entity.jsFun, jsContent: this.entity.jsContent, data: { ...this.data } }).then(resJson => {
+          if (resJson.success) {
+            this.jsRes = resJson.result.ret
+          } else {
             this.$message.error(resJson.msg)
             console.error(resJson)
           }

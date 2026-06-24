@@ -24,10 +24,10 @@
                 allowClear
                 placeholder="软件"
               >
-              <a-select-option
-                v-for="item in mySoftListEx"
-                :key="item.id"
-              >{{item.name}}</a-select-option>
+                <a-select-option
+                  v-for="item in mySoftListEx"
+                  :key="item.id"
+                >{{ item.name }}</a-select-option>
               </a-select>
             </a-form-model-item>
           </a-col>
@@ -173,7 +173,7 @@
               @click="expansionX"
             >
               <a>
-                <a-icon :type="iconType" />{{expansion ? "收起" : "展开"}}
+                <a-icon :type="iconType" />{{ expansion ? "收起" : "展开" }}
               </a>
             </div>
           </a-col>
@@ -218,8 +218,8 @@
         <a-tag
           color="#C0C0C0"
           v-if="isExpired(text)"
-        >已到期<br>({{getFormatDate(text)}})</a-tag>
-        <span v-else>{{getFormatDate(text)}}</span>
+        >已到期<br>({{ getFormatDate(text) }})</a-tag>
+        <span v-else>{{ getFormatDate(text) }}</span>
       </span>
 
       <span
@@ -233,22 +233,22 @@
         <a-tag
           color="#008000"
           v-else-if="text > 0"
-        >在线:{{text}}</a-tag>
+        >在线:{{ text }}</a-tag>
         <a-tag v-else>未知</a-tag>
       </span>
-      
+
       <span
         slot="time"
         slot-scope="text"
       >
-        {{getFormatDate(text)}}
+        {{ getFormatDate(text) }}
       </span>
 
       <span
         slot="fromVer"
         slot-scope="text"
       >
-        <span v-if="text">{{text}}</span>
+        <span v-if="text">{{ text }}</span>
         <span v-else>All</span>
       </span>
 
@@ -257,8 +257,8 @@
         slot-scope="text"
       >
         <span slot="title">
-          {{text}}
-        </span>{{getSubStr(text)}}
+          {{ text }}
+        </span>{{ getSubStr(text) }}
       </a-tooltip>
     </a-table>
   </a-card>
@@ -267,34 +267,34 @@
 <script>
 
 const columns = [
-  { title: '所属软件', align:'center', fixed: 'left', dataIndex: 'fromSoftName', width: 100 },
-  { title: '所属版本', align:'center', fixed: 'left', dataIndex: 'fromVerName', width: 100 },
-  { title: '管理员ID', align:'center', sorter: true, dataIndex: 'fromAdminId', width: 100 },
-  { title: '用户', align:'center', dataIndex: 'user', width: 100, scopedSlots: { customRender: 'longText' } },
-  { title: '昵称', align:'center', dataIndex: 'name', width: '8%', scopedSlots: { customRender: 'longText' } },
-  { title: '密码', align:'center', dataIndex: 'pass', width: '8%', scopedSlots: { customRender: 'longText' } },
-  { title: '点数', align:'center', sorter: true, dataIndex: 'point', width: '8%'},
-  { title: 'QQ', align:'center', dataIndex: 'qq', width: '8%', scopedSlots: { customRender: 'longText' } },
-  { title: '注册时间', align:'center', sorter: true, dataIndex: 'regTime', width: '8%', scopedSlots: { customRender: 'time' } },
-  { title: '授权到期时间', align:'center', sorter: true, dataIndex: 'authTime', width: 150, scopedSlots: { customRender: 'timeOut' } },
-  { title: '最后登录时间', align:'center', sorter: true, dataIndex: 'lastTime', width: '8%', scopedSlots: { customRender: 'time' } },
-  { title: '最后登录IP', align:'center', dataIndex: 'lastIp', width: '10%', scopedSlots: { customRender: 'longText' } },
+  { title: '所属软件', align: 'center', fixed: 'left', dataIndex: 'fromSoftName', width: 100 },
+  { title: '所属版本', align: 'center', fixed: 'left', dataIndex: 'fromVerName', width: 100 },
+  { title: '管理员ID', align: 'center', sorter: true, dataIndex: 'fromAdminId', width: 100 },
+  { title: '用户', align: 'center', dataIndex: 'user', width: 100, scopedSlots: { customRender: 'longText' } },
+  { title: '昵称', align: 'center', dataIndex: 'name', width: '8%', scopedSlots: { customRender: 'longText' } },
+  { title: '密码', align: 'center', dataIndex: 'pass', width: '8%', scopedSlots: { customRender: 'longText' } },
+  { title: '点数', align: 'center', sorter: true, dataIndex: 'point', width: '8%' },
+  { title: 'QQ', align: 'center', dataIndex: 'qq', width: '8%', scopedSlots: { customRender: 'longText' } },
+  { title: '注册时间', align: 'center', sorter: true, dataIndex: 'regTime', width: '8%', scopedSlots: { customRender: 'time' } },
+  { title: '授权到期时间', align: 'center', sorter: true, dataIndex: 'authTime', width: 150, scopedSlots: { customRender: 'timeOut' } },
+  { title: '最后登录时间', align: 'center', sorter: true, dataIndex: 'lastTime', width: '8%', scopedSlots: { customRender: 'time' } },
+  { title: '最后登录IP', align: 'center', dataIndex: 'lastIp', width: '10%', scopedSlots: { customRender: 'longText' } },
   // { title: '软件Key', align:'center', dataIndex: 'fromSoftKey', width: '10%', scopedSlots: { customRender: 'longText' } },
   // { title: '软件版本Key', align:'center', dataIndex: 'fromVerKey', width: '10%', scopedSlots: { customRender: 'longText' } },
   // { title: 'Token', align:'center', dataIndex: 'token', width: '10%', scopedSlots: { customRender: 'longText' } },
-  { title: '最后登录设备信息', align:'center', dataIndex: 'deviceInfo', width: '10%' },
-  { title: '最后登录设备机器码', align:'center', dataIndex: 'deviceCode', width: '10%' },
-  { title: '卡密', align:'center', dataIndex: 'ckey', width: '8%', scopedSlots: { customRender: 'longText' } },
-  { title: '在线状态', align:'center', dataIndex: 'onlineType', width: '8%', scopedSlots: { customRender: 'online' } },
-  { title: '备注', align:'center', dataIndex: 'remark', width: '15%', scopedSlots: { customRender: 'longText' } },
+  { title: '最后登录设备信息', align: 'center', dataIndex: 'deviceInfo', width: '10%' },
+  { title: '最后登录设备机器码', align: 'center', dataIndex: 'deviceCode', width: '10%' },
+  { title: '卡密', align: 'center', dataIndex: 'ckey', width: '8%', scopedSlots: { customRender: 'longText' } },
+  { title: '在线状态', align: 'center', dataIndex: 'onlineType', width: '8%', scopedSlots: { customRender: 'online' } },
+  { title: '备注', align: 'center', dataIndex: 'remark', width: '15%', scopedSlots: { customRender: 'longText' } }
 ]
 
 export default {
-  mounted() {
+  mounted () {
     this.getDataList()
     this.getMySoftListEx()
   },
-  data() {
+  data () {
     return {
       data: [],
       pagination: {
@@ -308,89 +308,86 @@ export default {
       loading: false,
       columns,
       queryParam: {},
-      mySoftListEx:[],
+      mySoftListEx: [],
       visible: false,
 
-      getSubStr:(str,length=20)=>{
-        return (str==null || str=="")? "-" : str.length<20 ? str : str.substr(0, length)+"…"
+      getSubStr: (str, length = 20) => {
+        return (str == null || str == '') ? '-' : str.length < 20 ? str : str.substr(0, length) + '…'
       },
-      softListEx:[],
-      verList:[],
-      iconType:"down",
-      expansion:false,
+      softListEx: [],
+      verList: [],
+      iconType: 'down',
+      expansion: false,
 
-      softId:"",
-      title:"回复管理",
+      softId: '',
+      title: '回复管理'
     }
   },
   methods: {
-    isExpired(_authTime){
-      var nowTimestamp = this.$moment().unix()
-      if(_authTime < nowTimestamp && _authTime != -1){
+    isExpired (_authTime) {
+      const nowTimestamp = this.$moment().unix()
+      if (_authTime < nowTimestamp && _authTime != -1) {
         return true
       }
       return false
     },
-    expansionX(){
+    expansionX () {
       this.expansion = !this.expansion
-      if(this.iconType=='down'){
-        this.iconType='up'
-        }
-      else if(this.iconType=='up')this.iconType='down'
+      if (this.iconType == 'down') {
+        this.iconType = 'up'
+        } else if (this.iconType == 'up') this.iconType = 'down'
     },
-    getFormatDate(nS) {
+    getFormatDate (nS) {
       return this.TimeHelper.getFormatDate(nS)
     },
-    handleTableChange(pagination, filters, sorter) {
+    handleTableChange (pagination, filters, sorter) {
       this.pagination = { ...pagination }
       this.filters = { ...filters }
-      this.sorter = { ...sorter.column?sorter:this.sorter0 }
+      this.sorter = { ...sorter.column ? sorter : this.sorter0 }
       this.getDataList()
     },
-    getDataList() {
+    getDataList () {
       this.selectedRowKeys = []
       this.loading = true
       this.$http
         .post('/myauth/web/getMyUserList', {
           pageIndex: this.pagination.current,
           pageSize: this.pagination.pageSize,
-          orders:[{
+          orders: [{
             column: this.sorter.order ? this.sorter.field || 'id' : null,
-            asc: this.sorter.order == "ascend" ? true : this.sorter.order=="descend" ? false : null
+            asc: this.sorter.order == 'ascend' ? true : this.sorter.order == 'descend' ? false : null
           }],
           // ...this.filters
           ...this.queryParam
         })
         .then(resJson => {
           this.loading = false
-          if(resJson.success){
-            let result = resJson.result
-            if(result.records){
+          if (resJson.success) {
+            const result = resJson.result
+            if (result.records) {
               this.data = result.records
             }
             const pagination = { ...this.pagination }
             pagination.total = result.total
             this.pagination = pagination
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
     },
-    getMySoftListEx() {
+    getMySoftListEx () {
       this.$http.post('/myauth/web/getMySoftListEx').then(resJson => {
-        if(resJson.success){
+        if (resJson.success) {
           this.mySoftListEx = resJson.result
-          if(resJson.result.length>0){
+          if (resJson.result.length > 0) {
             this.softId = resJson.result[0].id
           }
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
-    },
+    }
   }
 }
 </script>

@@ -114,19 +114,19 @@ export default {
       type: Function,
       default: null
     },
-    /**行为，1新增，2更新 */
-    behaviorType:{
-      type:Number,
+    /** 行为，1新增，2更新 */
+    behaviorType: {
+      type: Number,
       default: 1
     }
-  },  
-  data() {
+  },
+  data () {
     return {
       layout: {
         labelCol: { span: 3 },
         wrapperCol: { span: 20 }
       },
-      loading:false,
+      loading: false,
       visible: false,
       confirmLoading: false,
       entity: {},
@@ -136,42 +136,42 @@ export default {
         name: [{ required: true, message: '必填' }],
         content: [{ required: true, message: '必填' }],
         config: [{ required: true, message: '必填' }],
-        enabled: [{ required: true, message: '必填' }],
+        enabled: [{ required: true, message: '必填' }]
       },
-      softListEx:[],
-      title:"",
-      softId:null,
-      configVisible:false,
-      configList:{}
+      softListEx: [],
+      title: '',
+      softId: null,
+      configVisible: false,
+      configList: {}
     }
   },
-  mounted(){
+  mounted () {
   },
   methods: {
-    init() {
+    init () {
       this.visible = true
       // this.entity = {}
       this.$nextTick(() => {
         // this.$refs['form'].clearValidate()
       })
     },
-    openForm(entity,  title) {
+    openForm (entity, title) {
       this.init()
       if (entity) {
         this.entity = entity
       }
-      if(title){
+      if (title) {
         this.title = title
       }
     },
-    handleSubmit() {
-      this.$refs['form'].validate(valid => {
+    handleSubmit () {
+      this.$refs.form.validate(valid => {
         if (!valid) {
           return
         }
-        let url = "/myauth/web/editEpay";
+        const url = '/myauth/web/editEpay'
         this.confirmLoading = true
-        if(url){
+        if (url) {
           this.$http.post(url, this.entity).then(resJson => {
             this.confirmLoading = false
 
@@ -186,20 +186,20 @@ export default {
         }
       })
     },
-    subConfig(){
+    subConfig () {
       // console.info(this.configList)
       this.entity.config = JSON.stringify(this.configList)
       this.configList = []
       this.configVisible = false
     },
-    getConfigList(){
+    getConfigList () {
       this.configVisible = true
       this.configList = JSON.parse(this.entity.config)
     },
-    filterOption(input, option) {
+    filterOption (input, option) {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
-      );
+      )
     }
   }
 }

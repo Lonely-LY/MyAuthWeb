@@ -2,7 +2,11 @@
   <a-card :bordered="false">
     <div class="table-operator" style="margin-bottom:15px">
       <a-button type="primary" icon="plus" @click="hanldleAdd(softId)">新建</a-button>
-      <a-button type="primary" icon="minus" @click="handleDelete(selectedRowKeys)" :disabled="!hasSelected()"
+      <a-button
+        type="primary"
+        icon="minus"
+        @click="handleDelete(selectedRowKeys)"
+        :disabled="!hasSelected()"
         :loading="loading">删除</a-button>
       <a-button type="primary" icon="redo" @click="getDataList()">刷新</a-button>
       <a-button type="primary" icon="plus" @click="updateUserAuthInfo()">用户批量添加授权</a-button>
@@ -13,8 +17,13 @@
         <a-row :gutter="10">
           <a-col :md="4" :sm="24">
             <a-form-model-item label="条件查询">
-              <a-select v-model="queryParam.fromSoftId" allowClear showSearch :filterOption="filterOption"
-                placeholder="所属软件" @change="softChange">
+              <a-select
+                v-model="queryParam.fromSoftId"
+                allowClear
+                showSearch
+                :filterOption="filterOption"
+                placeholder="所属软件"
+                @change="softChange">
                 <a-select-option v-for="item in softListEx" :key="item.id">{{ item.name }}</a-select-option>
               </a-select>
             </a-form-model-item>
@@ -100,10 +109,18 @@
       </a-form>
     </div>
 
-    <a-table ref="table" :columns="columns" :rowKey="row => row.id" :dataSource="data" :pagination="pagination"
-      :loading="loading" @change="handleTableChange"
-      :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }" :bordered="true"
-      :scroll="{ x: 2000 }" size="small">
+    <a-table
+      ref="table"
+      :columns="columns"
+      :rowKey="row => row.id"
+      :dataSource="data"
+      :pagination="pagination"
+      :loading="loading"
+      @change="handleTableChange"
+      :rowSelection="{ selectedRowKeys: selectedRowKeys, onChange: onSelectChange }"
+      :bordered="true"
+      :scroll="{ x: 2000 }"
+      size="small">
       <span slot="status" slot-scope="text">
         <a-tag color="#f50" v-if="text == 0">停用</a-tag>
         <a-tag color="#108ee9" v-else-if="text == 1">正常</a-tag>
@@ -228,10 +245,10 @@ export default {
     UserOnlineInfoForm,
     UpdateUserAuthForm
   },
-  mounted() {
+  mounted () {
     this.getSoftListEx()
   },
-  data() {
+  data () {
     return {
       data: [],
       selectedRowKeys: [],
@@ -262,20 +279,20 @@ export default {
     }
   },
   methods: {
-    isExpired(_authTime) {
-      var nowTimestamp = this.$moment().unix()
+    isExpired (_authTime) {
+      const nowTimestamp = this.$moment().unix()
       if (_authTime < nowTimestamp && _authTime != -1) {
         return true
       }
       return false
     },
-    expansionX() {
+    expansionX () {
       this.expansion = !this.expansion
       if (this.iconType == 'down') {
         this.iconType = 'up'
       } else if (this.iconType == 'up') this.iconType = 'down'
     },
-    openForm(softId, title) {
+    openForm (softId, title) {
       if (!softId) {
         this.$message.error('缺少软件id')
         return
@@ -288,22 +305,22 @@ export default {
       this.queryParam.fromSoftId = softId
       this.getDataList()
     },
-    onSelectChange(selectedRowKeys) {
+    onSelectChange (selectedRowKeys) {
       this.selectedRowKeys = selectedRowKeys
     },
-    hasSelected() {
+    hasSelected () {
       return this.selectedRowKeys.length > 0
     },
-    getFormatDate(nS) {
+    getFormatDate (nS) {
       return this.TimeHelper.getFormatDate(nS)
     },
-    handleTableChange(pagination, filters, sorter) {
+    handleTableChange (pagination, filters, sorter) {
       this.pagination = { ...pagination }
       this.filters = { ...filters }
       this.sorter = { ...(sorter.column ? sorter : this.sorter0) }
       this.getDataList()
     },
-    getDataList() {
+    getDataList () {
       this.selectedRowKeys = []
       this.loading = true
       this.$http
@@ -322,7 +339,7 @@ export default {
         .then(resJson => {
           this.loading = false
           if (resJson.success) {
-            let result = resJson.result
+            const result = resJson.result
             if (result.records) {
               this.data = result.records
             }
@@ -334,32 +351,32 @@ export default {
           }
         })
     },
-    hanldleAdd(softId) {
+    hanldleAdd (softId) {
       this.behaviorType = 1
       this.$refs.editForm.openForm(null, softId, '新增用户')
     },
-    handleEdit(id, softId) {
+    handleEdit (id, softId) {
       this.behaviorType = 2
       this.$refs.editForm.openForm(id, softId, '编辑用户')
     },
-    handleDelete(ids) {
-      var thisObj = this
-      //序列拼接ids（,）
+    handleDelete (ids) {
+      const thisObj = this
+      // 序列拼接ids（,）
       let idsStr = ''
       ids.forEach(id => {
         idsStr += id + ','
       })
       this.$confirm({
         title: '确认删除吗?',
-        onOk() {
+        onOk () {
           return new Promise((resolve, reject) => {
             thisObj.submitDelete(idsStr, resolve, reject)
           }).catch(() => console.log('Oops errors!'))
         }
       })
     },
-    submitDelete(ids, resolve, reject) {
-      this.$http.post('/myauth/web/delUser', { ids: ids }).then(resJson => {
+    submitDelete (ids, resolve, reject) {
+      this.$http.post('/myauth/web/delUser', { ids }).then(resJson => {
         resolve()
 
         if (resJson.success) {
@@ -371,24 +388,24 @@ export default {
         }
       })
     },
-    softChange(value) {
+    softChange (value) {
       if (value) {
         this.getVerList()
         this.getDataList()
       }
     },
-    verChange(value) {
+    verChange (value) {
       this.queryParam.fromVerId = value
       if (value) this.getDataList()
     },
-    getVerList() {
+    getVerList () {
       this.queryParam.fromVerId = null
 
       this.$http.post('/myauth/web/getVersionListEx', { fromSoftId: this.queryParam.fromSoftId }).then(resJson => {
         if (resJson.success) {
           this.verList = resJson.result.sort(function (a, b) {
-            var x = a.ver.toLowerCase()
-            var y = b.ver.toLowerCase()
+            const x = a.ver.toLowerCase()
+            const y = b.ver.toLowerCase()
             if (x < y) {
               return 1
             }
@@ -406,8 +423,8 @@ export default {
         }
       })
     },
-    getSoftListEx(name = '') {
-      this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
+    getSoftListEx (name = '') {
+      this.$http.post('/myauth/web/getSoftListEx', { name }).then(resJson => {
         if (resJson.success) {
           this.softListEx = resJson.result
           if (resJson.result.length > 0) {
@@ -422,16 +439,14 @@ export default {
         }
       })
     },
-    filterOption(input, option) {
+    filterOption (input, option) {
       return option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
     },
-    queryUserOnlineInfo(user) {
-      if (user)
-        this.$refs.userOnlineInfoForm.openForm(user)
+    queryUserOnlineInfo (user) {
+      if (user) { this.$refs.userOnlineInfoForm.openForm(user) }
     },
-    updateUserAuthInfo() {
+    updateUserAuthInfo () {
       this.$refs.updateUserAuthForm.openForm()
-
     }
   }
 }

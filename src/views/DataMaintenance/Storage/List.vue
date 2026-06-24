@@ -42,7 +42,7 @@
                 <a-select-option
                   v-for="item in softListEx"
                   :key="item.id"
-                >{{item.name}}</a-select-option>
+                >{{ item.name }}</a-select-option>
               </a-select>
             </a-form-model-item>
           </a-col>
@@ -61,7 +61,7 @@
               <a-select-option
                 v-for="item in storageTypeListEx"
                 :key="item.id"
-              >{{item.type}}</a-select-option>
+              >{{ item.type }}</a-select-option>
             </a-select>
           </a-col>
           <a-col
@@ -167,15 +167,15 @@
         slot-scope="text"
       >
         <span slot="title">
-          {{text}}
-        </span>{{getSubStr(text)}}
+          {{ text }}
+        </span>{{ getSubStr(text) }}
       </a-tooltip>
 
       <span
         slot="time"
         slot-scope="text"
       >
-        {{getFormatDate(text)}}
+        {{ getFormatDate(text) }}
       </span>
 
       <span
@@ -202,23 +202,23 @@
 import EditForm from './EditForm'
 
 const columns = [
-  { title: '所属软件', align:'center', dataIndex: 'fromSoftName', width: '8%' },
-  { title: '所属存储类型', align:'center', dataIndex: 'fromStorageTypeName', width: '8%' },
-  { title: '内容', align:'center', dataIndex: 'content', width: '25%' },
-  { title: '次数', align:'center', sorter: true, dataIndex: 'number', width: '8%' },
-  { title: '状态', align:'center', sorter: true, dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
-  { title: '备注', align:'center', dataIndex: 'remark', scopedSlots: { customRender: 'longText' } },
-  { title: '操作', dataIndex: 'action', align:'center',  width: '250px',  scopedSlots: { customRender: 'action' } }
+  { title: '所属软件', align: 'center', dataIndex: 'fromSoftName', width: '8%' },
+  { title: '所属存储类型', align: 'center', dataIndex: 'fromStorageTypeName', width: '8%' },
+  { title: '内容', align: 'center', dataIndex: 'content', width: '25%' },
+  { title: '次数', align: 'center', sorter: true, dataIndex: 'number', width: '8%' },
+  { title: '状态', align: 'center', sorter: true, dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
+  { title: '备注', align: 'center', dataIndex: 'remark', scopedSlots: { customRender: 'longText' } },
+  { title: '操作', dataIndex: 'action', align: 'center', width: '250px', scopedSlots: { customRender: 'action' } }
 ]
 
 export default {
   components: {
     EditForm
   },
-  mounted() {
+  mounted () {
     this.getSoftListEx()
   },
-  data() {
+  data () {
     return {
       data: [],
       pagination: {
@@ -231,95 +231,94 @@ export default {
       sorter0: { field: 'Id', order: 'descend' },
       loading: false,
       columns,
-      queryParam: {fromSoftId:1},
+      queryParam: { fromSoftId: 1 },
       visible: false,
 
-      getSubStr:(str,length=20)=>{
-        return str==null? "" : str.length<20 ? str : str.substr(0, length)+"…"
+      getSubStr: (str, length = 20) => {
+        return str == null ? '' : str.length < 20 ? str : str.substr(0, length) + '…'
       },
-      softListEx:[],
-      storageTypeListEx:[],
+      softListEx: [],
+      storageTypeListEx: [],
 
-      softId:"",
-      behaviorType:1,
+      softId: '',
+      behaviorType: 1,
 
       selectedRowKeys: [],
-      selectedRows:[],
+      selectedRows: []
     }
   },
   methods: {
-    getFormatDate(nS) {    
+    getFormatDate (nS) {
       return this.TimeHelper.getFormatDate(nS)
     },
-    handleTableChange(pagination, filters, sorter) {
+    handleTableChange (pagination, filters, sorter) {
       this.pagination = { ...pagination }
       this.filters = { ...filters }
-      this.sorter = { ...sorter.column?sorter:this.sorter0 }
+      this.sorter = { ...sorter.column ? sorter : this.sorter0 }
       this.getDataList()
     },
-    onSelectChange(selectedRowKeys, selectedRows) {
+    onSelectChange (selectedRowKeys, selectedRows) {
       this.selectedRowKeys = selectedRowKeys
       this.selectedRows = selectedRows
     },
-    hasSelected() {
+    hasSelected () {
       return this.selectedRowKeys.length > 0
     },
-    getDataList() {
+    getDataList () {
       this.selectedRowKeys = []
       this.loading = true
       this.$http
         .post('/myauth/web/getStorageList', {
           pageIndex: this.pagination.current,
           pageSize: this.pagination.pageSize,
-          orders:[{
+          orders: [{
             column: this.sorter.order ? this.sorter.field || 'id' : null,
-            asc: this.sorter.order == "ascend" ? true : this.sorter.order=="descend" ? false : null
+            asc: this.sorter.order == 'ascend' ? true : this.sorter.order == 'descend' ? false : null
           }],
           // ...this.filters
           ...this.queryParam
         })
         .then(resJson => {
           this.loading = false
-          if(resJson.success){
-            let result = resJson.result
-            if(result.records){
+          if (resJson.success) {
+            const result = resJson.result
+            if (result.records) {
               this.data = result.records
             }
             const pagination = { ...this.pagination }
             pagination.total = result.total
             this.pagination = pagination
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
     },
-    hanldleAdd() {
+    hanldleAdd () {
       this.behaviorType = 1
-      this.$refs.editForm.openForm(null,  "新增额外存储")
+      this.$refs.editForm.openForm(null, '新增额外存储')
     },
-    handleEdit(id) {
+    handleEdit (id) {
       this.behaviorType = 2
-      this.$refs.editForm.openForm(id, "编辑额外存储")
+      this.$refs.editForm.openForm(id, '编辑额外存储')
     },
-    handleDelete(ids) {
-      var thisObj = this
-      //序列拼接ids（,）
-      let idsStr = ""
+    handleDelete (ids) {
+      const thisObj = this
+      // 序列拼接ids（,）
+      let idsStr = ''
       ids.forEach(id => {
         idsStr += (id + ',')
-      });
+      })
       this.$confirm({
         title: '确认删除吗?',
-        onOk() {
+        onOk () {
           return new Promise((resolve, reject) => {
             thisObj.submitDelete(idsStr, resolve, reject)
           }).catch(() => console.log('Oops errors!'))
         }
       })
     },
-    submitDelete(ids, resolve, reject) {
-      this.$http.post('/myauth/web/delStorage', {ids:ids}).then(resJson => {
+    submitDelete (ids, resolve, reject) {
+      this.$http.post('/myauth/web/delStorage', { ids }).then(resJson => {
         resolve()
 
         if (resJson.success) {
@@ -331,50 +330,47 @@ export default {
         }
       })
     },
-    softChange(value){
-      if(value){
+    softChange (value) {
+      if (value) {
         this.getDataList()
-        this.getStorageTypeListEx(null,value)
+        this.getStorageTypeListEx(null, value)
       }
     },
-    getSoftListEx(name=""){
-      this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
-        if(resJson.success){
+    getSoftListEx (name = '') {
+      this.$http.post('/myauth/web/getSoftListEx', { name }).then(resJson => {
+        if (resJson.success) {
           this.softListEx = resJson.result
-          if(resJson.result.length>0){
+          if (resJson.result.length > 0) {
             this.softId = resJson.result[0].id
             this.queryParam.fromSoftId = resJson.result[0].id
             this.getDataList()
-            this.getStorageTypeListEx(null,this.queryParam.fromSoftId)
+            this.getStorageTypeListEx(null, this.queryParam.fromSoftId)
           }
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
     },
-    storageTypeChange(value){
+    storageTypeChange (value) {
       this.queryParam.fromStorageTypeId = value
-      if(value)
-        this.getDataList()
+      if (value) { this.getDataList() }
     },
-    getStorageTypeListEx(type="",fromSoftId){
-      this.queryParam.fromStorageTypeId = ""
-      this.$http.post('/myauth/web/getStorageTypeListEx', { type: type, fromSoftId:fromSoftId }).then(resJson => {
-        if(resJson.success){
+    getStorageTypeListEx (type = '', fromSoftId) {
+      this.queryParam.fromStorageTypeId = ''
+      this.$http.post('/myauth/web/getStorageTypeListEx', { type, fromSoftId }).then(resJson => {
+        if (resJson.success) {
           this.storageTypeListEx = resJson.result
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
     },
-    filterOption(input, option) {
+    filterOption (input, option) {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
-      );
+      )
     }
   }
 }

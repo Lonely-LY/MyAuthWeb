@@ -11,16 +11,16 @@ export default {
   components: {
     WangEditor
   },
-  data() {
+  data () {
     return {
       content: ''
     }
   },
   methods: {
-    getContent() {
+    getContent () {
       console.log(this.content)
     },
-    setContent() {
+    setContent () {
       this.content = ''
     }
   }

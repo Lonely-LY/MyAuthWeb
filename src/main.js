@@ -21,7 +21,7 @@ import TimeHelper from '@/utils/helper/TimeHelper'
 
 import moment from 'moment'
 Vue.prototype.$moment = moment
-moment.prototype.toJSON = function () { return moment(this).format("YYYY-MM-DD HH:mm:ss") }
+moment.prototype.toJSON = function () { return moment(this).format('YYYY-MM-DD HH:mm:ss') }
 
 Vue.config.productionTip = false
 

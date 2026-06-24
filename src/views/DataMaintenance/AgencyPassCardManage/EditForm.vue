@@ -42,7 +42,7 @@ export default {
       default: null
     }
   },
-  data() {
+  data () {
     return {
       layout: {
         labelCol: { span: 5 },
@@ -52,45 +52,44 @@ export default {
       confirmLoading: false,
       entity: {},
       rules: {},
-      title:"编辑卡密",
-      softId:null
+      title: '编辑卡密',
+      softId: null
     }
   },
-  mounted(){
+  mounted () {
   },
   methods: {
-    init() {
+    init () {
       this.visible = true
       this.entity = {}
       this.$nextTick(() => {
-        this.$refs['form'].clearValidate()
+        this.$refs.form.clearValidate()
       })
     },
-    openForm(id, title) {
+    openForm (id, title) {
       this.init()
-      //修改
+      // 修改
       if (id) {
-        this.$http.post('/myauth/web/getACard', { id:id }).then(resJson => {
-          if(resJson.success){
+        this.$http.post('/myauth/web/getACard', { id }).then(resJson => {
+          if (resJson.success) {
             this.entity = resJson.result
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
       }
-      if(title){
+      if (title) {
         this.title = title
       }
     },
-    handleSubmit() {
-      this.$refs['form'].validate(valid => {
+    handleSubmit () {
+      this.$refs.form.validate(valid => {
         if (!valid) {
           return
         }
-        let url = "/myauth/web/updACard";
+        const url = '/myauth/web/updACard'
         this.confirmLoading = true
-        if(url){
+        if (url) {
           this.$http.post(url, this.entity).then(resJson => {
             this.confirmLoading = false
 

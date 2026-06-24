@@ -18,23 +18,23 @@ import CUploadFile from '@/components/CUploadFile/CUploadFile'
 
 export default {
   components: {
-    CUploadFile,
+    CUploadFile
   },
-  data() {
+  data () {
     return {
       form: this.$form.createForm(this),
       labelCol: { xs: { span: 24 }, sm: { span: 7 } },
       wrapperCol: { xs: { span: 24 }, sm: { span: 13 } },
-      entity: { File: [require('@/assets/logo.png')] },
+      entity: { File: [require('@/assets/logo.png')] }
     }
   },
   methods: {
-    getFileUrls() {
+    getFileUrls () {
       console.log(this.entity)
     },
-    setFile() {
+    setFile () {
       this.entity = { File: require('@/assets/logo.png') }
-    },
-  },
+    }
+  }
 }
 </script>

@@ -25,7 +25,7 @@ import OperatorCache from '@/utils/cache/OperatorCache'
 import TokenCache from '@/utils/cache/TokenCache'
 
 export default {
-  data() {
+  data () {
     return {
       form: this.$form.createForm(this),
       labelCol: { xs: { span: 24 }, sm: { span: 7 } },
@@ -37,17 +37,17 @@ export default {
     }
   },
   methods: {
-    init() {
+    init () {
       this.entity = {}
       this.visible = true
       this.form.resetFields()
     },
-    open() {
+    open () {
       this.init()
     },
-    handleSubmit() {
+    handleSubmit () {
       this.form.validateFields((errors, values) => {
-        //校验成功
+        // 校验成功
         if (!errors) {
           this.entity = Object.assign(this.entity, this.form.getFieldsValue())
 
@@ -57,13 +57,12 @@ export default {
 
             if (resJson.success) {
               this.$message.success('操作成功，请重新登陆!')
-              setTimeout(()=>{
+              setTimeout(() => {
                 TokenCache.deleteToken()
                 OperatorCache.clear()
                 location.reload()
                 this.visible = false
-              },1000)
-              
+              }, 1000)
             } else {
               this.$message.error(resJson.msg)
             }
@@ -71,7 +70,7 @@ export default {
         }
       })
     },
-    handleCancel() {
+    handleCancel () {
       this.visible = false
     }
   }

@@ -36,7 +36,7 @@
                 <a-select-option
                   v-for="item in softListEx"
                   :key="item.id"
-                >{{item.name}}</a-select-option>
+                >{{ item.name }}</a-select-option>
               </a-select>
             </a-form-model-item>
           </a-col>
@@ -54,7 +54,7 @@
                 <a-select-option
                   v-for="item in verList"
                   :key="item.id"
-                >{{item.ver}}</a-select-option>
+                >{{ item.ver }}</a-select-option>
               </a-select>
             </a-form-model-item>
           </a-col>
@@ -136,7 +136,7 @@
         slot="fromVer"
         slot-scope="text"
       >
-        <span v-if="text">{{text}}</span>
+        <span v-if="text">{{ text }}</span>
         <span v-else>All</span>
       </span>
 
@@ -145,8 +145,8 @@
         slot-scope="text"
       >
         <span slot="title">
-          {{text}}
-        </span>{{getSubStr(text)}}
+          {{ text }}
+        </span>{{ getSubStr(text) }}
       </a-tooltip>
 
       <span
@@ -173,23 +173,23 @@
 import EditForm from './EditForm'
 
 const columns = [
-  { title: '所属软件', align:'center', dataIndex: 'fromSoftName', width: '8%' },
-  { title: '关键词', align:'center', dataIndex: 'keyword', width: '8%' },
-  { title: '回复内容', align:'center', dataIndex: 'msg', width: '15%', scopedSlots: { customRender: 'longText' } },
-  { title: '状态', align:'center', sorter: true, dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
-  { title: '所属版本', align:'center', dataIndex: 'fromVer', width: '8%', scopedSlots: { customRender: 'fromVer' } },
-  { title: '操作', dataIndex: 'action', align:'center', scopedSlots: { customRender: 'action' } }
+  { title: '所属软件', align: 'center', dataIndex: 'fromSoftName', width: '8%' },
+  { title: '关键词', align: 'center', dataIndex: 'keyword', width: '8%' },
+  { title: '回复内容', align: 'center', dataIndex: 'msg', width: '15%', scopedSlots: { customRender: 'longText' } },
+  { title: '状态', align: 'center', sorter: true, dataIndex: 'status', width: '8%', scopedSlots: { customRender: 'status' } },
+  { title: '所属版本', align: 'center', dataIndex: 'fromVer', width: '8%', scopedSlots: { customRender: 'fromVer' } },
+  { title: '操作', dataIndex: 'action', align: 'center', scopedSlots: { customRender: 'action' } }
 ]
 
 export default {
   components: {
     EditForm
   },
-  mounted() {
+  mounted () {
     this.getSoftListEx()
     this.getVerList()
   },
-  data() {
+  data () {
     return {
       data: [],
       pagination: {
@@ -201,28 +201,27 @@ export default {
       sorter: { field: null, order: null },
       loading: false,
       columns,
-      queryParam: {fromSoftId:1},
+      queryParam: { fromSoftId: 1 },
       visible: false,
 
-      getSubStr:(str,length=20)=>{
-        return str==null? "" : str.length<20 ? str : str.substr(0, length)+"…"
+      getSubStr: (str, length = 20) => {
+        return str == null ? '' : str.length < 20 ? str : str.substr(0, length) + '…'
       },
-      softListEx:[],
-      verList:[],
+      softListEx: [],
+      verList: [],
 
-      softId:"",
-      title:"回复管理",
-      behaviorType:1
+      softId: '',
+      title: '回复管理',
+      behaviorType: 1
     }
   },
   methods: {
-    openForm(softId,title){
-      if(!softId){
-        this.$message.error("缺少软件id")
+    openForm (softId, title) {
+      if (!softId) {
+        this.$message.error('缺少软件id')
         return
       }
-      if(title)
-      {
+      if (title) {
         this.title = title
       }
       this.visible = true
@@ -230,78 +229,77 @@ export default {
       this.queryParam.fromSoftId = softId
       this.getDataList()
     },
-    getFormatDate(nS) {    
-      if(!nS)return "-"
-      let date = new Date(parseInt(nS) * 1000);
-      if(parseInt(nS)==-1)return "永久"
-      let formatDate = (now) => {
-        var year = now.getFullYear();
-        var month = now.getMonth() + 1;
-        var date = now.getDate();
-        var hour = now.getHours();
-        var minute = now.getMinutes();
-        var second = now.getSeconds();
-        return year + "-" + month + "-" + date + " " + hour + ":" + minute + ":" + second;
+    getFormatDate (nS) {
+      if (!nS) return '-'
+      const date = new Date(parseInt(nS) * 1000)
+      if (parseInt(nS) == -1) return '永久'
+      const formatDate = (now) => {
+        const year = now.getFullYear()
+        const month = now.getMonth() + 1
+        const date = now.getDate()
+        const hour = now.getHours()
+        const minute = now.getMinutes()
+        const second = now.getSeconds()
+        return year + '-' + month + '-' + date + ' ' + hour + ':' + minute + ':' + second
       }
       return formatDate(date)
     },
-    handleTableChange(pagination, filters, sorter) {
+    handleTableChange (pagination, filters, sorter) {
       this.pagination = { ...pagination }
       this.filters = { ...filters }
-      this.sorter = { ...sorter.column?sorter:this.sorter0 }
+      this.sorter = { ...sorter.column ? sorter : this.sorter0 }
       this.getDataList()
     },
-    getDataList() {
+    getDataList () {
       this.selectedRowKeys = []
       this.loading = true
       this.$http
         .post('/myauth/web/getMsgList', {
           pageIndex: this.pagination.current,
           pageSize: this.pagination.pageSize,
-          orders:[{
+          orders: [{
             column: this.sorter.order ? this.sorter.field || 'id' : null,
-            asc: this.sorter.order == "ascend" ? true : this.sorter.order=="descend" ? false : null
+            asc: this.sorter.order == 'ascend' ? true : this.sorter.order == 'descend' ? false : null
           }],
           // ...this.filters
           ...this.queryParam
         })
         .then(resJson => {
           this.loading = false
-          if(resJson.success){
-            let result = resJson.result
-            if(result.records){
+          if (resJson.success) {
+            const result = resJson.result
+            if (result.records) {
               this.data = result.records
             }
             const pagination = { ...this.pagination }
             pagination.total = result.total
             this.pagination = pagination
-          }
-          else{
+          } else {
             this.$message.error(resJson.msg)
           }
         })
     },
-    hanldleAdd(softId) {
+    hanldleAdd (softId) {
       this.behaviorType = 1
-      this.$refs.editForm.openForm(null, softId, "新增回复")
+      this.$refs.editForm.openForm(null, softId, '新增回复')
     },
-    handleEdit(id, softId) {
+    handleEdit (id, softId) {
       this.behaviorType = 2
-      this.$refs.editForm.openForm(id, softId, "编辑回复")
+      this.$refs.editForm.openForm(id, softId, '编辑回复')
     },
-    handleDelete(id) {
-      var thisObj = this
+    handleDelete (id) {
+      const thisObj = this
       this.$confirm({
         title: '确认删除吗?',
-        onOk() {
+        onOk () {
           return new Promise((resolve, reject) => {
             thisObj.submitDelete(id, resolve, reject)
           }).catch(() => console.log('Oops errors!'))
         }
       })
     },
-    submitDelete(id, resolve, reject) {
-      this.$http.post('/myauth/web/delMsg', {id:id}).then(resJson => {
+    submitDelete (id, resolve, reject) {
+      this.$http.post('/myauth/web/delMsg', { id }).then(resJson => {
         resolve()
 
         if (resJson.success) {
@@ -313,57 +311,55 @@ export default {
         }
       })
     },
-    softChange(value){
-      if(value){
+    softChange (value) {
+      if (value) {
         this.getVerList()
         this.getDataList()
       }
     },
-    verChange(value){
+    verChange (value) {
       this.queryParam.fromVerId = value
       this.getDataList()
     },
-    getVerList(){
+    getVerList () {
       this.queryParam.fromVerId = null
-      this.$http.post('/myauth/web/getVersionListEx', { fromSoftId:this.queryParam.fromSoftId }).then(resJson => {
-        if(resJson.success){
-          this.verList = resJson.result.sort(function(a, b){
-              var x = a.ver.toLowerCase();
-              var y = b.ver.toLowerCase();
-              if (x < y) {return 1;}
-              if (x > y) {return -1;}
-              return 0;
-          });
+      this.$http.post('/myauth/web/getVersionListEx', { fromSoftId: this.queryParam.fromSoftId }).then(resJson => {
+        if (resJson.success) {
+          this.verList = resJson.result.sort(function (a, b) {
+              const x = a.ver.toLowerCase()
+              const y = b.ver.toLowerCase()
+              if (x < y) { return 1 }
+              if (x > y) { return -1 }
+              return 0
+          })
           // if(resJson.result.length>0){
           //   this.queryParam.fromVerId = resJson.result[0].id
           // }
           // console.info("获取到版本集合",resJson.result)
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
         }
       })
     },
-    getSoftListEx(name=""){
-      this.$http.post('/myauth/web/getSoftListEx', { name: name }).then(resJson => {
-        if(resJson.success){
+    getSoftListEx (name = '') {
+      this.$http.post('/myauth/web/getSoftListEx', { name }).then(resJson => {
+        if (resJson.success) {
           this.softListEx = resJson.result
-          if(resJson.result.length>0){
+          if (resJson.result.length > 0) {
             this.softId = resJson.result[0].id
             this.queryParam.fromSoftId = resJson.result[0].id
             this.getDataList()
           }
-        }
-        else{
+        } else {
           this.$message.error(resJson.msg)
           console.error(resJson)
         }
       })
     },
-    filterOption(input, option) {
+    filterOption (input, option) {
       return (
         option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
-      );
+      )
     }
   }
 }

@@ -1,11 +1,11 @@
 <template>
   <div class="footer">
     <div class="links">
-      
+
       <a
         href="https://beian.miit.gov.cn/"
         target="_blank"
-      >{{settings.internetContentProvider}}</a>
+      >{{ settings.internetContentProvider }}</a>
       <!-- <a
         href="https://github.com/sendya/ant-design-pro-vue"
         target="_blank"
@@ -18,7 +18,7 @@
     <!-- <connect-status></connect-status> -->
     <div class="copyright">
       Powered by <a href="https://www.myauthx.cn/" target="_blank" title="Server By Daen,Lonely | Web By Shine">MyAuth</a> | Copyright
-      <a-icon type="copyright" /><span> {{settings.copyright}} | {{settings.projectName}}</span>
+      <a-icon type="copyright" /><span> {{ settings.copyright }} | {{ settings.projectName }}</span>
     </div>
   </div>
 </template>
@@ -34,10 +34,10 @@ export default {
   // },
   data () {
     return {
-      settings:""
+      settings: ''
     }
   },
-  mounted(){
+  mounted () {
     this.settings = defaultSettings
   }
 }
